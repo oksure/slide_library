@@ -54,21 +54,21 @@
         --f-annotation: "Courier Prime", "Courier New", monospace;
 
         /* ── Type Scale ──────────────────────────────────────────────────── */
-        --sz-display: 11vw;
-        --sz-h1: 7vw;
-        --sz-h2: 4vw;
-        --sz-h3: 2.4vw;
-        --sz-lead: 1.5vw;
-        --sz-body: 1.05vw;
-        --sz-caption: 0.85vw;
-        --sz-label: 0.72vw;
+        --sz-display: 11cqw;
+        --sz-h1: 7cqw;
+        --sz-h2: 4cqw;
+        --sz-h3: 2.4cqw;
+        --sz-lead: 1.5cqw;
+        --sz-body: 1.05cqw;
+        --sz-caption: 0.85cqw;
+        --sz-label: 0.72cqw;
 
         /* ── Spacing — generous, the field breathes ─────────────────────── */
-        --pad-x: 6vw;
-        --pad-y: 6vh;
-        --gap-lg: 5vh;
-        --gap-md: 3vh;
-        --gap-sm: 1.5vh;
+        --pad-x: 6cqw;
+        --pad-y: 6cqh;
+        --gap-lg: 5cqh;
+        --gap-md: 3cqh;
+        --gap-sm: 1.5cqh;
 
         /* ── Motion: zero ────────────────────────────────────────────────── */
         --ease-slide: cubic-bezier(0.77, 0, 0.175, 1);
@@ -105,17 +105,17 @@
       /* Deck container — all slides sit side by side */
       #deck {
         display: flex;
-        height: 100vh;
-        /* Width = N * 100vw, set dynamically by JS */
+        height: 100cqh;
+        /* Width = N * 100cqw, set dynamically by JS */
         transition: transform var(--dur-slide) var(--ease-slide);
         will-change: transform;
       }
 
       /* Slide base — each slide is one full viewport */
       .slide {
-        flex: 0 0 100vw;
-        width: 100vw;
-        height: 100vh;
+        flex: 0 0 100cqw;
+        width: 100cqw;
+        height: 100cqh;
         position: relative;
         padding: var(--pad-y) var(--pad-x);
         display: grid;
@@ -271,7 +271,7 @@
       /* Annotation: the handwriting font — only used for .pin-note */
       .pin-note {
         font-family: var(--f-annotation);
-        font-size: 1.15vw;
+        font-size: 1.15cqw;
         font-weight: 500;
         line-height: 1.5;
         color: var(--c-accent);
@@ -376,7 +376,7 @@
         color: var(--c-fg-3);
         width: 100%;
         height: 100%;
-        min-height: 28vh;
+        min-height: 28cqh;
       }
       .light .img-placeholder {
         background: rgba(42, 56, 112, 0.08);
@@ -392,9 +392,9 @@
         left: var(--pad-x);
         display: flex;
         flex-direction: column;
-        gap: 0.3vh;
+        gap: 0.3cqh;
         z-index: 10;
-        max-width: 22vw;
+        max-width: 22cqw;
       }
 
       /* ── 1. COVER — centered float on the chromatic field ────────────── */
@@ -452,7 +452,7 @@
       }
       .split-visual {
         width: 55%;
-        height: 34vh;
+        height: 34cqh;
       }
       .split-text {
         display: flex;
@@ -504,7 +504,7 @@
       }
       .pin-stat-val {
         font-family: var(--f-display);
-        font-size: 5.5vw;
+        font-size: 5.5cqw;
         font-weight: 400;
 
         line-height: 1;
@@ -532,7 +532,7 @@
       }
       .quote-mark {
         font-family: var(--f-display);
-        font-size: 7vw;
+        font-size: 7cqw;
         line-height: 0.6;
         color: var(--c-accent);
         margin-bottom: var(--gap-md);
@@ -541,7 +541,7 @@
       }
       .quote-text {
         font-family: var(--f-heading);
-        font-size: 3.2vw;
+        font-size: 3.2cqw;
         font-weight: 400;
 
         line-height: 1.25;
@@ -551,7 +551,7 @@
       .quote-attr {
         display: flex;
         flex-direction: column;
-        gap: 0.4vh;
+        gap: 0.4cqh;
         align-items: center;
       }
 
@@ -604,7 +604,7 @@
         gap: var(--gap-md);
         padding: var(--pad-y) var(--pad-x);
         height: 100%;
-        min-height: 100vh;
+        min-height: 100cqh;
       }
       /* Two visually distinct navy shades.
          Left = darker (the past, the unedited). Right = lighter (the present). */
@@ -657,11 +657,11 @@
         min-height: 0;
       }
       .bar-track {
-        height: 28vh;
+        height: 28cqh;
         display: flex;
         align-items: flex-end;
-        gap: 3vw;
-        padding-left: 0.5vw;
+        gap: 3cqw;
+        padding-left: 0.5cqw;
         border-bottom: 1px solid var(--c-border);
       }
       .light .bar-track {
@@ -673,7 +673,7 @@
         flex-direction: column;
         align-items: flex-start;
         justify-content: flex-end;
-        gap: 1vh;
+        gap: 1cqh;
         height: 100%;
       }
       .bar-fill {
@@ -712,12 +712,12 @@
       }
       .bar-val {
         font-family: var(--f-annotation);
-        font-size: 1.1vw;
+        font-size: 1.1cqw;
         color: var(--c-fg-2);
       }
       .bar-val.hi {
         color: var(--c-fg);
-        font-size: 1.15vw;
+        font-size: 1.15cqw;
       }
       .light .bar-val {
         color: var(--c-fg-light-2);
@@ -734,9 +734,9 @@
       }
       .bar-x-row {
         display: flex;
-        gap: 3vw;
-        padding-left: 0.5vw;
-        margin-top: 1vh;
+        gap: 3cqw;
+        padding-left: 0.5cqw;
+        margin-top: 1cqh;
       }
       .bar-x-row .bar-x-label {
         flex: 1;
@@ -760,8 +760,26 @@
         max-width: 60%;
       }
     </style>
-  </head>
+  <style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
+</head>
   <body>
+<div class="sl-frame">
     <div id="deck">
       <!-- ═══ SLIDE 01 · COVER ═══════════════════════════════════════════ -->
       <section class="slide light slide--cover" data-slide="1" style="position: relative">
@@ -769,13 +787,13 @@
           <span class="kicker">에세이 01 · 2026</span>
           <h1 class="display"><em>절제</em>에 대하여</h1>
           <p class="lead" style="max-width: 70%; text-align: center; color: var(--c-fg-2)">
-            더하는 법은 이미 아는 디자이너에게 보내는, 덜어내는 규율에 관한 현장 기록입니다.
+            더하는 법은 이미 아는 디자이너에게 보내는, 덜어내는 규율에 관한 현장 기록임.
           </p>
         </div>
         <div class="pin-annotation">
           <span class="pin-note">01 / 09</span>
           <span class="pin-note">The Quiet Studio.</span>
-          <span class="pin-note">제1판입니다.</span>
+          <span class="pin-note">제1판임.</span>
         </div>
       </section>
 
@@ -784,13 +802,13 @@
         <div class="slide-body">
           <span class="kicker">[논지]</span>
           <h1 class="h1">
-            디자인 문제는 대부분<br />해결이 아니라 <em>제거</em>로 풀립니다.
+            디자인 문제는 대부분<br />해결이 아니라 <em>제거</em>로 풀림.
           </h1>
         </div>
         <div class="pin-annotation">
           <span class="pin-note">02 / 09</span>
-          <span class="pin-note">대담한 주장입니다.</span>
-          <span class="pin-note">끝까지 지킵니다.</span>
+          <span class="pin-note">대담한 주장임.</span>
+          <span class="pin-note">끝까지 지킴.</span>
         </div>
       </section>
 
@@ -800,18 +818,18 @@
           <span class="label">[현장 기록 03]</span>
           <span class="label">03</span>
         </header>
-        <div class="slide-body" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--gap-md); text-align: center; padding: 0 8vw">
+        <div class="slide-body" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--gap-md); text-align: center; padding: 0 8cqw">
           <span class="kicker">관찰</span>
           <h2 class="h2">
-            <em>제거</em>한 것이 남긴 것보다<br />더 크게 말합니다.
+            <em>제거</em>한 것이 남긴 것보다<br />더 크게 말함.
           </h2>
           <p class="lead" style="max-width: 64ch; color: var(--c-fg-2)">
-            빼기가 형태를 만들고, 더하기는 배경만 채웁니다. 초안은 늘 필요 이상을 담고, 편집은 대부분 덜어내는 일입니다.
+            빼기가 형태를 만들고, 더하기는 배경만 채움. 초안은 늘 필요 이상을 담고, 편집은 대부분 덜어내는 일임.
           </p>
         </div>
         <div class="pin-annotation">
           <span class="pin-note">03 / 09</span>
-          <span class="pin-note">보여드릴 뿐, 설명하지 않습니다.</span>
+          <span class="pin-note">보여드릴 뿐, 설명하지 않음.</span>
         </div>
       </section>
 
@@ -823,7 +841,7 @@
         </header>
         <div class="slide-body">
           <h2 class="h2" style="text-align: center">
-            1년간의 <em>편집</em>이 남긴 세 가지 발견입니다.
+            1년간의 <em>편집</em>이 남긴 세 가지 발견임.
           </h2>
           <div class="stats-row">
             <div class="pin-stat">
@@ -842,8 +860,8 @@
         </div>
         <div class="pin-annotation">
           <span class="pin-note">04 / 09</span>
-          <span class="pin-note">세 가지 사실입니다.</span>
-          <span class="pin-note">하나의 논지입니다.</span>
+          <span class="pin-note">세 가지 사실임.</span>
+          <span class="pin-note">하나의 논지임.</span>
         </div>
       </section>
 
@@ -857,22 +875,22 @@
           <div class="list-header">
             <span class="kicker">[왜 중요한가]</span>
             <h2 class="h2">
-              실제로 <em>지키는</em> 네 가지 규칙입니다.
+              실제로 <em>지키는</em> 네 가지 규칙임.
             </h2>
           </div>
           <div class="list-items">
             <ul class="bullet-list">
-              <li>스프레드당 강조색은 하나입니다. 둘은 절대 안 됩니다.</li>
-              <li>본문은 그리드를 따릅니다. 디스플레이 타입만 벗어날 수 있습니다.</li>
-              <li>여백은 선택이지 기본값이 아닙니다.</li>
-              <li>덜어내기가 아플 때까지 줄이고, 그 한 단계 전에 멈춥니다.</li>
+              <li>스프레드당 강조색은 하나임. 둘은 절대 안 됨.</li>
+              <li>본문은 그리드를 따름. 디스플레이 타입만 벗어날 수 있음.</li>
+              <li>여백은 선택이지 기본값이 아님.</li>
+              <li>덜어내기가 아플 때까지 줄이고, 그 한 단계 전에 멈춤.</li>
             </ul>
           </div>
         </div>
         <div class="pin-annotation">
           <span class="pin-note">05 / 09</span>
-          <span class="pin-note">네 가지 규칙입니다.</span>
-          <span class="pin-note">예외 없습니다.</span>
+          <span class="pin-note">네 가지 규칙임.</span>
+          <span class="pin-note">예외 없음.</span>
         </div>
       </section>
 
@@ -881,7 +899,7 @@
         <div class="quote-mark">"</div>
         <div class="quote-text">
           디자인이란 특정한 <em>목적</em>을 이루도록<br />
-          요소를 배열하는 계획입니다.
+          요소를 배열하는 계획임.
         </div>
         <div class="quote-attr">
           <span class="label accent">이찬호</span>
@@ -889,8 +907,8 @@
         </div>
         <div class="pin-annotation">
           <span class="pin-note">06 / 09</span>
-          <span class="pin-note">Eames의 말입니다.</span>
-          <span class="pin-note">여전히 유효합니다.</span>
+          <span class="pin-note">Eames의 말임.</span>
+          <span class="pin-note">여전히 유효함.</span>
         </div>
       </section>
 
@@ -901,31 +919,31 @@
             <span class="compare-label" style="color: var(--c-fg-2)">이전</span>
             <h3 class="h3"><em>초점 없는</em> 초안</h3>
             <p class="lead" style="color: var(--c-fg-2)">
-              세 포인트가 제목 자리를 놓고 다툽니다. 강조색은 둘. 본문은 두 문단인데 생각이 끝나기 전에 끊깁니다.
+              세 포인트가 제목 자리를 놓고 다툼. 강조색은 둘. 본문은 두 문단인데 생각이 끝나기 전에 끊김.
             </p>
             <ul class="bullet-list" style="--sz-lead: var(--sz-body)">
-              <li>주장은 셋, 어느 것도 핵심이 아닙니다</li>
-              <li>강조색 둘이 시선을 흩뜨립니다</li>
-              <li>본문이 다듬어지지 않아 독자가 해석해야 합니다</li>
+              <li>주장은 셋, 어느 것도 핵심이 아님</li>
+              <li>강조색 둘이 시선을 흩뜨림</li>
+              <li>본문이 다듬어지지 않아 독자가 해석해야 함</li>
             </ul>
           </div>
           <div class="compare-panel right">
             <span class="compare-label" style="color: var(--c-fg-2)">이후</span>
             <h3 class="h3"><em>편집된</em> 결과물</h3>
             <p class="lead" style="color: var(--c-fg-2)">
-              하나의 주장이 제목을 차지합니다. 강조색 하나가 제 역할을 합니다. 문단은 생각이 끝나는 자리에서 끝납니다.
+              하나의 주장이 제목을 차지함. 강조색 하나가 제 역할을 함. 문단은 생각이 끝나는 자리에서 끝남.
             </p>
             <ul class="bullet-list" style="--sz-lead: var(--sz-body)">
-              <li>주장은 하나, 끝까지 밀어붙입니다</li>
-              <li>강조색은 하나, 단 한 번만 씁니다</li>
-              <li>본문을 뼈대까지 다듬습니다</li>
+              <li>주장은 하나, 끝까지 밀어붙임</li>
+              <li>강조색은 하나, 단 한 번만 씀</li>
+              <li>본문을 뼈대까지 다듬음</li>
             </ul>
           </div>
         </div>
         <div class="pin-annotation" style="bottom: calc(var(--pad-y) * 0.9); left: var(--pad-x); z-index: 5">
           <span class="pin-note">07 / 09</span>
-          <span class="pin-note">두 가지 상태입니다.</span>
-          <span class="pin-note">같은 에세이입니다.</span>
+          <span class="pin-note">두 가지 상태임.</span>
+          <span class="pin-note">같은 에세이임.</span>
         </div>
       </section>
 
@@ -937,7 +955,7 @@
         </header>
         <div class="slide-body">
           <div class="chart-header">
-            <h2 class="h2">편집을 거치며 초안이 <em>줄어드는</em> 방식입니다.</h2>
+            <h2 class="h2">편집을 거치며 초안이 <em>줄어드는</em> 방식임.</h2>
             <span class="label">단어 수, 인덱스 기준 (시작 = 100)</span>
           </div>
           <div class="chart-wrapper">
@@ -974,8 +992,8 @@
         </div>
         <div class="pin-annotation">
           <span class="pin-note">08 / 09</span>
-          <span class="pin-note">2026년 내부 연구입니다.</span>
-          <span class="pin-note">n은 412입니다.</span>
+          <span class="pin-note">2026년 내부 연구임.</span>
+          <span class="pin-note">n은 412임.</span>
         </div>
       </section>
 
@@ -984,7 +1002,7 @@
         <div class="end-body">
           <span class="kicker">[마무리 노트]</span>
           <h1 class="h1">
-            <em>편집</em>한 티가 사라질 때까지<br />편집합니다.
+            <em>편집</em>한 티가 사라질 때까지<br />편집함.
           </h1>
           <p class="lead" style="color: var(--c-fg-2); max-width: 56ch">
             읽어주셔서 감사합니다. 의견과 수정 제안, 조용한 반론은 <span style="color: var(--c-emphasis)">notes@quiet-studio.com</span>으로 보내주세요.
@@ -993,7 +1011,7 @@
         <div class="pin-annotation">
           <span class="pin-note">09 / 09</span>
           <span class="pin-note">The Quiet Studio.</span>
-          <span class="pin-note">Cormorant + DM Sans 서체를 사용합니다.</span>
+          <span class="pin-note">Cormorant + DM Sans 서체를 사용함.</span>
         </div>
       </section>
     </div>
@@ -1012,7 +1030,7 @@
         let current = 0;
 
         // Size the deck to fit all slides side by side
-        deck.style.width = "calc(" + total + " * 100vw)";
+        deck.style.width = "calc(" + total + " * 100cqw)";
 
         // Build navigation dots — one per slide
         slides.forEach(function (_, i) {
@@ -1044,7 +1062,7 @@
           const slide = slides[current];
 
           slide.classList.add("is-active");
-          deck.style.transform = "translateX(calc(-" + current + " * 100vw))";
+          deck.style.transform = "translateX(calc(-" + current + " * 100cqw))";
 
           // Update dots
           dotsNav.querySelectorAll(".nav-dot").forEach(function (d, i) {
@@ -1112,5 +1130,57 @@
         goTo(0);
       })();
     </script>
-  </body>
+  </div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
+</script>
+</body>
 </html>

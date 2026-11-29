@@ -25,7 +25,7 @@
 
   .deck { max-width: 1200px; margin: 40px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px; }
   .slide {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     background: var(--paper);
     box-shadow: 0 30px 60px -30px rgba(0,37,62,0.35);
     position: relative;
@@ -190,7 +190,7 @@
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
     body { overflow: visible; height: auto; cursor: default; }
     .deck { transform: none !important; gap: 0; margin: 0; padding: 0; max-width: none; }
-    .slide { width: 100vw; height: 100vh; aspect-ratio: auto; flex-shrink: 0; page-break-after: always; page-break-inside: avoid; box-shadow: none; overflow: hidden; }
+    .slide { width: 100cqw; height: 100cqh; aspect-ratio: auto; flex-shrink: 0; page-break-after: always; page-break-inside: avoid; box-shadow: none; overflow: hidden; }
     .slide:last-child { page-break-after: avoid; }
     .nav-dots, .nav-hint, .print-btn { display: none !important; }
     @page { size: landscape; margin: 0; }
@@ -204,9 +204,9 @@
   .nav-hint { position: fixed; top: 50%; z-index: 90; color: rgba(0,37,62,0.15); font-size: 32px; pointer-events: none; transition: opacity 0.4s; display: inline-block; transform: translateY(-50%) scaleY(1.8); transform-origin: center center; }
   .nav-hint-l { left: 40px; }
   .nav-hint-r { right: 40px; }
-  body { overflow: hidden; height: 100vh; cursor: pointer; }
+  body { overflow: hidden; height: 100cqh; cursor: pointer; }
   .deck { gap: 0; margin: 0; padding: 0; max-width: none; }
-  .slide { width: 100vw; height: 100vh; aspect-ratio: auto; flex-shrink: 0; }
+  .slide { width: 100cqw; height: 100cqh; aspect-ratio: auto; flex-shrink: 0; }
   @media (max-width: 720px) { .nav-dots { bottom: 16px; padding: 8px 14px; gap: 8px; } }
 
   /* ── adopted from slides.hwpark.net block catalog (2026-07-02) ── */
@@ -252,8 +252,26 @@
   .org-kids .org-node { padding: 0.6cqi 1.2cqi; border-style: dashed; }
 
 </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
 <div class="deck">
 
   <!-- ━━ 1. 표지 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
@@ -265,7 +283,7 @@
         <div class="cover-eye">결과 보고 · 성장 전략 진단</div>
       </div>
       <div class="cover-stack">
-        <h1>수익성과 성장,<br/>동시에<br/><span class="red">달성할 수 있습니다.</span></h1>
+        <h1>수익성과 성장,<br/>동시에<br/><span class="red">달성할 수 있음.</span></h1>
         <p class="cover-sub">EBITDA 마진 회복과 가치 창출을 위한 3대 실행 과제</p>
       </div>
       <div class="cover-foot">
@@ -281,7 +299,7 @@
     <div class="top-meta"><span>AI ROASTING</span></div>
     <span class="pg">2 / 15</span>
     <div class="body" style="position:relative;">
-      <h2 class="headline">오늘 논의할 핵심 안건은 5가지입니다</h2>
+      <h2 class="headline">오늘 논의할 핵심 안건은 5가지임</h2>
       <div class="head-rule"></div>
 
       <div class="agenda-list">
@@ -330,7 +348,7 @@
     <div class="top-meta"><span>AI ROASTING</span></div>
     <span class="pg">3 / 15</span>
     <div class="body">
-      <h2 class="headline">시장은 연 18% 고성장 중이나 자사 점유율은 2년 연속 하락했습니다</h2>
+      <h2 class="headline">시장은 연 18% 고성장 중이나 자사 점유율은 2년 연속 하락함</h2>
       <div class="head-rule"></div>
 
       <div class="stat-split">
@@ -353,7 +371,7 @@
         </div>
         <div class="insight-box">
           <h4>핵심 시사점</h4>
-          <p>점유율 하락의 주요 원인은 가격 경쟁력 약화와 고객 획득 비용 상승입니다. 구조적 전환 없이는 추가 하락이 불가피합니다.</p>
+          <p>점유율 하락의 주요 원인은 가격 경쟁력 약화와 고객 획득 비용 상승임. 구조적 전환 없이는 추가 하락이 불가피함.</p>
         </div>
       </div>
     </div>
@@ -366,7 +384,7 @@
     <div class="top-meta"><span>AI ROASTING</span></div>
     <span class="pg">4 / 15</span>
     <div class="body">
-      <h2 class="headline">시장 매력도와 실행 가능성 기준으로 4개 영역의 투자 우선순위를 도출했습니다</h2>
+      <h2 class="headline">시장 매력도와 실행 가능성 기준으로 4개 영역의 투자 우선순위를 도출함</h2>
       <div class="head-rule"></div>
 
       <div class="matrix-wrap">
@@ -404,7 +422,7 @@
     <div class="top-meta"><span>AI ROASTING</span></div>
     <span class="pg">5 / 15</span>
     <div class="body">
-      <h2 class="headline">3가지 성장 동력이 전체 가치 창출의 85%를 견인합니다</h2>
+      <h2 class="headline">3가지 성장 동력이 전체 가치 창출의 85%를 견인함</h2>
       <div class="head-rule"></div>
 
       <div class="driver-cards">
@@ -446,7 +464,7 @@
     <div class="top-meta"><span>AI ROASTING</span></div>
     <span class="pg">6 / 15</span>
     <div class="body">
-      <h2 class="headline">비용의 68%가 인건비와 외주비에 집중되어 구조적 전환이 필요합니다</h2>
+      <h2 class="headline">비용의 68%가 인건비와 외주비에 집중되어 구조적 전환이 필요함</h2>
       <div class="head-rule"></div>
 
       <div class="cost-bars">
@@ -490,7 +508,7 @@
     <div class="top-meta"><span>AI ROASTING</span></div>
     <span class="pg">7 / 15</span>
     <div class="body">
-      <h2 class="headline">품질은 업계 최고 수준이나 가격 경쟁력은 최하위권입니다</h2>
+      <h2 class="headline">품질은 업계 최고 수준이나 가격 경쟁력은 최하위권임</h2>
       <div class="head-rule"></div>
 
       <div class="pos-map-wrap">
@@ -548,7 +566,7 @@
     <span class="pg">8 / 15</span>
     <div class="body">
       <div class="reco-eyebrow">핵심 권고안</div>
-      <h2 class="reco-headline">3가지 결정만으로 18개월 안에<br/>EBITDA 마진을 <span class="accent">+420bp</span> 끌어올릴 수 있습니다</h2>
+      <h2 class="reco-headline">3가지 결정만으로 18개월 안에<br/>EBITDA 마진을 <span class="accent">+420bp</span> 끌어올릴 수 있음</h2>
 
       <div class="cards">
         <div class="card-r">
@@ -586,7 +604,7 @@
     <div class="top-meta"><span>AI ROASTING</span></div>
     <span class="pg">9 / 15</span>
     <div class="body">
-      <h2 class="headline">3대 과제 실행 시 2028년 EBITDA 마진 +420bp 개선이 가능합니다</h2>
+      <h2 class="headline">3대 과제 실행 시 2028년 EBITDA 마진 +420bp 개선이 가능함</h2>
       <div class="head-rule"></div>
 
       <div class="pl-table-wrap">
@@ -792,7 +810,7 @@
   function go(idx) {
     if (idx < 0 || idx >= total) return;
     cur = idx;
-    deck.style.transform = 'translateY(-' + (cur * 100) + 'vh)';
+    deck.style.transform = 'translateY(-' + (cur * 100) + 'cqh)';
     dotsWrap.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('is-active', i === cur));
     hintL.style.opacity = cur === 0 ? '0' : '1';
     hintR.style.opacity = cur === total - 1 ? '0' : '1';
@@ -810,6 +828,58 @@
   });
 
   go(0);
+})();
+</script>
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
 })();
 </script>
 </body>

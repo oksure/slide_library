@@ -66,8 +66,8 @@
   .slide {
     position: fixed;
     top: 0; left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100cqw;
+    height: 100cqh;
     display: none;
     flex-direction: column;
     align-items: center;
@@ -94,7 +94,7 @@
     width: 100%;
     max-width: 1200px;
     height: 100%;
-    max-height: calc(100vh - 68px);
+    max-height: calc(100cqh - 68px);
   }
 
   .win-titlebar {
@@ -528,8 +528,26 @@
     .slide { padding: 15px 20px 40px 20px; }
   }
 </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
 
 <div class="crt-overlay"></div>
 
@@ -553,7 +571,7 @@
 
       <div class="panel-sunken mb-3" style="width: 100%; max-width: 540px;">
         <div class="marquee-container">
-          <span class="marquee-text">프레젠테이션 템플릿에 오신 것을 환영합니다 &bull; 화살표 키 또는 내비게이션 도트로 슬라이드를 이동하실 수 있습니다</span>
+          <span class="marquee-text">프레젠테이션 템플릿에 오신 것을 환영합니다 &bull; 화살표 키 또는 내비게이션 도트로 슬라이드를 이동하실 수 있음</span>
         </div>
       </div>
 
@@ -570,7 +588,7 @@
       </div>
 
       <hr class="retro" style="width: 100%; margin-top: 28px;">
-      <p class="text-xs text-gray">Version 1.0 &bull; Build 2026.05.01 &bull; 전 시스템 정상 가동 중입니다</p>
+      <p class="text-xs text-gray">Version 1.0 &bull; Build 2026.05.01 &bull; 전 시스템 정상 가동 중임</p>
     </div>
   </div>
 </div>
@@ -585,7 +603,7 @@
     <div class="win-body">
       <div class="shrink-0">
         <p class="text-lg text-blue" style="font-weight: bold;">오늘의 논의 주제</p>
-        <p class="text-sm text-gray mb-1">항목을 선택해 이동하실 수 있습니다. 키보드 단축키를 쓰면 더 빠릅니다.</p>
+        <p class="text-sm text-gray mb-1">항목을 선택해 이동하실 수 있음. 키보드 단축키를 쓰면 더 빠름.</p>
         <hr class="retro">
       </div>
 
@@ -652,7 +670,7 @@
 
       <div class="flex-1 flex flex-col gap-4" style="min-height: 0;">
         <p class="text-md" style="line-height: 1.7;">
-          이번 분기 전 사업 부문이 강한 모멘텀을 유지하며 주요 재무·운영 목표를 초과 달성했습니다. 핵심 제품 라인의 성장이 가속됐고 고객 확보와 유지 지표 모두 상승세입니다.
+          이번 분기 전 사업 부문이 강한 모멘텀을 유지하며 주요 재무·운영 목표를 초과 달성함. 핵심 제품 라인의 성장이 가속됐고 고객 확보와 유지 지표 모두 상승세임.
         </p>
 
         <div class="grid-2 gap-4 flex-1" style="min-height: 0;">
@@ -660,7 +678,7 @@
             <span class="group-box-title">핵심 목표</span>
             <div class="flex-1 flex flex-col justify-center">
               <p class="text-md" style="line-height: 1.7;">
-                시장 점유율을 확대하고 운영 효율성을 개선합니다. 차세대 플랫폼 기능을 출시해 경쟁 우위를 굳힙니다. 전략 파트너십 구축과 글로벌 확장 기반 마련에 집중합니다.
+                시장 점유율을 확대하고 운영 효율성을 개선함. 차세대 플랫폼 기능을 출시해 경쟁 우위를 굳힘. 전략 파트너십 구축과 글로벌 확장 기반 마련에 집중함.
               </p>
             </div>
           </div>
@@ -668,7 +686,7 @@
             <span class="group-box-title">주요 성과</span>
             <div class="flex-1 flex flex-col justify-center">
               <p class="text-md" style="line-height: 1.7;">
-                매출이 전년 대비 18% 성장했고 신규 고객 124사를 확보하며 고객 유지율 94.2%를 달성했습니다. 제품 로드맵의 86%를 예정대로 이행했습니다. NPS 점수는 업계 평균을 크게 웃돕니다.
+                매출이 전년 대비 18% 성장했고 신규 고객 124사를 확보하며 고객 유지율 94.2%를 달성함. 제품 로드맵의 86%를 예정대로 이행함. NPS 점수는 업계 평균을 크게 웃돎.
               </p>
             </div>
           </div>
@@ -707,9 +725,9 @@
           <div class="group-box">
             <span class="group-box-title">하이라이트</span>
             <ul class="retro-list">
-              <li>Q3 예상치를 18% 초과 달성했습니다</li>
-              <li>엔터프라이즈 부문이 전년 대비 24% 성장했습니다</li>
-              <li>반복 매출이 전체의 62%에 도달했습니다</li>
+              <li>Q3 예상치를 18% 초과 달성함</li>
+              <li>엔터프라이즈 부문이 전년 대비 24% 성장함</li>
+              <li>반복 매출이 전체의 62%에 도달함</li>
             </ul>
           </div>
           <div class="panel-sunken flex-1" style="overflow: auto;">
@@ -745,7 +763,7 @@
     <div class="win-body">
       <div class="shrink-0">
         <p class="text-lg text-blue" style="font-weight: bold;">제품 기능 개요</p>
-        <p class="text-sm text-gray mb-1">현재 플랫폼 기능과 구현 현황을 상세히 분석합니다.</p>
+        <p class="text-sm text-gray mb-1">현재 플랫폼 기능과 구현 현황을 상세히 분석함.</p>
         <hr class="retro">
       </div>
 
@@ -783,10 +801,10 @@
           <div class="group-box flex-1 flex flex-col">
             <span class="group-box-title">모듈 상세</span>
             <div class="flex-1 flex flex-col justify-around">
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>인증 서비스:</strong> SSO, MFA, 역할 기반 접근 제어를 지원합니다. 전 리전에 배포 완료, 99.99% 가동률을 유지합니다.</p></div>
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>데이터 엔진:</strong> 일 1,000만 건 이상을 처리하며, 1초 미만 쿼리 응답과 자동 스케일링을 지원합니다.</p></div>
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>대시보드:</strong> 25종 이상 위젯, 커스텀 레이아웃, 예약 리포트를 갖춘 실시간 시각화 도구입니다.</p></div>
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>애널리틱스:</strong> 예측 모델링과 트렌드 예측 기능을 제공합니다. 베타 출시는 2026년 3분기 예정입니다.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>인증 서비스:</strong> SSO, MFA, 역할 기반 접근 제어를 지원함. 전 리전에 배포 완료, 99.99% 가동률을 유지함.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>데이터 엔진:</strong> 일 1,000만 건 이상을 처리하며, 1초 미만 쿼리 응답과 자동 스케일링을 지원함.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>대시보드:</strong> 25종 이상 위젯, 커스텀 레이아웃, 예약 리포트를 갖춘 실시간 시각화 도구임.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>애널리틱스:</strong> 예측 모델링과 트렌드 예측 기능을 제공함. 베타 출시는 2026년 3분기 예정임.</p></div>
             </div>
           </div>
           <div class="flex gap-3 shrink-0">
@@ -839,7 +857,7 @@
           </div>
           <div class="panel-raised flex-1 flex flex-col justify-center">
             <p class="text-md" style="font-weight: bold; margin-bottom: 8px;">핵심 인사이트</p>
-            <p class="text-sm" style="line-height: 1.6;">엔터프라이즈 고객이 매출 대부분을 견인하며, 평균 계약 금액은 전년 대비 15% 증가했습니다. 미드마켓 세그먼트가 성장률 32%로 가장 빠릅니다.</p>
+            <p class="text-sm" style="line-height: 1.6;">엔터프라이즈 고객이 매출 대부분을 견인하며, 평균 계약 금액은 전년 대비 15% 증가함. 미드마켓 세그먼트가 성장률 32%로 가장 빠름.</p>
           </div>
           <div class="panel-sunken shrink-0">
             <p class="text-sm text-gray">전체 시장 규모: <strong>$4.2B</strong> &bull; 우리 점유율: <strong>8.3%</strong></p>
@@ -907,7 +925,7 @@
             </div>
           </div>
           <div class="panel-sunken shrink-0 flex items-center justify-between">
-            <span class="text-sm text-gray">전 시스템 정상 가동 중입니다</span>
+            <span class="text-sm text-gray">전 시스템 정상 가동 중임</span>
             <span class="text-sm text-green" style="font-weight: bold;">&#9679; LIVE</span>
           </div>
         </div>
@@ -978,7 +996,7 @@
           </div>
           <div class="panel-raised flex-1 flex flex-col justify-center">
             <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">성장 계획</p>
-            <p class="text-sm" style="line-height: 1.6; margin-bottom: 10px;">향후 2개 분기 동안 엔지니어링을 25%, 커머셜 팀을 18% 확대해 예상 성장을 뒷받침할 계획입니다.</p>
+            <p class="text-sm" style="line-height: 1.6; margin-bottom: 10px;">향후 2개 분기 동안 엔지니어링을 25%, 커머셜 팀을 18% 확대해 예상 성장을 뒷받침할 계획임.</p>
             <div class="flex gap-2">
               <span class="text-xs panel-sunken p-1">엔지니어링: +21</span>
               <span class="text-xs panel-sunken p-1">세일즈: +10</span>
@@ -1095,7 +1113,7 @@
       <div style="font-size: 52px; margin-bottom: 20px;">&#x1F4A4;</div>
       <h2 class="pixel-font text-blue text-center" style="font-size: 20px; margin-bottom: 20px; line-height: 1.8;">경청해 주셔서 감사합니다</h2>
       <p class="text-md text-center mb-3" style="line-height: 1.7;">
-        이번 분기 개요 발표를 마칩니다.<br>
+        이번 분기 개요 발표를 마침.<br>
         질문과 피드백은 언제든 환영합니다.
       </p>
 
@@ -1339,6 +1357,58 @@ function renderLineChart() {
 }
 
 showSlide(0);
+</script>
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
+})();
 </script>
 </body>
 </html>

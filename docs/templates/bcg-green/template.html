@@ -24,7 +24,7 @@
 
   .deck { max-width: 1200px; margin: 40px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px; }
   .slide {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     background: var(--paper);
     box-shadow: 0 30px 60px -30px rgba(14,84,57,0.35);
     position: relative;
@@ -213,16 +213,16 @@
   .nav-hint { position: fixed; top: 50%; transform: translateY(-50%) scaleY(1.8); z-index: 90; color: rgba(14,84,57,0.15); font-size: 32px; pointer-events: none; transition: opacity 0.4s; display: inline-block; }
   .nav-hint-l { left: 20px; }
   .nav-hint-r { right: 20px; }
-  body { overflow: hidden; height: 100vh; cursor: pointer; }
+  body { overflow: hidden; height: 100cqh; cursor: pointer; }
   .deck { gap: 0; margin: 0; padding: 0; max-width: none; }
-  .slide { width: 100vw; height: 100vh; aspect-ratio: auto; flex-shrink: 0; }
+  .slide { width: 100cqw; height: 100cqh; aspect-ratio: auto; flex-shrink: 0; }
 
 
   @media print {
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
     body { overflow: visible; height: auto; cursor: default; }
     .deck { transform: none !important; gap: 0; margin: 0; padding: 0; max-width: none; }
-    .slide { width: 100vw; height: 100vh; aspect-ratio: auto; flex-shrink: 0; page-break-after: always; page-break-inside: avoid; box-shadow: none; overflow: hidden; }
+    .slide { width: 100cqw; height: 100cqh; aspect-ratio: auto; flex-shrink: 0; page-break-after: always; page-break-inside: avoid; box-shadow: none; overflow: hidden; }
     .slide:last-child { page-break-after: avoid; }
     .nav-dots, .nav-hint, .print-btn { display: none !important; }
     @page { size: landscape; margin: 0; }
@@ -272,8 +272,26 @@
   .org-kids .org-node { padding: 0.6cqi 1.2cqi; border-style: dashed; }
 
 </style>
+<style id="sl-169">
+  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
+     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
+  html, body { height: 100%; }
+  .sl-frame {
+    position: fixed; inset: 0; margin: auto;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    container-type: size;
+    contain: layout;
+    overflow: hidden;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+  }
+</style>
 </head>
 <body>
+<div class="sl-frame">
 <div class="deck">
 
   <!-- ======================== SLIDE 1: 표지 ======================== -->
@@ -285,8 +303,8 @@
         <div class="cover-meta">AI ROASTING · 성장 점유율 분석 · 2026</div>
       </div>
       <div>
-        <h1 class="cover-title">생각의 깊이가<br/><span class="accent">차별적인 전략</span>을 만듭니다.</h1>
-        <p class="cover-sub">포트폴리오 전략과 자본 배분에 관한 시니어 경영진 권고안입니다.</p>
+        <h1 class="cover-title">생각의 깊이가<br/><span class="accent">차별적인 전략</span>을 만듦.</h1>
+        <p class="cover-sub">포트폴리오 전략과 자본 배분에 관한 시니어 경영진 권고안임.</p>
       </div>
       <div class="cover-foot">
         <div>대외비 · 엄격 제한<br/>2026년 5월 작성 · 초안</div>
@@ -300,7 +318,7 @@
     <div class="top-bar"><span>AI ROASTING</span></div>
     <span class="pg">2 / 15</span>
     <div class="body">
-      <h2 class="headline">다섯 가지 핵심 주제로 전략 윤곽을 잡습니다</h2>
+      <h2 class="headline">다섯 가지 핵심 주제로 전략 윤곽을 잡음</h2>
       <div class="head-rule"></div>
       <p class="head-sub">목차</p>
 
@@ -350,7 +368,7 @@
     <div class="top-bar"><span>AI ROASTING</span></div>
     <span class="pg">3 / 15</span>
     <div class="body">
-      <h2 class="headline">세 가지 구조적 변화가 시장 규칙을 재편하고 있습니다</h2>
+      <h2 class="headline">세 가지 구조적 변화가 시장 규칙을 재편하고 있음</h2>
       <div class="head-rule"></div>
       <p class="head-sub">2026년 시장 환경 핵심 트렌드</p>
 
@@ -359,7 +377,7 @@
           <div class="trend-num">01</div>
           <div class="trend-title">AI 네이티브 경쟁자의 부상</div>
           <div class="trend-rule"></div>
-          <div class="trend-body">인력 중심 운영 모델은 비용 구조에서 AI 기반 경쟁사에 크게 밀립니다. 진입장벽이 낮아지면서 후발 주자의 시장 침투가 빨라집니다.</div>
+          <div class="trend-body">인력 중심 운영 모델은 비용 구조에서 AI 기반 경쟁사에 크게 밀림. 진입장벽이 낮아지면서 후발 주자의 시장 침투가 빨라짐.</div>
           <div class="trend-stat">3.2배</div>
           <div class="trend-stat-label">AI 네이티브 기업 시장 침투 속도</div>
         </div>
@@ -367,7 +385,7 @@
           <div class="trend-num">02</div>
           <div class="trend-title">고객 기대치의 급격한 상승</div>
           <div class="trend-rule"></div>
-          <div class="trend-body">B2B 고객 78%가 B2C 수준 경험을 요구합니다. 가격보다 경험 민감도가 구매 결정의 핵심 변수로 떠올랐습니다.</div>
+          <div class="trend-body">B2B 고객 78%가 B2C 수준 경험을 요구함. 가격보다 경험 민감도가 구매 결정의 핵심 변수로 떠올랐음.</div>
           <div class="trend-stat">78%</div>
           <div class="trend-stat-label">B2C 수준 경험을 요구하는 B2B 고객</div>
         </div>
@@ -375,7 +393,7 @@
           <div class="trend-num">03</div>
           <div class="trend-title">자본 효율성 재정의</div>
           <div class="trend-rule"></div>
-          <div class="trend-body">금리 정상화 이후 성장만으로는 자본을 배정할 명분이 서지 않습니다. ROIC 기반 자본 배분이 투자자 신뢰의 핵심 조건으로 자리 잡았습니다.</div>
+          <div class="trend-body">금리 정상화 이후 성장만으로는 자본을 배정할 명분이 서지 않음. ROIC 기반 자본 배분이 투자자 신뢰의 핵심 조건으로 자리 잡았음.</div>
           <div class="trend-stat">14.2%</div>
           <div class="trend-stat-label">상위 사분위 기업 평균 ROIC</div>
         </div>
@@ -389,7 +407,7 @@
     <div class="top-bar"><span>AI ROASTING</span></div>
     <span class="pg">4 / 15</span>
     <div class="body">
-      <h2 class="headline">포트폴리오 60%가 시장 성장률 하회, 자본 재배치가 시급합니다</h2>
+      <h2 class="headline">포트폴리오 60%가 시장 성장률 하회, 자본 재배치가 시급함</h2>
       <div class="head-rule"></div>
       <p class="head-sub">성장-점유율 매트릭스 (2026, 매출 비중 = 원 크기)</p>
 
@@ -415,9 +433,9 @@
         </div>
         <div class="insight-side">
           <h4>핵심 시사점</h4>
-          <p class="quote">자산 무게중심이 잘못된 사분면에 놓여 있습니다</p>
+          <p class="quote">자산 무게중심이 잘못된 사분면에 놓여 있음</p>
           <div class="ru"></div>
-          <p>매출 60%가 캐시카우·도그에 묶여 있고, 향후 3년 성장 동력은 스타 A·B와 물음표 C에 집중됩니다.</p>
+          <p>매출 60%가 캐시카우·도그에 묶여 있고, 향후 3년 성장 동력은 스타 A·B와 물음표 C에 집중됨.</p>
         </div>
       </div>
     </div>
@@ -429,7 +447,7 @@
     <div class="top-bar"><span>AI ROASTING</span></div>
     <span class="pg">5 / 15</span>
     <div class="body">
-      <h2 class="headline">사업 A·B만 성장과 수익성을 동시에 확보하고 있습니다</h2>
+      <h2 class="headline">사업 A·B만 성장과 수익성을 동시에 확보하고 있음</h2>
       <div class="head-rule"></div>
       <p class="head-sub">사업별 핵심 재무 지표 및 전략 방향 (2026 기준)</p>
 
@@ -492,7 +510,7 @@
     <div class="top-bar"><span>AI ROASTING</span></div>
     <span class="pg">6 / 15</span>
     <div class="body">
-      <h2 class="headline">세 가지 신규 시장이 향후 5년 성장 70%를 좌우합니다</h2>
+      <h2 class="headline">세 가지 신규 시장이 향후 5년 성장 70%를 좌우함</h2>
       <div class="head-rule"></div>
       <p class="head-sub">성장 기회 식별 및 진입 전략</p>
 
@@ -501,21 +519,21 @@
           <div class="num">01</div>
           <div class="ttl">엔터프라이즈 AI 에이전트</div>
           <div class="ru"></div>
-          <p>단순 자동화를 넘어 의사결정 지원 에이전트 시장이 개화 중입니다. 기존 클라우드 고객 기반 크로스셀이 핵심 진입 전략입니다.</p>
+          <p>단순 자동화를 넘어 의사결정 지원 에이전트 시장이 개화 중임. 기존 클라우드 고객 기반 크로스셀이 핵심 진입 전략임.</p>
           <div class="src">시장 규모 · 2028년 4.2조원</div>
         </div>
         <div class="key-card solid">
           <div class="num">02</div>
           <div class="ttl">산업별 버티컬 SaaS</div>
           <div class="ru"></div>
-          <p>제조·물류·헬스케어 3개 산업 특화 솔루션 수요가 급증하고 있습니다. 도메인 전문성과 AI 결합이 경쟁 우위의 핵심입니다.</p>
+          <p>제조·물류·헬스케어 3개 산업 특화 솔루션 수요가 급증하고 있음. 도메인 전문성과 AI 결합이 경쟁 우위의 핵심임.</p>
           <div class="src">시장 규모 · 2028년 2.8조원</div>
         </div>
         <div class="key-card">
           <div class="num">03</div>
           <div class="ttl">데이터 보안 컴플라이언스</div>
           <div class="ru"></div>
-          <p>AI 규제 강화로 컴플라이언스 자동화 시장이 급성장 중입니다. 기존 보안 역량을 규제 대응 플랫폼으로 돌릴 수 있습니다.</p>
+          <p>AI 규제 강화로 컴플라이언스 자동화 시장이 급성장 중임. 기존 보안 역량을 규제 대응 플랫폼으로 돌릴 수 있음.</p>
           <div class="src">시장 규모 · 2028년 1.5조원</div>
         </div>
       </div>
@@ -528,7 +546,7 @@
     <div class="top-bar"><span>AI ROASTING</span></div>
     <span class="pg">7 / 15</span>
     <div class="body">
-      <h2 class="headline">자본 65%를 성장 사업에 집중 재배치합니다</h2>
+      <h2 class="headline">자본 65%를 성장 사업에 집중 재배치함</h2>
       <div class="head-rule"></div>
       <p class="head-sub">2027년 목표 자본 배분 비율</p>
 
@@ -586,29 +604,29 @@
     <span class="pg">8 / 15</span>
     <div class="body">
       <div class="key-eyebrow">핵심 인사이트</div>
-      <p class="key-quote">"승자는 더 잘하는 회사가 아니라,<br/><span class="accent">다른 게임을 선택한</span> 회사입니다"</p>
+      <p class="key-quote">"승자는 더 잘하는 회사가 아니라,<br/><span class="accent">다른 게임을 선택한</span> 회사임"</p>
       <div class="key-rule"></div>
 
       <div class="key-cards">
         <div class="key-card">
           <div class="num">01</div>
-          <div class="ttl">시장 정의를 새로 씁니다</div>
+          <div class="ttl">시장 정의를 새로 씀</div>
           <div class="ru"></div>
-          <p>1위 기업은 시장 정의를 바꾸는 데 R&amp;D 예산의 38%를 투입합니다.</p>
+          <p>1위 기업은 시장 정의를 바꾸는 데 R&amp;D 예산의 38%를 투입함.</p>
           <div class="src">출처 · 성장 연구 2026</div>
         </div>
         <div class="key-card solid">
           <div class="num">02</div>
-          <div class="ttl">자본을 비대칭 배분합니다</div>
+          <div class="ttl">자본을 비대칭 배분함</div>
           <div class="ru"></div>
-          <p>상위 25% 성장 사업에 자본 70%를 집중하고, 하위 50%는 수확 모드로 유지합니다.</p>
+          <p>상위 25% 성장 사업에 자본 70%를 집중하고, 하위 50%는 수확 모드로 유지함.</p>
           <div class="src">3년 EBITDA +28%</div>
         </div>
         <div class="key-card">
           <div class="num">03</div>
-          <div class="ttl">조직을 전략 방향에 정렬합니다</div>
+          <div class="ttl">조직을 전략 방향에 정렬함</div>
           <div class="ru"></div>
-          <p>전략·인재·인센티브 3중 정렬이 실행 속도를 평균 2.4배 가속합니다.</p>
+          <p>전략·인재·인센티브 3중 정렬이 실행 속도를 평균 2.4배 가속함.</p>
           <div class="src">사례 기반 · 120개 기업</div>
         </div>
       </div>
@@ -621,7 +639,7 @@
     <div class="top-bar"><span>AI ROASTING</span></div>
     <span class="pg">9 / 15</span>
     <div class="body">
-      <h2 class="headline">4단계 로드맵으로 전략을 실행에 옮깁니다</h2>
+      <h2 class="headline">4단계 로드맵으로 전략을 실행에 옮김</h2>
       <div class="head-rule"></div>
       <p class="head-sub">2026 H2 ~ 2028 H1 핵심 과제</p>
 
@@ -771,7 +789,7 @@ matrix <- portfolio |>
     <div class="top-bar"><span>AI ROASTING</span></div>
     <div class="green-band-bottom"></div>
     <div class="closing-body">
-      <div class="closing-quote">"가장 위험한 전략은<br/><span class="accent">모든 곳에 고르게 투자</span>하는 전략입니다"</div>
+      <div class="closing-quote">"가장 위험한 전략은<br/><span class="accent">모든 곳에 고르게 투자</span>하는 전략임"</div>
       <div class="closing-rule"></div>
       <div class="closing-attr">AI ROASTING · 포트폴리오 전략 권고안 · 2026</div>
 
@@ -819,7 +837,7 @@ matrix <- portfolio |>
   function go(idx) {
     if (idx < 0 || idx >= total) return;
     cur = idx;
-    deck.style.transform = 'translateY(-' + (cur * 100) + 'vh)';
+    deck.style.transform = 'translateY(-' + (cur * 100) + 'cqh)';
     dotsWrap.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('is-active', i === cur));
     hintL.style.opacity = cur === 0 ? '0' : '1';
     hintR.style.opacity = cur === total - 1 ? '0' : '1';
@@ -837,6 +855,58 @@ matrix <- portfolio |>
   });
 
   go(0);
+})();
+</script>
+</div>
+<!-- 전체화면 버튼 (slide-library). 마우스를 움직이면 우측 하단에 나타나고 잠시 뒤 사라진다. F 키로도 켜고 끈다. -->
+<div class="sl-fs" role="toolbar" aria-label="화면 조작">
+  <button class="sl-fs-btn" type="button" aria-label="전체화면" title="전체화면 (F)">
+    <svg class="sl-fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+    <svg class="sl-fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+  </button>
+</div>
+<style>
+  .sl-fs { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; padding: 4px; background: #000; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.92); transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); }
+  .sl-fs[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+  .sl-fs-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255,255,255,0.72); width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+  .sl-fs-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .sl-fs-btn:focus { outline: none; }
+  .sl-fs-btn svg { width: 14px; height: 14px; display: block; }
+  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+  @media print { .sl-fs { display: none !important; } }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.sl-fs');
+  var btn = bar.querySelector('.sl-fs-btn');
+  var timer = null;
+  function show() {
+    bar.setAttribute('data-visible', '');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+  }
+  function toggle() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    } else {
+      var el = d.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(); btn.blur(); show(); });
+  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup'].forEach(function (t) {
+    bar.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
+  bar.addEventListener('mouseleave', show);
+  document.addEventListener('mousemove', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'f' || e.key === 'F') { toggle(); }
+  });
 })();
 </script>
 </body>
