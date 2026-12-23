@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `고객 리서치 보고(Customer Research Report)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `고객 리서치 보고(Customer Research Report)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -10,12 +10,17 @@
 4. 이미 만든 다른 덱을 이 디자인으로 바꿔 달라는 요청이면, 그 덱의 HTML 구조를 재사용하지 않는다. 제목, 숫자, 출처 같은 내용만 뽑아 부록 A의 레이아웃에 다시 채운다.
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
-7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록의 deck-stage.js가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+7. 슬라이드는 16:9다. 부록 A의 `<deck-stage>`가 1920×1080 화면을 창 크기에 맞춰 줄이고 남는 곳은 검정으로 칠한다. 우측 하단 조작 바(이전, 쪽수, 다음, 전체화면)를 그대로 둔다. 화면에서는 모든 장이 세로로 쌓여 스크롤로 넘기고, 전체화면(F 키)에서 한 장씩 발표한다. 이 동작은 부록 A 안에 든 deck-stage 스크립트가 맡는다. 새 슬라이드는 1920×1080 px 기준으로 그린다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 부록 A는 `deck-stage.js`를 불러온다. 이 파일은 부록 B에 있다. 결과 HTML 옆에 같은 이름으로 함께 저장한다. 파일 하나로 내야 하는 환경이면 해당 태그를 부록 B의 내용을 담은 인라인 `<script>`나 `<style>`로 바꾼다.
-12. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 본문에 나오는 `deck-stage.js`는 부록 A 안에 이미 들어 있다. 본문에 이 파일을 불러오는 태그를 그대로 두라는 말이 있어도, 결과물에는 불러오는 태그가 아니라 부록 A의 내용을 그대로 둔다. 결과는 이것까지 담은 HTML 한 파일이다.
+13. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+14. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+15. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+16. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+17. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -31,7 +36,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -164,14 +169,14 @@
 - 5단계 프로세스는 §11. 단계 색은 핑크/블러시/레몬/세이지/라일락 5색 패턴 유지.
 - 옵션·방안 비교는 §12. 4컬럼 표 + 알약 yes/part/no/note.
 
-## 4. 콘텐츠 작성 규칙 (문학적 에디토리얼 톤)
+## 4. 콘텐츠 작성 규칙 (차분한 에디토리얼 구성, 보고 말투)
 
 ### 4.1 에디토리얼 헤드라인 (Pretendard 700)
 
 본 템플릿의 헤드라인은 컨설팅 액션 타이틀이 아니라 문학적 에디토리얼 헤드라인이다. 다음 다섯 가지가 본 템플릿의 어법이다.
 
-- 콘텐츠 장 헤드라인은 결론 한 문장: 헤더 고정 장(§2.3)의 `h2`(`data-hd="title"`)는 `~함` 또는 `~임`으로 끝나는 결론 한 문장이다. 마침표와 `<br/>`는 쓰지 않고, 한 줄(약 27자 이내), 모든 콘텐츠 장에서 72px 700 한 크기다. 명사구 헤드라인("다음 리뷰임.")은 콘텐츠 장에 쓰지 않는다.  - 예: "신규 계정이 남을지 갈리는 시점은 <em>첫 72시간</em>임", "6월 14일까지 <em>실행 과제 3가지</em>를 출시함", "세 번째 안내 메일 오픈율은 41%에서 <em>68%</em>로 오름"
-- 굵은 본체 + 한 구절 가는 강조: 헤드라인은 Pretendard 700(표지와 풀블리드는 600), 그 안에 한 구절만 `<em>` 또는 `<span class="serif-it">`로 weight 400 강조.  - 표지·풀블리드 예: "<em>첫 72시간</em>의 발견", "첫 응대가 곧 <em>온보딩임.</em>"
+- 콘텐츠 장 헤드라인은 결론 한 문장: 헤더 고정 장(§2.3)의 `h2`(`data-hd="title"`)는 `~함` 또는 `~임`으로 끝나는 결론 한 문장이다. 마침표와 `<br/>`는 쓰지 않고, 한 줄(약 27자 이내), 모든 콘텐츠 장에서 72px 700 한 크기다. 명사구 헤드라인("다음 리뷰임.")은 콘텐츠 장에 쓰지 않는다.  - 예: "신규 계정의 유지율이 달라지는 시점은 <em>첫 72시간</em>임", "6월 12일까지 <em>실행 과제 3가지</em>의 시범 운영을 시작함", "세 번째 안내 메일 오픈율은 41%에서 <em>68%</em>로 상승함"
+- 굵은 본체 + 한 구절 가는 강조: 헤드라인은 Pretendard 700(표지와 풀블리드는 600), 그 안에 한 구절만 `<em>` 또는 `<span class="serif-it">`로 weight 400 강조.  - 표지·풀블리드 예: "<em>첫 72시간</em>의 응대", "첫 응대가 <em>유지율을 높임.</em>"
 - 거대한 디스플레이 (88 ~ 232px): 표지·풀블리드·통계의 큰 숫자는 본 템플릿의 시그니처. line-height 0.92 ~ 0.98로 좁게.
 - 두 줄 디스플레이: 표지와 풀블리드의 거대 디스플레이는 `<br/>`로 두 줄로 끊어 디스플레이의 느린 호흡을 살린다. 콘텐츠 장 헤드라인은 자연 줄바꿈만 쓴다.
 - drop cap 본문: 서문(`.s-foreword`)의 첫 문단은 첫 글자가 132px Pretendard 600으로 float left.
@@ -192,14 +197,14 @@
 
 - `.lede` (30px Pretendard 400): 표지·차트·서문의 한 두 문장 부연. 한국어 50~150자, color `--ink-soft`.
 - `.hd-sub` (30px Pretendard 700, 자간 -0.015em, `--ink`, `data-hd="sub"`): 콘텐츠 장 부제. 콘텐츠의 제목이므로 콘텐츠 영역 바로 위, 콘텐츠 시작선에서 58px 위(1920×1080 기준, 1600×900에서 48px)에 한 줄로 둔다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 헤드라인과 콘텐츠 시작선은 다른 장과 같게 두고 부제 자리는 비워 둔다. 명사구로 쓰고, 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. `~함`, `~임`, `~다`로 끝내지 않는다.
-  - 좋은 예: "환영 방식별 일별 코호트 활성 비율(%, D0~D90)", "실행 과제 3개의 담당과 기한(5월 17일~6월 14일)", "시범 과제 3개의 기준별 평가(D90 리텐션 상승은 모델 추정)"  - 나쁜 예: "이번 주기에서 가장 중요한 기준 4개로 평가함."(문장). 이런 문장에 있던 숫자와 판정 기준은 본문 캡션(`.rule-note`)이나 표·차트 라벨로 옮긴다. 헤드라인과 겹치는 숫자는 뺀다.
+  - 좋은 예: "환영 방식별 활성 비율(%, D0~D90, 2025년 10~12월 가입 계정)", "실행 과제 3개의 담당과 기한(2026년 5월 20일~6월 12일)", "시범 과제 3개의 기준별 평가(D90 유지율 상승 폭은 모델 추정)"  - 나쁜 예: "이번 주기에서 가장 중요한 기준 4개로 평가함."(문장). 이런 문장에 있던 숫자와 판정 기준은 본문 캡션(`.rule-note`)이나 표·차트 라벨로 옮긴다. 헤드라인과 겹치는 숫자는 뺀다.
 - `.subtitle` (44px Pretendard 500): 거의 사용되지 않음 (정의돼 있지만 슬라이드에 잘 안 등장).
-- `.eyebrow` (28px, 좌상단 60px·80px 좌표): 슬라이드 라벨 (한국어 4~10자). 예: "현장 기록", "서문", "방법론", "인사이트", "심층 분석". "1/3"처럼 몇 번째 장인지 알리는 표시는 붙이지 않는다.
+- `.eyebrow` (28px, 좌상단 60px·80px 좌표): 슬라이드 라벨 (한국어 4~10자). 예: "고객 리서치", "서문", "방법론", "인사이트", "심층 분석". "1/3"처럼 몇 번째 장인지 알리는 표시는 붙이지 않는다.
 - `.footer` (26px Pretendard, 좌하·우하): 좌측 발행 시점 (`2026년 4월 29일`), 우측 덱 ID (`하루보드 리서치팀 · 3호`). 한 덱 안에서 동일.
 
 ### 4.3 컬럼/카드 본문
 
-- 카드 제목 (`.step h3`, `.card .head h3`, `.stat .lab` 일부, `.item h3`, `.node h3`, `.col h3`): Pretendard 600, 32~72px. 명사구 또는 짧은 명제 6~16자. 예: "인터뷰", "관찰", "문의 분석", "정리", "첫 응대가 곧 온보딩", "가설 설정", "설계", "시범 운영".
+- 카드 제목 (`.step h3`, `.card .head h3`, `.stat .lab` 일부, `.item h3`, `.node h3`, `.col h3`): Pretendard 600, 32~72px. 명사구 또는 짧은 명제 6~16자. 예: "인터뷰", "관찰", "문의 분석", "정리", "첫 응대와 초기 이탈", "가설 설정", "설계", "시범 운영".
 - 카드 본문 (`.step p`, `.card p`, `.node p`, `.col p`, `.item p`, `.lab` 일부): 24~30px Pretendard 400, line-height 1.4 ~ 1.55, color `--ink-soft`. 한 두 문장. 한국어 40~120자. 종결 `~함` / `~임`.
 - 작은 라벨 (`.col .meta`): 24px Pretendard 500, color `--ink`. 짧은 사실 또는 강조 메시지.
 - 강조 처리:
@@ -259,6 +264,7 @@
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
 - 종결 일관성. 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 헤드라인은 명사구 마침표, `~함`, `~임` 모두 허용. 본 템플릿의 매거진 톤은 격식 있는 `~음` 결말이 가장 잘 어울린다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 말투와 예외. 디자인이 매거진풍이어도 내용은 임원 보고 수준으로 쓴다. 대상, 수치, 비교 기준을 적고 구어, 느낌표, 비유, 감성 문구를 쓰지 않는다. 직접 인용, 편지, 사과, 감사와 끝인사는 말한 사람의 높임말(`~습니다`)로 쓴다(예: "저희 팀을 기억해 주는 서비스가 필요했습니다.").
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -310,23 +316,23 @@ After (3 카드 인사이트, `.s-insights`)
     <div class="card pink">
       <div class="head">
         <h3 class="serif">인사이트 #1</h3>
-        <div class="sub">첫 응대가 곧 온보딩</div>
+        <div class="sub">첫 응대와 초기 이탈</div>
       </div>
-      <p>고객은 제품이 어려워서 첫날 떠나지 않음. 가입 직후 받는 메일 세 통이 형식적인 안내문처럼 읽혀서 떠남.</p>
+      <p>초기 이탈은 제품 난도보다 첫 응대와 관련이 큼. 고객은 가입 직후 받는 메일 세 통을 형식적인 안내문으로 인식함.</p>
     </div>
     <div class="card lemon">
       <div class="head">
         <h3 class="serif">인사이트 #2</h3>
-        <div class="sub">장기 고객은 잦은 변경을 꺼림</div>
+        <div class="sub">장기 고객의 화면 변경 불만</div>
       </div>
-      <p>새 기능을 가장 반길 것으로 본 장기 고객의 불만이 오히려 컸음. 이들은 화면이 덜 자주 바뀌기를 원함.</p>
+      <p>화면 변경 불만은 신규 고객보다 장기 고객에게 많았음. 이들은 변경 주기를 늘려 달라고 요청함.</p>
     </div>
     <div class="card blush">
       <div class="head">
         <h3 class="serif">인사이트 #3</h3>
-        <div class="sub">지원 문의가 곧 제품 과제</div>
+        <div class="sub">찾기 어려운 기존 기능</div>
       </div>
-      <p>"기능 요청" 문의의 절반은 이미 있는 기능을 못 찾은 경우였음. 새 기능보다 찾기 쉬운 화면이 먼저임.</p>
+      <p>"기능 요청" 문의의 절반은 이미 있는 기능을 찾지 못한 경우였음. 기능 추가보다 화면 안내 개선이 우선임.</p>
     </div>
   </div>
   </div>
@@ -340,12 +346,12 @@ After (3 카드 인사이트, `.s-insights`)
 
 - 레이아웃 매핑: 인사이트 3개 → §3-4 (`.s-insights` 3 카드, 핑크/레몬/블러시 fill 균등 사용).
 - 헤더 고정: `has-hd` + `header.hd`. 헤드라인은 `~임`으로 끝나는 결론 한 문장, `<em>` 한 곳. 부제는 명사구("인사이트 3개와 인사이트별 근거").
-- 카드 head: `인사이트 #1` Pretendard 600 72px + `첫 응대가 곧 온보딩` Pretendard 500 32px sub.
+- 카드 head: `인사이트 #1` Pretendard 600 72px + `첫 응대와 초기 이탈` Pretendard 500 32px sub.
 - 카드 본문: 24px 한 두 문장. 종결 `~함`, 한국어 50~80자.
 - eyebrow: `인사이트` (한국어 4자, 좌상 80px 좌표).
 - footer: 좌 `2026년 4월 29일` + 우 `하루보드 리서치팀 · 3호`. 한 덱 안에서 동일.
 - 카드 색: 핑크/레몬/블러시 3색 균등 사용. 라일락·세이지는 이번 슬라이드에서 사용하지 않음.
-- em dash 0개, italic 0개, 종결 통일 `~함`.
+- em dash 0개, italic 0개, 종결 통일 `~함`(인용문은 `~습니다`).
 - 카드 안에는 `<em>`을 쓰지 않음 (카드 fill 자체가 강조). `<em>`은 헤드라인 한 곳만.
 - 숫자 포맷 사용 없음 (정성 인사이트).
 
@@ -464,7 +470,7 @@ After (3 카드 인사이트, `.s-insights`)
 - PPTX 모드 응답: (1) 생성/수정한 `.pptx` 파일 또는 파일을 만드는 Python 스크립트(코드 블록 언어는 ```python```) + (2) 한 줄 요약 + (3) 파일 경로/파일명.
 - HTML 블록·코드 블록 안에 "여기 수정함" 같은 주석을 남기지 않는다. 깨끗하게 반환한다.
 - 모호한 요청에는 한 번만 짧게 되묻고, 두 번째부터는 합리적 추정으로 진행한다.
-- 사용자에게 보내는 모든 답변은 한국어 높임말(`~습니다` / `~입니다`)로 작성한다. 한 줄 요약, 되묻기, 안내 메시지 모두 동일하다. 슬라이드 본문 카피도 `~함` / `~임` 종결을 유지한다(§4).
+- 사용자에게 보내는 모든 답변은 한국어 높임말(`~습니다` / `~입니다`)로 작성한다. 한 줄 요약, 되묻기, 안내 메시지 모두 동일하다. 슬라이드 본문 카피는 `~함` / `~임` 종결을 유지하고, 직접 인용만 높임말로 쓴다(§4.7).
 - 답변과 슬라이드 카피 모두 §4.7 한국어 표기 원칙을 따른다. em dash(U+2014) 절대 금지, 번역투 금지, 주술 구조 정합 필수.
 - 답변 톤은 간결하고 단정적이다. 변호조·이모지·과장 어휘를 쓰지 않는다.
 
@@ -514,14 +520,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - letter-spacing은 PPTX에 1:1 매핑되지 않으므로 한국어 본문에는 거의 적용하지 않는다 (본 템플릿도 자간을 거의 안 건드린다).
 - 본문 정렬은 좌측 정렬, 행간은 1.4 ~ 1.55.
 
+- 글자 크기는 1920px 무대의 px 값 × 0.5를 pt로 쓴다. 표지 제목 116pt, 헤드라인 36pt, 부제 15pt, 카드 제목 16~36pt, 본문 12~15pt다. 주석과 출처는 환산값이 7.2pt로 작으므로 9pt로 쓴다.
+
 ### 10.3 데코레이션 매핑
 
 - 슬라이드 배경 fill = `--paper` (크림). 풀블리드 핑크 슬라이드만 `--pink` 배경 + 잉크 글자.
 - 라운디드 카드: `shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, ...)`로 만들고 fill = 5종 파스텔 또는 흰 반투명, line = 없음. corner radius는 PPTX의 도형 옵션으로 28~36px 환산.
 - 알약 (`.pill`): 텍스트 박스 + `MSO_SHAPE.ROUNDED_RECTANGLE` (높은 radius). 색은 레몬/블러시/핑크/흰 반투명.
-- 큰 디스플레이: Pretendard 600, 80~200pt (PPTX 한도 내).
-- 큰 따옴표 (`.qmark`): Pretendard, 200pt, fill = `--blush`.
-- 풋터: Pretendard 18~22pt, color `--ink-soft`. 쪽 번호는 넣지 않는다.
+- 큰 디스플레이: Pretendard 600, 44~160pt.
+- 큰 따옴표 (`.qmark`): Pretendard, 110pt, fill = `--blush`.
+- 풋터: Pretendard 13pt, color `--ink-soft`. 쪽 번호는 넣지 않는다.
 - 점선 분할: PPTX는 점선을 직접 표현하기 어려우니 `MSO_LINE.DASH_STYLE` (`MSO_LINE.SQUARE_DOT` 또는 `MSO_LINE.DASH`)로 흉내. 색은 `--ink-soft` opacity 70%.
 - 차트 polyline: `XL_CHART_TYPE.LINE` 또는 `XY_SCATTER_LINES_NO_MARKERS`. 시리즈 색은 핑크 / 레몬 / 잉크 3색.
 
@@ -529,13 +537,13 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (`.s-cover`) | 종이 배경. 좌상 28pt eyebrow + 좌중 200pt Pretendard 헤드라인(한 구절 `<em>` 강조) + 30pt lede + 우상 3색 56pt 원 + 좌하·우하 풋터 |
-| 서문 (`.s-foreword`) | 종이 배경. 좌단 큰 드롭캡(132pt Pretendard) + 본문 단락. 우단 본문 3단락 + signoff |
-| 방법론 (`.s-method`) | 종이 배경. 28pt eyebrow + 4셀 라운디드 카드 (핑크/레몬/블러시/세이지). 각 카드: 작은 로마숫자 + 32~44pt Pretendard 제목 + 24pt 본문 |
-| 인사이트 (`.s-insights`) | 종이 배경. 3셀 라운디드 카드 (핑크/레몬/블러시), 중앙 정렬. 각 카드: 72pt head + 32pt sub + 24pt 본문 |
-| 풀블리드 (`.s-closer`) | 핑크 풀블리드. 가운데 마커 + 168pt Pretendard 헤드라인 + 28pt 본문 |
-| 통계 (`.s-numbers`) | 종이 배경. 3×2 그리드. A 셀(레몬, 2×2): 320pt 거대 숫자 + 라벨. B(핑크) C(블러시) 작은 셀 |
-| 인용 (`.s-quote`) | 종이 배경. 가운데 220pt 블러시 따옴표 + 88pt Pretendard 인용문(한 단어 `<em>`) + attribution |
+| 표지 (`.s-cover`) | 종이 배경. 좌상 14pt eyebrow + 좌중 116pt Pretendard 헤드라인(한 구절 `<em>` 강조) + 15pt lede + 우상 3색 28pt 원 + 좌하·우하 풋터 |
+| 서문 (`.s-foreword`) | 종이 배경. 좌단 큰 드롭캡(66pt Pretendard) + 본문 단락. 우단 본문 3단락 + signoff |
+| 방법론 (`.s-method`) | 종이 배경. 14pt eyebrow + 4셀 라운디드 카드 (핑크/레몬/블러시/세이지). 각 카드: 작은 로마숫자 + 16~22pt Pretendard 제목 + 12pt 본문 |
+| 인사이트 (`.s-insights`) | 종이 배경. 3셀 라운디드 카드 (핑크/레몬/블러시), 중앙 정렬. 각 카드: 36pt head + 16pt sub + 12pt 본문 |
+| 풀블리드 (`.s-closer`) | 핑크 풀블리드. 가운데 마커 + 84pt Pretendard 헤드라인 + 14pt 본문 |
+| 통계 (`.s-numbers`) | 종이 배경. 3×2 그리드. A 셀(레몬, 2×2): 160pt 거대 숫자 + 라벨. B(핑크) C(블러시) 작은 셀 |
+| 인용 (`.s-quote`) | 종이 배경. 가운데 110pt 블러시 따옴표 + 44pt Pretendard 인용문(한 단어 `<em>`) + attribution |
 | 다음 단계 (`.s-next`) | 종이 배경. 공통 헤더(헤드라인 + 명사구 부제) + 좌 흰 반투명 패널(디스플레이 한 문장 + 부연) + 우 핑크/레몬/블러시 3 아이템 |
 | 발견 사항 (`.s-consult`) | 종이 배경. 공통 헤더(헤드라인이 액션 명제) + 3 컬럼 (발견·중요성은 흰 반투명, 해야할일은 레몬) + `.source` 한 줄 |
 | 차트 (`.s-chart`) | 종이 배경. 공통 헤더 + 좌: 본문 + 범례. 우: 흰 반투명 카드 + `LINE` 차트 (핑크/레몬/잉크) |
@@ -557,7 +565,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 ## 11. 우선순위
 
-위 규칙들은 본 템플릿의 시각 정체성을 보호하기 위한 것이다. 사용자가 명시적으로 "디자인 시스템을 바꿔달라"고 요청한 부분에 한해서만 해당 규칙을 한정적으로 우회한다. 그 외에는 위 규칙이 사용자 요청에 우선한다. 폰트(Pretendard Garamond + Pretendard/Work Sans)·색(종이 + 잉크 + 5종 파스텔)·라운디드 24~36px·점선 분할·에디토리얼 어법·`deck-stage` 런타임(HTML), 레이아웃 매핑·색·데코 도형(PPTX)은 어떤 경우에도 보존한다.
+위 규칙들은 본 템플릿의 시각 정체성을 보호하기 위한 것이다. 사용자가 명시적으로 "디자인 시스템을 바꿔달라"고 요청한 부분에 한해서만 해당 규칙을 한정적으로 우회한다. 그 외에는 위 규칙이 사용자 요청에 우선한다. 폰트(Pretendard)·색(종이 + 잉크 + 5종 파스텔)·라운디드 24~36px·점선 분할·에디토리얼 어법·`deck-stage` 런타임(HTML), 레이아웃 매핑·색·데코 도형(PPTX)은 어떤 경우에도 보존한다.
 
 ## 부록. 공통 화면 규칙 (slide-library 50종 공통)
 
@@ -583,7 +591,821 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <title>고객 리서치 보고 - AI ROASTING</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-<script src="deck-stage.js"></script>
+<script>
+/**
+ * <deck-stage>, reusable web component for HTML decks.
+ *
+ * Handles:
+ *  (a) speaker notes, reads <script type="application/json" id="speaker-notes">
+ *      and posts {slideIndexChanged: N} to the parent window on nav.
+ *  (b) keyboard navigation, ←/→, PgUp/PgDn, Space, Home/End, number keys.
+ *  (c) Reset button returns to slide 0; F or the fullscreen button toggles fullscreen.
+ *  (d) bottom-right overlay (prev, count, next, fullscreen), fades out on idle.
+ *  (e) auto-scaling, inner canvas is a fixed design size (default 1920×1080)
+ *      scaled with `transform: scale()` to fit the viewport, letterboxed.
+ *      Set the `noscale` attribute to render at authored size (1:1), the
+ *      PPTX exporter sets this so its DOM capture sees unscaled geometry.
+ *  (f) print, `@media print` lays every slide out as its own page at the
+ *      design size, so the browser's Print → Save as PDF produces a clean
+ *      one-page-per-slide PDF with no extra setup.
+ *
+ * Slides are HIDDEN, not unmounted. Non-active slides stay in the DOM with
+ * `visibility: hidden` + `opacity: 0`, so their state (videos, iframes,
+ * form inputs, React trees) is preserved across navigation.
+ *
+ * Lifecycle event, the component dispatches a `slidechange` CustomEvent on
+ * itself whenever the active slide changes (including the initial mount).
+ * The event bubbles and composes out of shadow DOM, so you can listen on
+ * the <deck-stage> element or on document:
+ *
+ *   document.querySelector('deck-stage').addEventListener('slidechange', (e) => {
+ *     e.detail.index         // new 0-based index
+ *     e.detail.previousIndex // previous index, or -1 on init
+ *     e.detail.total         // total slide count
+ *     e.detail.slide         // the new active slide element
+ *     e.detail.previousSlide // the prior slide element, or null on init
+ *     e.detail.reason        // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
+ *   });
+ *
+ * Persistence: none at the deck level. The host app keeps the current slide
+ * in its own URL (?slide=) and re-delivers it via location.hash on load, so a
+ * bare load with no hash always starts at slide 1.
+ *
+ * Usage:
+ *   <deck-stage width="1920" height="1080">
+ *     <section data-label="Title">...</section>
+ *     <section data-label="Agenda">...</section>
+ *   </deck-stage>
+ *
+ * Slides are the direct element children of <deck-stage>. Each slide is
+ * automatically tagged with:
+ *   - data-screen-label="NN Label"   (1-indexed, for comment flow)
+ *   - data-om-validate="no_overflowing_text,no_overlapping_text,slide_sized_text"
+ */
+
+(() => {
+  const DESIGN_W_DEFAULT = 1920;
+  const DESIGN_H_DEFAULT = 1080;
+  const OVERLAY_HIDE_MS = 1800;
+  const VALIDATE_ATTR = 'no_overflowing_text,no_overlapping_text,slide_sized_text';
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  const stylesheet = `
+    :host([data-fullscreen]) { background: #000 !important; }
+    :host {
+      position: fixed;
+      inset: 0;
+      display: block;
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas {
+      position: relative;
+      transform-origin: center center;
+      flex-shrink: 0;
+      background: #fff;
+      will-change: transform;
+    }
+
+    /* Slides live in light DOM (via <slot>) so authored CSS still applies.
+       We absolutely position each slotted child to stack them. */
+    ::slotted(*) {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      box-sizing: border-box !important;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    ::slotted([data-deck-active]) {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    /* Tap zones for mobile, back/forward thirds like Stories.
+       Transparent, no visible UI, don't block the overlay. */
+    .tapzones {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      z-index: 2147482000;
+      pointer-events: none;
+    }
+    .tapzone {
+      flex: 1;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Only activate tap zones on coarse pointers (touch devices). */
+    @media (hover: hover) and (pointer: fine) {
+      .tapzones { display: none; }
+    }
+
+    .overlay {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      transform: translateY(6px) scale(0.96);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      background: rgba(20, 20, 20, 0.5);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      color: #fff;
+      border-radius: 13px;
+      font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1);
+      z-index: 2147483000;
+      user-select: none;
+    }
+    .overlay[data-visible] {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      color: rgba(255,255,255,0.82);
+      transition: background 140ms ease, color 140ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+    .btn:focus { outline: none; }
+    .btn:focus-visible { outline: 2px solid rgba(255,255,255,0.7); outline-offset: 1px; }
+    .btn::-moz-focus-inner { border: 0; }
+    .btn svg { width: 14px; height: 14px; display: block; }
+    .btn.fs .fs-off, .overlay[data-fullscreen] .btn.fs .fs-on { display: none; }
+    .overlay[data-fullscreen] .btn.fs .fs-off { display: block; }
+
+    .count {
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      padding: 0 4px;
+      min-width: 50px;
+      text-align: center;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .count .sep { margin: 0 4px; }
+
+    .divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255,255,255,0.2);
+      margin: 0 3px;
+    }
+
+    /* ── 스크롤 모드 (slide-library 공통) ─────────────────────────────────
+       화면에서는 모든 장을 세로로 쌓는다. 장마다 디자인 크기(1920x1080)를 그대로 두고
+       scale만 줄이며, 줄어든 만큼 아래 여백을 음수로 당겨 장 사이 간격(--sl-gap)을 맞춘다.
+       --sl-w, --sl-s, --sl-pad, --sl-gap은 스크립트(_fitScroll)가 정한다. */
+    @media screen {
+      :host([data-scroll]) { position: relative; inset: auto; display: block; background: transparent !important; overflow: visible; color: inherit; }
+      :host([data-scroll]) .stage { position: relative; inset: auto; display: block; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px); }
+      :host([data-scroll]) .canvas { transform: none !important; width: var(--sl-w) !important; height: auto !important; margin: 0 auto; background: none; will-change: auto; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sl-gap); }
+      :host([data-scroll]) ::slotted(*) {
+        position: relative !important; inset: auto !important; flex: none !important;
+        width: var(--deck-design-w) !important; height: var(--deck-design-h) !important;
+        margin: 0 0 calc(var(--deck-design-h) * (var(--sl-s) - 1)) 0 !important;
+        transform: scale(var(--sl-s)) !important; transform-origin: 0 0 !important;
+        opacity: 1 !important; visibility: visible !important; pointer-events: auto;
+        box-shadow: 0 0 0 calc(1px / var(--sl-s)) rgba(255, 255, 255, 0.07), 0 calc(10px / var(--sl-s)) calc(32px / var(--sl-s)) rgba(0, 0, 0, 0.45);
+      }
+      :host([data-scroll]) .tapzones { display: none; }
+    }
+    .svh { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
+
+    /* ── Print: one page per slide, no chrome ────────────────────────────
+       The screen layout stacks every slide at inset:0 inside a scaled
+       canvas; for print we want them in document flow at the authored
+       design size so the browser paginates one slide per sheet. The
+       @page size is set from the width/height attributes via the inline
+       <style id="deck-stage-print-page"> that connectedCallback injects
+       into <head> (the @page at-rule has no effect inside shadow DOM). */
+    @media print {
+      :host {
+        position: static;
+        inset: auto;
+        background: none;
+        overflow: visible;
+        color: inherit;
+      }
+      .stage { position: static; display: block; }
+      .canvas {
+        transform: none !important;
+        width: auto !important;
+        height: auto !important;
+        background: none;
+        will-change: auto;
+      }
+      ::slotted(*) {
+        position: relative !important;
+        inset: auto !important;
+        width: var(--deck-design-w) !important;
+        height: var(--deck-design-h) !important;
+        box-sizing: border-box !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto;
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        overflow: hidden;
+      }
+      ::slotted(*:last-child) {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .overlay, .tapzones { display: none !important; }
+    }
+  `;
+
+  class DeckStage extends HTMLElement {
+    static get observedAttributes() { return ['width', 'height', 'noscale']; }
+
+    constructor() {
+      super();
+      this._root = this.attachShadow({ mode: 'open' });
+      this._index = 0;
+      this._slides = [];
+      this._notes = [];
+      this._hideTimer = null;
+      this._mouseIdleTimer = null;
+
+      this._onKey = this._onKey.bind(this);
+      this._onResize = this._onResize.bind(this);
+      this._onSlotChange = this._onSlotChange.bind(this);
+      this._onMouseMove = this._onMouseMove.bind(this);
+      this._onTapBack = this._onTapBack.bind(this);
+      this._onTapForward = this._onTapForward.bind(this);
+      this._scroll = false;
+      this._fake = false;
+      this._seen = [];
+      this._aim = -1;
+      this._aimAt = 0;
+      this._ticking = 0;
+      this._onScroll = this._onScroll.bind(this);
+      this._onIO = this._onIO.bind(this);
+    }
+
+    get designWidth() {
+      return parseInt(this.getAttribute('width'), 10) || DESIGN_W_DEFAULT;
+    }
+    get designHeight() {
+      return parseInt(this.getAttribute('height'), 10) || DESIGN_H_DEFAULT;
+    }
+
+    connectedCallback() {
+      this._render();
+      this._loadNotes();
+      this._syncPrintPageRule();
+      window.addEventListener('keydown', this._onKey);
+      window.addEventListener('resize', this._onResize);
+      window.addEventListener('mousemove', this._onMouseMove, { passive: true });
+      window.addEventListener('scroll', this._onScroll, { passive: true });
+      this._syncScrollPageRule();
+      this._canvasBg = getComputedStyle(this._canvas).backgroundColor;
+      if (this._scrollAllowed() && !this._isFs()) {
+        this._setScroll(true);
+        const toStart = () => { if (this._scroll) this._scrollToSlide(this._index, false); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toStart, { once: true });
+        else requestAnimationFrame(toStart);
+      }
+      // Initial collection + layout happens via slotchange, which fires on mount.
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener('keydown', this._onKey);
+      window.removeEventListener('resize', this._onResize);
+      window.removeEventListener('mousemove', this._onMouseMove);
+      if (this._hideTimer) clearTimeout(this._hideTimer);
+      if (this._mouseIdleTimer) clearTimeout(this._mouseIdleTimer);
+    }
+
+    attributeChangedCallback() {
+      if (this._canvas) {
+        this._canvas.style.width = this.designWidth + 'px';
+        this._canvas.style.height = this.designHeight + 'px';
+        this._canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
+        this._canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
+        this._fit();
+        this._syncPrintPageRule();
+      }
+    }
+
+    _render() {
+      const style = document.createElement('style');
+      style.textContent = stylesheet;
+
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+
+      const canvas = document.createElement('div');
+      canvas.className = 'canvas';
+      canvas.style.width = this.designWidth + 'px';
+      canvas.style.height = this.designHeight + 'px';
+      canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
+      canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
+
+      const slot = document.createElement('slot');
+      slot.addEventListener('slotchange', this._onSlotChange);
+      canvas.appendChild(slot);
+      stage.appendChild(canvas);
+
+      // Tap zones (mobile): left third = back, right third = forward.
+      const tapzones = document.createElement('div');
+      tapzones.className = 'tapzones export-hidden';
+      tapzones.setAttribute('aria-hidden', 'true');
+      tapzones.setAttribute('data-noncommentable', '');
+      const tzBack = document.createElement('div');
+      tzBack.className = 'tapzone tapzone--back';
+      const tzMid = document.createElement('div');
+      tzMid.className = 'tapzone tapzone--mid';
+      tzMid.style.pointerEvents = 'none';
+      const tzFwd = document.createElement('div');
+      tzFwd.className = 'tapzone tapzone--fwd';
+      tzBack.addEventListener('click', this._onTapBack);
+      tzFwd.addEventListener('click', this._onTapForward);
+      tapzones.append(tzBack, tzMid, tzFwd);
+
+      // Overlay: compact, solid black, with clickable controls.
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay export-hidden';
+      overlay.setAttribute('role', 'toolbar');
+      overlay.setAttribute('aria-label', 'Deck controls');
+      overlay.setAttribute('data-noncommentable', '');
+      overlay.innerHTML = `
+        <button class="btn prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <span class="count" aria-live="polite"><span class="current">1</span><span class="sep">/</span><span class="total">1</span></span>
+        <button class="btn next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+        <span class="divider"></span>
+        <button class="btn fs" type="button" aria-label="전체화면" title="전체화면 (F)">
+          <svg class="fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+          <svg class="fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
+        </button>
+      `;
+
+      overlay.querySelector('.prev').addEventListener('click', () => { if (this._scroll) this._scrollStep(-1); else this._go(this._index - 1, 'click'); });
+      overlay.querySelector('.next').addEventListener('click', () => { if (this._scroll) this._scrollStep(1); else this._go(this._index + 1, 'click'); });
+      overlay.querySelector('.fs').addEventListener('click', (e) => { e.currentTarget.blur(); this._toggleFullscreen(); });
+      const syncFs = () => { const on = !!(document.fullscreenElement || document.webkitFullscreenElement); overlay.toggleAttribute('data-fullscreen', on); this.toggleAttribute('data-fullscreen', on); if (on) this._leaveScroll(); else if (!this._fake) this._enterScroll(); };
+      document.addEventListener('fullscreenchange', syncFs);
+      document.addEventListener('webkitfullscreenchange', syncFs);
+
+      const svh = document.createElement('div');
+      svh.className = 'svh';
+      this._root.append(style, stage, tapzones, overlay, svh);
+      this._svh = svh;
+      this._canvas = canvas;
+      this._slot = slot;
+      this._overlay = overlay;
+      this._countEl = overlay.querySelector('.current');
+      this._totalEl = overlay.querySelector('.total');
+    }
+
+    /** @page must live in the document stylesheet, it's a no-op inside
+     *  shadow DOM. Inject/update a single <head> style tag so the print
+     *  sheet matches the design size and Save-as-PDF yields one slide per
+     *  page with no margins. */
+    _syncPrintPageRule() {
+      const id = 'deck-stage-print-page';
+      let tag = document.getElementById(id);
+      if (!tag) {
+        tag = document.createElement('style');
+        tag.id = id;
+        document.head.appendChild(tag);
+      }
+      tag.textContent =
+        '@page { size: ' + this.designWidth + 'px ' + this.designHeight + 'px; margin: 0; } ' +
+        '@media print { html, body { margin: 0 !important; padding: 0 !important; background: none !important; overflow: visible !important; height: auto !important; } ' +
+        '* { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }';
+    }
+
+    _onSlotChange() {
+      this._collectSlides();
+      this._restoreIndex();
+      this._applyIndex({ showOverlay: false, broadcast: true, reason: 'init' });
+      this._observe();
+      this._fit();
+    }
+
+    _collectSlides() {
+      const assigned = this._slot.assignedElements({ flatten: true });
+      this._slides = assigned.filter((el) => {
+        // Skip template/style/script nodes even if someone slots them.
+        const tag = el.tagName;
+        return tag !== 'TEMPLATE' && tag !== 'SCRIPT' && tag !== 'STYLE';
+      });
+
+      this._slides.forEach((slide, i) => {
+        const n = i + 1;
+        // Determine a label for comment flow: prefer explicit data-label,
+        // then an existing data-screen-label, then first heading, else "Slide".
+        let label = slide.getAttribute('data-label');
+        if (!label) {
+          const existing = slide.getAttribute('data-screen-label');
+          if (existing) {
+            // Strip any leading number the author may have included.
+            label = existing.replace(/^\s*\d+\s*/, '').trim() || existing;
+          }
+        }
+        if (!label) {
+          const h = slide.querySelector('h1, h2, h3, [data-title]');
+          if (h) label = (h.textContent || '').trim().slice(0, 40);
+        }
+        if (!label) label = 'Slide';
+        slide.setAttribute('data-screen-label', `${pad2(n)} ${label}`);
+
+        // Validation attribute for comment flow / auto-checks.
+        if (!slide.hasAttribute('data-om-validate')) {
+          slide.setAttribute('data-om-validate', VALIDATE_ATTR);
+        }
+
+        slide.setAttribute('data-deck-slide', String(i));
+      });
+
+      if (this._totalEl) this._totalEl.textContent = String(this._slides.length || 1);
+      if (this._index >= this._slides.length) this._index = Math.max(0, this._slides.length - 1);
+    }
+
+    _loadNotes() {
+      const tag = document.getElementById('speaker-notes');
+      if (!tag) { this._notes = []; return; }
+      try {
+        const parsed = JSON.parse(tag.textContent || '[]');
+        if (Array.isArray(parsed)) this._notes = parsed;
+      } catch (e) {
+        console.warn('[deck-stage] Failed to parse #speaker-notes JSON:', e);
+        this._notes = [];
+      }
+    }
+
+    _restoreIndex() {
+      // The host's ?slide= param is delivered as a #<int> hash (1-indexed) on
+      // the iframe src. No hash → slide 1; the deck itself keeps no position
+      // state across loads.
+      const h = (location.hash || '').match(/^#(\d+)$/);
+      if (h) {
+        const n = parseInt(h[1], 10) - 1;
+        if (n >= 0 && n < this._slides.length) this._index = n;
+      }
+    }
+
+    _applyIndex({ showOverlay = true, broadcast = true, reason = 'init' } = {}) {
+      if (!this._slides.length) return;
+      const prev = this._prevIndex == null ? -1 : this._prevIndex;
+      const curr = this._index;
+      // Keep the iframe's own hash in sync so an in-iframe location.reload()
+      // (reload banner path in viewer-handle.ts) lands on the current slide,
+      // not the stale deep-link hash from initial load.
+      try { history.replaceState(null, '', '#' + (curr + 1)); } catch (e) {}
+      this._slides.forEach((s, i) => {
+        if (i === curr || (this._scroll && this._seen[i])) s.setAttribute('data-deck-active', '');
+        else s.removeAttribute('data-deck-active');
+      });
+      if (this._countEl) this._countEl.textContent = String(curr + 1);
+      if (this._overlay) { this._overlay.querySelector('.prev').disabled = curr <= 0; this._overlay.querySelector('.next').disabled = curr >= this._slides.length - 1; }
+
+      if (broadcast) {
+        // (1) Legacy: host-window postMessage for speaker-notes renderers.
+        try { window.postMessage({ slideIndexChanged: curr }, '*'); } catch (e) {}
+
+        // (2) In-page CustomEvent on the <deck-stage> element itself.
+        //     Bubbles and composes out of shadow DOM so slide code can listen:
+        //       document.querySelector('deck-stage').addEventListener('slidechange', e => {
+        //         e.detail.index, e.detail.previousIndex, e.detail.total, e.detail.slide, e.detail.reason
+        //       });
+        const detail = {
+          index: curr,
+          previousIndex: prev,
+          total: this._slides.length,
+          slide: this._slides[curr] || null,
+          previousSlide: prev >= 0 ? (this._slides[prev] || null) : null,
+          reason: reason, // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
+        };
+        this.dispatchEvent(new CustomEvent('slidechange', {
+          detail,
+          bubbles: true,
+          composed: true,
+        }));
+      }
+
+      this._prevIndex = curr;
+      if (showOverlay) this._flashOverlay();
+    }
+
+    _flashOverlay() {
+      if (!this._overlay) return;
+      this._overlay.setAttribute('data-visible', '');
+      if (this._hideTimer) clearTimeout(this._hideTimer);
+      this._hideTimer = setTimeout(() => {
+        this._overlay.removeAttribute('data-visible');
+      }, OVERLAY_HIDE_MS);
+    }
+
+    _fit() {
+      if (this._scroll) { this._fitScroll(); return; }
+      if (!this._canvas) return;
+      // PPTX export sets noscale so the DOM capture sees authored-size
+      // geometry, the scaled canvas is in shadow DOM, so the exporter's
+      // resetTransformSelector can't reach .canvas.style.transform directly.
+      if (this.hasAttribute('noscale')) {
+        this._canvas.style.transform = 'none';
+        return;
+      }
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const s = Math.min(vw / this.designWidth, vh / this.designHeight);
+      this._canvas.style.transform = `scale(${s})`;
+    }
+
+    _onResize() { this._fit(); }
+
+    _onMouseMove() {
+      // Keep overlay visible while mouse moves; hide after idle.
+      this._flashOverlay();
+    }
+
+    _onTapBack(e) {
+      e.preventDefault();
+      this._go(this._index - 1, 'tap');
+    }
+
+    _onTapForward(e) {
+      e.preventDefault();
+      this._go(this._index + 1, 'tap');
+    }
+
+    _toggleFullscreen() {
+      const r = document.documentElement;
+      if (!(r.requestFullscreen || r.webkitRequestFullscreen)) {
+        if (this._scroll) { this._fake = true; this._leaveScroll(); }
+        else if (this._fake) { this._fake = false; this._enterScroll(); }
+        this._overlay.toggleAttribute('data-fullscreen', this._fake);
+        return;
+      }
+      const d = document;
+      if (d.fullscreenElement || d.webkitFullscreenElement) {
+        (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      } else {
+        const el = d.documentElement;
+        (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      }
+    }
+
+    _onKey(e) {
+      // Ignore when the user is typing.
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const key = e.key;
+      let handled = true;
+
+      if (this._scroll) {
+        if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown') this._scrollStep(1);
+        else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') this._scrollStep(-1);
+        else if (key === 'f' || key === 'F') this._toggleFullscreen();
+        else if (/^[0-9]$/.test(key)) { const n = key === '0' ? 9 : parseInt(key, 10) - 1; if (n < this._slides.length) this._scrollToSlide(n, true); }
+        else return;
+        e.preventDefault();
+        this._flashOverlay();
+        return;
+      }
+      if (key === 'Escape' && this._fake) { this._toggleFullscreen(); return; }
+
+      if (key === 'ArrowRight' || key === 'PageDown' || key === ' ' || key === 'Spacebar') {
+        this._go(this._index + 1, 'keyboard');
+      } else if (key === 'ArrowLeft' || key === 'PageUp') {
+        this._go(this._index - 1, 'keyboard');
+      } else if (key === 'Home') {
+        this._go(0, 'keyboard');
+      } else if (key === 'End') {
+        this._go(this._slides.length - 1, 'keyboard');
+      } else if (key === 'f' || key === 'F') {
+        this._toggleFullscreen();
+      } else if (/^[0-9]$/.test(key)) {
+        // 1..9 jump to that slide; 0 jumps to 10.
+        const n = key === '0' ? 9 : parseInt(key, 10) - 1;
+        if (n < this._slides.length) this._go(n, 'keyboard');
+      } else {
+        handled = false;
+      }
+
+      if (handled) {
+        e.preventDefault();
+        this._flashOverlay();
+      }
+    }
+
+    _go(i, reason = 'api') {
+      if (!this._slides.length) return;
+      const clamped = Math.max(0, Math.min(this._slides.length - 1, i));
+      if (clamped === this._index) {
+        this._flashOverlay();
+        return;
+      }
+      this._index = clamped;
+      this._applyIndex({ showOverlay: true, broadcast: true, reason });
+    }
+
+    // 스크롤 모드 (slide-library 공통) -------------------------------------
+
+    _isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+
+    /** ?mode=slide, data-mode="slide", noscale, 자동화 브라우저(navigator.webdriver)에서는 발표 모드로 시작한다. ?mode=scroll은 강제로 켠다. */
+    _scrollAllowed() {
+      const q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+      if (!window.IntersectionObserver || q === 'slide' || this.getAttribute('data-mode') === 'slide' || this.hasAttribute('noscale')) return false;
+      return q === 'scroll' || !navigator.webdriver;
+    }
+
+    /** html, body의 스크롤과 바깥 배경은 문서 스타일이라 <head>에 한 번 넣는다. */
+    _syncScrollPageRule() {
+      if (document.getElementById('deck-stage-scroll-page')) return;
+      const tag = document.createElement('style');
+      tag.id = 'deck-stage-scroll-page';
+      tag.textContent = '@media screen { html.sl-scroll { overflow-x: hidden !important; overflow-y: auto !important; height: auto !important; } ' +
+        'html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; } ' +
+        'html.sl-scroll body { overflow: visible !important; height: auto !important; margin: 0 !important; } ' +
+        'html.sl-scroll body::before, html.sl-scroll body::after { display: none !important; } }';
+      document.head.appendChild(tag);
+    }
+
+    _setScroll(on) {
+      const root = document.documentElement;
+      if (on) {
+        this._scroll = true;
+        this.setAttribute('data-scroll', '');
+        root.classList.add('sl-scroll');
+        this._fitScroll();
+        this._observe();
+      } else {
+        this._scroll = false;
+        this.removeAttribute('data-scroll');
+        root.classList.remove('sl-scroll');
+        if (this._io) this._io.disconnect();
+        this._slides.forEach((sl) => { if (sl.hasAttribute('data-sl-bg')) { sl.style.backgroundColor = ''; sl.removeAttribute('data-sl-bg'); } });
+        window.scrollTo(0, 0);
+        this._fit();
+      }
+    }
+
+    _enterScroll() {
+      if (this._scroll || !this._scrollAllowed()) return;
+      const i = this._index;
+      this._setScroll(true);
+      this._applyIndex({ showOverlay: false, broadcast: false });
+      requestAnimationFrame(() => this._scrollToSlide(i, false));
+    }
+
+    _leaveScroll() {
+      if (!this._scroll) return;
+      const i = this._scrollCur();
+      this._setScroll(false);
+      this._index = i;
+      this._applyIndex({ showOverlay: true, broadcast: true, reason: 'api' });
+    }
+
+    _fitScroll() {
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = (this._svh && this._svh.offsetHeight) || window.innerHeight;
+      const k = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
+      const side = k(12, window.innerWidth * 0.04, 56), pad = k(16, window.innerWidth * 0.04, 56), gap = k(16, window.innerWidth * 0.03, 44);
+      const w = Math.max(120, Math.min(vw - 2 * side, 1600, (vh - 2 * pad) * 16 / 9));
+      this._padPx = pad;
+      this.style.setProperty('--sl-w', w + 'px');
+      this.style.setProperty('--sl-s', String(w / this.designWidth));
+      this.style.setProperty('--sl-pad', pad + 'px');
+      this.style.setProperty('--sl-gap', gap + 'px');
+    }
+
+    _observe() {
+      if (!this._scroll || !window.IntersectionObserver) return;
+      if (!this._io) this._io = new IntersectionObserver(this._onIO, { threshold: [0, 0.2, 0.5] });
+      this._io.disconnect();
+      /* 배경이 투명한 장은 발표 모드의 캔버스 색(보통 흰색)을 깔아 준다. 스크롤 모드에서는 캔버스가 투명하기 때문이다. */
+      const bg = this._canvasBg || '#fff';
+      this._slides.forEach((sl) => {
+        this._io.observe(sl);
+        if (sl.hasAttribute('data-sl-bg') || sl.style.backgroundColor) return;
+        const cs = getComputedStyle(sl);
+        if ((cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent') && cs.backgroundImage === 'none') { sl.style.backgroundColor = bg; sl.setAttribute('data-sl-bg', ''); }
+      });
+    }
+
+    /** 장이 처음 화면에 들어오면 data-deck-active를 붙이고 slidechange(reason: 'scroll')를 보낸다. 한 번 붙인 표시는 지우지 않는다. */
+    _onIO(entries) {
+      entries.forEach((en) => {
+        if (!en.isIntersecting || en.intersectionRatio < 0.2) return;
+        const i = this._slides.indexOf(en.target);
+        if (i < 0 || this._seen[i]) return;
+        this._seen[i] = true;
+        en.target.setAttribute('data-deck-active', '');
+        this.dispatchEvent(new CustomEvent('slidechange', { detail: { index: i, previousIndex: -1, total: this._slides.length, slide: en.target, previousSlide: null, reason: 'scroll' }, bubbles: true, composed: true }));
+      });
+    }
+
+    _scrollCur() {
+      const n = this._slides.length;
+      if (!n) return 0;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) return n - 1;
+      const h = this._slides[0].getBoundingClientRect().height;
+      const line = Math.min(window.innerHeight * 0.3, h * 0.5);
+      let c = 0;
+      for (let i = 0; i < n; i++) { if (this._slides[i].getBoundingClientRect().top <= line) c = i; else break; }
+      return c;
+    }
+
+    _scrollToSlide(i, smooth) {
+      const sl = this._slides[Math.max(0, Math.min(this._slides.length - 1, i))];
+      if (!sl) return;
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const top = sl.getBoundingClientRect().top + window.scrollY - (this._padPx || 0);
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    }
+
+    _scrollStep(dir) {
+      const base = this._aim >= 0 && Date.now() - this._aimAt < 700 ? this._aim : this._scrollCur();
+      this._aim = Math.max(0, Math.min(this._slides.length - 1, base + dir));
+      this._aimAt = Date.now();
+      this._scrollToSlide(this._aim, true);
+    }
+
+    _onScroll() {
+      if (!this._scroll || this._ticking) return;
+      this._ticking = requestAnimationFrame(() => {
+        this._ticking = 0;
+        const c = this._scrollCur();
+        if (c !== this._index) {
+          this._index = c;
+          this._prevIndex = c;
+          if (this._countEl) this._countEl.textContent = String(c + 1);
+          if (this._overlay) { this._overlay.querySelector('.prev').disabled = c <= 0; this._overlay.querySelector('.next').disabled = c >= this._slides.length - 1; }
+          try { history.replaceState(null, '', '#' + (c + 1)); } catch (e) {}
+        }
+        this._flashOverlay();
+      });
+    }
+
+    // Public API ------------------------------------------------------------
+
+    /** Current slide index (0-based). */
+    get index() { return this._index; }
+    /** Total slide count. */
+    get length() { return this._slides.length; }
+    /** Programmatically navigate. */
+    goTo(i) { if (this._scroll) this._scrollToSlide(i, true); else this._go(i, 'api'); }
+    next() { this._go(this._index + 1, 'api'); }
+    prev() { this._go(this._index - 1, 'api'); }
+    reset() { this._go(0, 'api'); }
+  }
+
+  if (!customElements.get('deck-stage')) {
+    customElements.define('deck-stage', DeckStage);
+  }
+})();
+</script>
 <style>
   :root {
     --paper:    #F2EEDF;     /* warm cream page */
@@ -1476,8 +2298,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   }
 </style>
 <style id="sl-print">
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+@media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
 </style>
 </head>
 <body>
@@ -1486,7 +2307,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
   <!-- 1. COVER -->
   <section class="slide s-cover" data-label="01 Cover" data-hd-skip>
-    <div class="eyebrow">현장 기록</div>
+    <div class="eyebrow">고객 리서치</div>
     <div class="swatches" aria-hidden="true">
       <span style="background:var(--pink)"></span>
       <span style="background:var(--lemon)"></span>
@@ -1494,8 +2315,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="stack">
       <div class="kicker">하루보드 1분기 고객 리서치 보고</div>
-      <h1><em>첫 72시간</em>의 발견</h1>
-      <div class="lede">1~3월 고객 인터뷰와 지원 문의를 분석한 결과임. 신규 계정이 남을지는 첫 72시간의 응대로 대부분 갈림. 다음 분기에 시험할 과제 3가지도 함께 정리함.</div>
+      <h1><em>첫 72시간</em>의 응대</h1>
+      <div class="lede">1~3월 고객 인터뷰와 지원 문의를 분석한 결과임. 신규 계정의 유지율은 첫 72시간 응대 방식에 따라 두 배까지 차이가 남. 2분기에 시범 운영할 과제 3가지를 제안함.</div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
@@ -1512,12 +2333,12 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </header>
     <div class="bd" data-hd="body">
     <div class="col-l">
-      <p class="opener">고객 28명을 8주 동안 만나고 지원 문의 10일치를 읽었음.</p>
+      <p class="opener">고객 28명을 8주간 인터뷰하고 지원 문의 10일치를 분석함.</p>
     </div>
     <div class="col-r">
-      <p>심층 인터뷰 28건을 진행하고 9개 팀의 가장 바쁜 한 주를 현장에서 관찰함. 지원 문의함에 들어온 10일치 문의도 모두 읽었음.</p>
-      <p>처음 질문은 온보딩 화면이었음. 고객이 더 많이 말한 것은 가입 직후 받은 메일과 답장이었음. 그래서 조사 범위를 첫 응대까지 넓혔음.</p>
-      <p>이 자료는 요약본임. 인사이트 3개 가운데 이번 분기에 실행할 과제는 5월 6일 제품 회의에서 정하기를 제안함.</p>
+      <p>심층 인터뷰 28건을 진행하고 9개 팀의 업무 집중 주간을 현장에서 관찰함. 지원 문의 10일치도 전수 분석함.</p>
+      <p>조사는 온보딩 화면에서 시작함. 고객이 더 자주 언급한 것은 가입 직후의 메일과 답장이었음. 이에 따라 조사 범위를 첫 응대까지 확대함.</p>
+      <p>이 자료는 요약본임. 인사이트 3개 가운데 2분기에 실행할 과제는 5월 6일 제품 회의에서 확정할 것을 제안함.</p>
       <div class="signoff">· 하루보드 리서치팀</div>
     </div>
     </div>
@@ -1547,21 +2368,21 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="n">ii.</div>
         <div>
           <h3>관찰</h3>
-          <p>업무가 가장 몰리는 주간에 9개 팀을 관찰함. 영상 대신 메모로 기록함.</p>
+          <p>업무가 가장 몰리는 주간에 9개 팀을 관찰함. 촬영하지 않고 메모로 기록함.</p>
         </div>
       </div>
       <div class="step blush">
         <div class="n">iii.</div>
         <div>
           <h3>문의 분석</h3>
-          <p>지원 문의 10일치를 모두 읽고 요청 의도와 감정으로 분류함.</p>
+          <p>지원 문의 10일치를 전수 검토해 요청 의도와 감정으로 분류함.</p>
         </div>
       </div>
       <div class="step sage">
         <div class="n">iv.</div>
         <div>
           <h3>정리</h3>
-          <p>디자인팀, 정책팀과 세 차례 묶고 나눠 주제 8개로 좁혔음.</p>
+          <p>디자인팀, 정책팀과 세 차례 분류해 주제 8개로 정리함.</p>
         </div>
       </div>
     </div>
@@ -1584,23 +2405,23 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="card pink">
         <div class="head">
           <h3 class="serif">인사이트 #1</h3>
-          <div class="sub">첫 응대가 곧 온보딩</div>
+          <div class="sub">첫 응대와 초기 이탈</div>
         </div>
-        <p>고객은 제품이 어려워서 첫날 떠나지 않음. 가입 직후 받는 메일 세 통이 형식적인 안내문처럼 읽혀서 떠남.</p>
+        <p>초기 이탈은 제품 난도보다 첫 응대와 관련이 큼. 고객은 가입 직후 받는 메일 세 통을 형식적인 안내문으로 인식함.</p>
       </div>
       <div class="card lemon">
         <div class="head">
           <h3 class="serif">인사이트 #2</h3>
-          <div class="sub">장기 고객은 잦은 변경을 꺼림</div>
+          <div class="sub">장기 고객의 화면 변경 불만</div>
         </div>
-        <p>새 기능을 가장 반길 것으로 본 장기 고객의 불만이 오히려 컸음. 이들은 화면이 덜 자주 바뀌기를 원함.</p>
+        <p>화면 변경 불만은 신규 고객보다 장기 고객에게 많았음. 이들은 변경 주기를 늘려 달라고 요청함.</p>
       </div>
       <div class="card blush">
         <div class="head">
           <h3 class="serif">인사이트 #3</h3>
-          <div class="sub">지원 문의가 곧 제품 과제</div>
+          <div class="sub">찾기 어려운 기존 기능</div>
         </div>
-        <p>"기능 요청" 문의의 절반은 이미 있는 기능을 못 찾은 경우였음. 새 기능보다 찾기 쉬운 화면이 먼저임.</p>
+        <p>"기능 요청" 문의의 절반은 이미 있는 기능을 찾지 못한 경우였음. 기능 추가보다 화면 안내 개선이 우선임.</p>
       </div>
     </div>
     </div>
@@ -1614,9 +2435,9 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-closer" data-label="05 A Closer Look" data-hd-skip>
     <div class="eyebrow">심층 분석</div>
     <div class="center">
-      <div class="marker">인사이트 #1에 대하여</div>
-      <h2>첫 응대가 곧 <em>온보딩임.</em></h2>
-      <p>템플릿 환영 메일만 받은 계정은 90일 뒤 30%만 남았음. 고칠 것은 기능이 아니라 첫 메일 세 통의 문장과 답장 속도임.</p>
+      <div class="marker">인사이트 #1</div>
+      <h2>첫 응대가 <em>유지율을 높임.</em></h2>
+      <p>템플릿 환영 메일만 받은 계정은 90일 뒤 활성 비율이 30%임. 개선 대상은 첫 메일 세 통의 문장과 답장 속도임.</p>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
@@ -1628,22 +2449,22 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-numbers has-hd" data-label="06 By the Numbers">
     <div class="eyebrow">숫자로 보기</div>
     <header class="hd">
-      <h2 data-hd="title">세 번째 안내 메일 오픈율은 41%에서 <em>68%</em>로 오름</h2>
-      <p class="hd-sub" data-hd="sub">리서치 핵심 수치 3개(오픈율 %, 인터뷰 건수, 관찰 팀 수)</p>
+      <h2 data-hd="title">세 번째 안내 메일 오픈율은 41%에서 <em>68%</em>로 상승함</h2>
+      <p class="hd-sub" data-hd="sub">리서치 핵심 수치 3개(%, 건, 팀, 2026년 1분기)</p>
     </header>
     <div class="bd" data-hd="body">
     <div class="grid">
       <div class="stat a">
-        <div class="lab serif-it" style="font-size:30px">신규 계정 중 세 번째 메일을 연 비율,<br/>전 분기 41%에서 오름.</div>
+        <div class="lab serif-it" style="font-size:30px">신규 계정 중 세 번째 메일을 연 비율,<br/>전 분기 대비 27%p 상승</div>
         <div class="v">68<em>%</em></div>
       </div>
       <div class="stat b">
         <div class="v">28</div>
-        <div class="lab">4개 고객군에서 진행한 심층 인터뷰임.</div>
+        <div class="lab">4개 고객군 심층 인터뷰(건)</div>
       </div>
       <div class="stat c">
         <div class="v">9</div>
-        <div class="lab">업무가 가장 몰리는 주간에 관찰한 팀임.</div>
+        <div class="lab">업무 집중 주간에 관찰한 팀(개)</div>
       </div>
     </div>
     </div>
@@ -1658,7 +2479,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <div class="eyebrow">고객의 목소리</div>
     <div class="center">
       <div class="qmark">"</div>
-      <blockquote><em>기능이 더 많은</em> 서비스보다 저희 팀을 기억해 주는 서비스가 필요했어요.</blockquote>
+      <blockquote><em>기능이 더 많은</em> 서비스보다 저희 팀을 기억해 주는 서비스가 필요했습니다.</blockquote>
       <div class="attr">
         박소연, 3년 차 고객
         <span class="role">7인 디자인 스튜디오, 부산</span>
@@ -1674,35 +2495,35 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-next has-hd" data-label="08 What's Next">
     <div class="eyebrow">다음 단계</div>
     <header class="hd">
-      <h2 data-hd="title">6월 14일까지 <em>실행 과제 3가지</em>를 출시함</h2>
-      <p class="hd-sub" data-hd="sub">실행 과제 3개의 담당과 기한(5월 17일~6월 14일)</p>
+      <h2 data-hd="title">6월 12일까지 <em>실행 과제 3가지</em>의 시범 운영을 시작함</h2>
+      <p class="hd-sub" data-hd="sub">실행 과제 3개의 담당과 기한(2026년 5월 20일~6월 12일)</p>
     </header>
     <div class="bd" data-hd="body">
     <div class="grid">
       <div class="panel l">
-        <p class="lead-serif">출시는 한 스프린트 안,<br/>측정은 <em>6주 뒤</em>임.</p>
-        <p class="note">세 과제 모두 2주 스프린트 하나로 끝낼 수 있게 범위를 줄였음. 효과는 출시 6주 뒤에 잼.</p>
+        <p class="lead-serif">준비 기간은 2주,<br/>효과 판정은 <em>시작 5주 차</em>임.</p>
+        <p class="note">세 과제 모두 2주 안에 준비할 수 있는 범위로 한정함. 시범 운영 4주가 끝나면 효과를 판정함.</p>
       </div>
       <div class="panel r">
         <div class="item pink">
           <div class="n">i.</div>
           <div>
             <h3>첫 안내 메일 3통 재작성</h3>
-            <p>템플릿 문안을 담당자가 직접 쓴 문장으로 바꿈. 담당: 라이프사이클팀. 기한: 5월 17일.</p>
+            <p>템플릿 문안을 담당자가 직접 쓴 문장으로 교체함. 담당: 라이프사이클팀. 기한: 5월 20일.</p>
           </div>
         </div>
         <div class="item lemon">
           <div class="n">ii.</div>
           <div>
-            <h3>화면 변경 사전 고지를 기본값으로</h3>
-            <p>장기 고객은 새 화면을 직접 켜고, 나머지는 단계적으로 적용함. 담당: 제품팀. 기한: 6월 1일.</p>
+            <h3>화면 변경 사전 고지 의무화</h3>
+            <p>장기 고객은 전환 시점을 직접 선택하고, 나머지는 단계적으로 적용함. 담당: 제품팀. 기한: 6월 1일.</p>
           </div>
         </div>
         <div class="item blush">
           <div class="n">iii.</div>
           <div>
             <h3>문의 화면에 기능 안내 연결</h3>
-            <p>문의 내용이 기존 기능과 맞으면 해당 도움말을 바로 띄움. 담당: 고객지원팀, 제품팀. 기한: 6월 14일.</p>
+            <p>문의 내용이 기존 기능과 맞으면 해당 도움말을 바로 표시함. 담당: 고객지원팀, 제품팀. 기한: 6월 12일.</p>
           </div>
         </div>
       </div>
@@ -1718,34 +2539,34 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-consult has-hd" data-label="09 Findings · Detail">
     <div class="eyebrow">발견 사항 · 상세</div>
     <header class="hd">
-      <h2 data-hd="title">신규 계정이 남을지 갈리는 시점은 <em>첫 72시간</em>임</h2>
-      <p class="hd-sub" data-hd="sub">첫 72시간 행동 신호의 발견, 영향, 조치(신규 계정 14,200개, 2026년 1~3월)</p>
+      <h2 data-hd="title">신규 계정의 유지율이 달라지는 시점은 <em>첫 72시간</em>임</h2>
+      <p class="hd-sub" data-hd="sub">첫 72시간 행동 신호의 발견, 영향, 조치(신규 계정 14,200개, 2025년 10~12월 가입)</p>
     </header>
     <div class="bd" data-hd="body">
     <div class="body">
       <div class="col">
-        <h3>발견한 것</h3>
-        <p><strong style="color:var(--ink); font-weight:500">세 가지 행동 신호</strong>가 첫 72시간 안에 나타남. 이 신호로 본 18개월 리텐션 예측이 기능 사용량 기준보다 정확했음.</p>
+        <h3>발견</h3>
+        <p><strong style="color:var(--ink); font-weight:500">세 가지 행동 신호</strong>가 첫 72시간 안에 나타남. 이 신호를 쓴 90일 유지율 예측이 기능 사용량 기준보다 정확했음.</p>
         <ul>
           <li><strong>두 번째 메일 열람</strong>, 두 번째 안내 메일을 연 계정은 D90 활성 비율이 12%포인트 높음.</li>
           <li><strong>직접 쓴 환영 메일</strong>, 템플릿 대신 직접 쓴 환영 메일을 받은 계정은 D90 활성 비율이 19%포인트 높음.</li>
           <li><strong>24시간 내 답장</strong>, 사람이 쓴 답장까지 받은 계정은 D90 활성 비율이 템플릿 계정의 2배임.</li>
         </ul>
-        <div class="source">출처: 신규 계정 14,200개, 2026년 1~3월.</div>
+        <div class="source">출처: 2025년 10~12월 신규 계정 14,200개, 2026년 3월 31일 기준.</div>
       </div>
       <div class="col">
-        <h3>왜 중요한가</h3>
-        <div class="meta">현재 코호트에서 지킬 수 있는 ARR은 약 55억 원임.</div>
-        <p>가입 후 3일은 고객의 관심도 크고 답장할 의향도 있는 유일한 기간임. 이때의 응대 1건은 3주 차 응대 약 4건과 효과가 같음.</p>
-        <p>놓쳤을 때의 비용은 환불이 아님. 문의 한 번 없이 조용히 떠나는 계정이 늘어남.</p>
+        <h3>영향</h3>
+        <div class="meta">이탈 방지로 유지할 수 있는 ARR은 약 55억 원임.</div>
+        <p>가입 후 3일은 고객의 관심과 답장률이 가장 높은 기간임. 이때의 응대 1건은 3주 차 응대 약 4건과 효과가 같음.</p>
+        <p>이 기간에 응대하지 않으면 문의 없이 이탈하는 계정이 증가함.</p>
         <div class="source">2025 회계연도 코호트 행동 데이터로 추정.</div>
       </div>
       <div class="col act">
-        <h3>해야 할 일</h3>
+        <h3>조치</h3>
         <ul>
-          <li><strong>안내 메일 1~3 재작성</strong>, 담당자 문장으로 바꿈. 대조군 50% 시험 뒤 출시함. 담당: 라이프사이클팀. 기한: 5월 17일.</li>
-          <li><strong>신규 가입마다 담당자 배정</strong>, 24시간 안에 개인 답장 1건, 하루 200계정 한도임. 담당: 고객성공팀. 기한: 5월 24일.</li>
-          <li><strong>72시간 지표 신설</strong>, 주간 리뷰의 핵심 지표로 올림. 담당: 데이터분석팀. 기한: 6월 1일.</li>
+          <li><strong>안내 메일 1~3 재작성</strong>, 담당자 문장으로 교체하고 대조군 50%와 비교함. 담당: 라이프사이클팀. 기한: 5월 20일.</li>
+          <li><strong>신규 가입마다 담당자 배정</strong>, 24시간 안에 개인 답장 1건, 하루 200계정 한도임. 담당: 고객성공팀. 기한: 5월 22일.</li>
+          <li><strong>72시간 지표 신설</strong>, 주간 회의의 핵심 지표로 관리함. 담당: 데이터분석팀. 기한: 6월 1일.</li>
         </ul>
         <div class="source">시범 대상: 목표 고객 적합도 점수 상위 10% 가입자.</div>
       </div>
@@ -1759,14 +2580,14 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
   <!-- 10. CHART -->
   <section class="slide s-chart has-hd" data-label="10 Retention Curve">
-    <div class="eyebrow">코호트별 리텐션</div>
+    <div class="eyebrow">환영 방식별 유지율</div>
     <header class="hd">
       <h2 data-hd="title">사람 답장까지 받은 계정의 D90 활성 비율은 템플릿의 <em>2배</em>임</h2>
-      <p class="hd-sub" data-hd="sub">환영 방식별 일별 코호트 활성 비율(%, D0~D90)</p>
+      <p class="hd-sub" data-hd="sub">환영 방식별 활성 비율(%, D0~D90, 2025년 10~12월 가입 계정)</p>
     </header>
     <div class="bd" data-hd="body">
     <div class="left">
-      <p>템플릿 계정은 3일 차 전후에 가장 많이 빠지고 D90에 30%가 남음. 직접 쓴 환영 메일을 받으면 49%, 사람 답장까지 받으면 60%가 남음.</p>
+      <p>템플릿 계정은 가입 첫 주에 가장 많이 이탈하고 D90 활성 비율은 30%임. 직접 쓴 환영 메일을 받은 계정은 49%, 사람 답장까지 받은 계정은 60%임.</p>
       <div class="legend">
         <div class="li"><span style="background:var(--pink)"></span> 템플릿 환영 메일(대조군)</div>
         <div class="li"><span style="background:var(--lemon)"></span> 직접 쓴 환영 메일</div>
@@ -1774,7 +2595,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       </div>
     </div>
     <div class="right">
-      <div class="yhead">일별 코호트 활성 비율 (%)</div>
+      <div class="yhead">가입 후 경과일별 활성 비율(%)</div>
       <div class="plot">
         <div class="yticks">
           <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
@@ -1785,11 +2606,11 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="gline" style="top:75%"></div>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <polyline fill="none" stroke="#E1A4C2" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"
-            points="0,4 16,30 32,44 48,54 64,62 80,66 100,70" />
+            points="0,0 16,30 32,44 48,54 64,62 80,66 100,70" />
           <polyline fill="none" stroke="#D6DD63" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"
-            points="0,4 16,20 32,30 48,38 64,44 80,48 100,51" />
+            points="0,0 16,20 32,30 48,38 64,44 80,48 100,51" />
           <polyline fill="none" stroke="#2A241B" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"
-            points="0,4 16,14 32,22 48,28 64,33 80,37 100,40" />
+            points="0,0 16,14 32,22 48,28 64,33 80,37 100,40" />
         </svg>
       </div>
       <div class="xticks">
@@ -1807,7 +2628,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-process has-hd" data-label="11 Process">
     <div class="eyebrow">작업 방식</div>
     <header class="hd">
-      <h2 data-hd="title">시범 운영부터 전면 적용까지 5단계, <em>8주</em>가 걸림</h2>
+      <h2 data-hd="title">가설 설정부터 전면 적용까지 <em>8주</em>가 걸림</h2>
       <p class="hd-sub" data-hd="sub">시범 과제의 단계별 일정(1~8주 차)</p>
     </header>
     <div class="bd" data-hd="body">
@@ -1815,13 +2636,13 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="node n1">
         <div class="n">i.</div>
         <h3>가설 설정</h3>
-        <p>인사이트를 검증할 수 있는 행동 가설 하나로 바꿈.</p>
+        <p>인사이트를 검증할 수 있는 행동 가설 하나로 정리함.</p>
         <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
       </div>
       <div class="node n2">
         <div class="n">ii.</div>
         <h3>설계</h3>
-        <p>한 스프린트 안에 검증할 수 있는 가장 작은 변경을 정함.</p>
+        <p>시범 운영으로 검증할 수 있는 가장 작은 변경을 정함.</p>
         <svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16 H26 M20 9 L26 16 L20 23"/></svg>
       </div>
       <div class="node n3">
@@ -1839,11 +2660,11 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="node n5">
         <div class="n">v.</div>
         <h3>전면 적용</h3>
-        <p>변경을 기본 화면에 적용하고 같은 배포에서 기존 화면을 없앰.</p>
+        <p>변경을 기본 화면에 적용하고 같은 배포에서 기존 화면을 종료함.</p>
       </div>
     </div>
     <div class="timeline">
-      <span>1주차</span><span>2~3주차</span><span>4~6주차</span><span>7주차</span><span>8주차</span>
+      <span>1주차</span><span>2주차</span><span>3~6주차</span><span>7주차</span><span>8주차</span>
     </div>
     </div>
     <div class="footer">
@@ -1856,8 +2677,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   <section class="slide s-matrix has-hd" data-label="12 Comparison">
     <div class="eyebrow">시범 과제 비교</div>
     <header class="hd">
-      <h2 data-hd="title">평가 기준 4개 모두에서 앞선 과제는 <em>환영 메일 재작성</em>임</h2>
-      <p class="hd-sub" data-hd="sub">시범 과제 3개의 기준별 평가(D90 리텐션 상승은 모델 추정)</p>
+      <h2 data-hd="title">시범 과제 3개 중 우선순위 1위는 <em>환영 메일 재작성</em>임</h2>
+      <p class="hd-sub" data-hd="sub">시범 과제 3개의 기준별 평가(D90 유지율 상승 폭은 모델 추정)</p>
     </header>
     <div class="bd" data-hd="body">
     <div class="table">
@@ -1876,17 +2697,17 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       <div class="cell"><span class="pill part">중간</span></div>
       <div class="cell"><span class="pill yes">낮음</span></div>
 
-      <div class="cell row-label">D90 리텐션 상승(추정)</div>
+      <div class="cell row-label">D90 유지율 상승 폭(추정)</div>
       <div class="cell"><span class="pill yes">+19%p</span></div>
       <div class="cell"><span class="pill part">+7%p</span></div>
       <div class="cell"><span class="pill part">+5%p</span></div>
 
-      <div class="cell row-label last">장기 고객 반발 위험</div>
+      <div class="cell row-label last">장기 고객 영향</div>
       <div class="cell last"><span class="pill yes">없음</span></div>
       <div class="cell last"><span class="pill no">큼</span></div>
       <div class="cell last"><span class="pill note">작음, 되돌릴 수 있음</span></div>
     </div>
-    <div class="rule-note">기준 4개 중 2개 이상에서 앞선 과제만 다음 주기로 넘김.</div>
+    <div class="rule-note">세 과제 모두 시범 운영하고, 판정 결과에 따라 과제별 전면 적용 여부를 결정함.</div>
     </div>
     <div class="footer">
       <span>2026년 4월 29일</span>
@@ -1899,826 +2720,4 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
 </body>
 </html>
-`````
-
-## 부록 B. 형제 파일
-
-부록 A가 같은 폴더에서 불러오는 파일이다. 내용을 고치지 않는다.
-
-### `deck-stage.js`
-
-`````js
-/**
- * <deck-stage>, reusable web component for HTML decks.
- *
- * Handles:
- *  (a) speaker notes, reads <script type="application/json" id="speaker-notes">
- *      and posts {slideIndexChanged: N} to the parent window on nav.
- *  (b) keyboard navigation, ←/→, PgUp/PgDn, Space, Home/End, number keys.
- *  (c) Reset button returns to slide 0; F or the fullscreen button toggles fullscreen.
- *  (d) bottom-right overlay (prev, count, next, fullscreen), fades out on idle.
- *  (e) auto-scaling, inner canvas is a fixed design size (default 1920×1080)
- *      scaled with `transform: scale()` to fit the viewport, letterboxed.
- *      Set the `noscale` attribute to render at authored size (1:1), the
- *      PPTX exporter sets this so its DOM capture sees unscaled geometry.
- *  (f) print, `@media print` lays every slide out as its own page at the
- *      design size, so the browser's Print → Save as PDF produces a clean
- *      one-page-per-slide PDF with no extra setup.
- *
- * Slides are HIDDEN, not unmounted. Non-active slides stay in the DOM with
- * `visibility: hidden` + `opacity: 0`, so their state (videos, iframes,
- * form inputs, React trees) is preserved across navigation.
- *
- * Lifecycle event, the component dispatches a `slidechange` CustomEvent on
- * itself whenever the active slide changes (including the initial mount).
- * The event bubbles and composes out of shadow DOM, so you can listen on
- * the <deck-stage> element or on document:
- *
- *   document.querySelector('deck-stage').addEventListener('slidechange', (e) => {
- *     e.detail.index         // new 0-based index
- *     e.detail.previousIndex // previous index, or -1 on init
- *     e.detail.total         // total slide count
- *     e.detail.slide         // the new active slide element
- *     e.detail.previousSlide // the prior slide element, or null on init
- *     e.detail.reason        // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
- *   });
- *
- * Persistence: none at the deck level. The host app keeps the current slide
- * in its own URL (?slide=) and re-delivers it via location.hash on load, so a
- * bare load with no hash always starts at slide 1.
- *
- * Usage:
- *   <deck-stage width="1920" height="1080">
- *     <section data-label="Title">...</section>
- *     <section data-label="Agenda">...</section>
- *   </deck-stage>
- *
- * Slides are the direct element children of <deck-stage>. Each slide is
- * automatically tagged with:
- *   - data-screen-label="NN Label"   (1-indexed, for comment flow)
- *   - data-om-validate="no_overflowing_text,no_overlapping_text,slide_sized_text"
- */
-
-(() => {
-  const DESIGN_W_DEFAULT = 1920;
-  const DESIGN_H_DEFAULT = 1080;
-  const OVERLAY_HIDE_MS = 1800;
-  const VALIDATE_ATTR = 'no_overflowing_text,no_overlapping_text,slide_sized_text';
-
-  const pad2 = (n) => String(n).padStart(2, '0');
-
-  const stylesheet = `
-    :host([data-fullscreen]) { background: #000 !important; }
-    :host {
-      position: fixed;
-      inset: 0;
-      display: block;
-      background: #000;
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      overflow: hidden;
-    }
-
-    .stage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .canvas {
-      position: relative;
-      transform-origin: center center;
-      flex-shrink: 0;
-      background: #fff;
-      will-change: transform;
-    }
-
-    /* Slides live in light DOM (via <slot>) so authored CSS still applies.
-       We absolutely position each slotted child to stack them. */
-    ::slotted(*) {
-      position: absolute !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      box-sizing: border-box !important;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-    }
-    ::slotted([data-deck-active]) {
-      opacity: 1;
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    /* Tap zones for mobile, back/forward thirds like Stories.
-       Transparent, no visible UI, don't block the overlay. */
-    .tapzones {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      z-index: 2147482000;
-      pointer-events: none;
-    }
-    .tapzone {
-      flex: 1;
-      pointer-events: auto;
-      -webkit-tap-highlight-color: transparent;
-    }
-    /* Only activate tap zones on coarse pointers (touch devices). */
-    @media (hover: hover) and (pointer: fine) {
-      .tapzones { display: none; }
-    }
-
-    .overlay {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      transform: translateY(6px) scale(0.96);
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      padding: 4px;
-      background: rgba(20, 20, 20, 0.5);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
-      color: #fff;
-      border-radius: 13px;
-      font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1);
-      z-index: 2147483000;
-      user-select: none;
-    }
-    .overlay[data-visible] {
-      opacity: 1;
-      pointer-events: auto;
-      transform: none;
-    }
-
-    .btn {
-      appearance: none;
-      -webkit-appearance: none;
-      background: transparent;
-      border: 0;
-      margin: 0;
-      padding: 0;
-      font: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      color: rgba(255,255,255,0.82);
-      transition: background 140ms ease, color 140ms ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
-    .btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-    .btn:focus { outline: none; }
-    .btn:focus-visible { outline: 2px solid rgba(255,255,255,0.7); outline-offset: 1px; }
-    .btn::-moz-focus-inner { border: 0; }
-    .btn svg { width: 14px; height: 14px; display: block; }
-    .btn.fs .fs-off, .overlay[data-fullscreen] .btn.fs .fs-on { display: none; }
-    .overlay[data-fullscreen] .btn.fs .fs-off { display: block; }
-
-    .count {
-      font-variant-numeric: tabular-nums;
-      color: #fff;
-      padding: 0 4px;
-      min-width: 50px;
-      text-align: center;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-    .count .sep { margin: 0 4px; }
-
-    .divider {
-      width: 1px;
-      height: 16px;
-      background: rgba(255,255,255,0.2);
-      margin: 0 3px;
-    }
-
-    /* ── 스크롤 모드 (slide-library 공통) ─────────────────────────────────
-       화면에서는 모든 장을 세로로 쌓는다. 장마다 디자인 크기(1920x1080)를 그대로 두고
-       scale만 줄이며, 줄어든 만큼 아래 여백을 음수로 당겨 장 사이 간격(--sl-gap)을 맞춘다.
-       --sl-w, --sl-s, --sl-pad, --sl-gap은 스크립트(_fitScroll)가 정한다. */
-    @media screen {
-      :host([data-scroll]) { position: relative; inset: auto; display: block; background: transparent !important; overflow: visible; color: inherit; }
-      :host([data-scroll]) .stage { position: relative; inset: auto; display: block; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px); }
-      :host([data-scroll]) .canvas { transform: none !important; width: var(--sl-w) !important; height: auto !important; margin: 0 auto; background: none; will-change: auto; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sl-gap); }
-      :host([data-scroll]) ::slotted(*) {
-        position: relative !important; inset: auto !important; flex: none !important;
-        width: var(--deck-design-w) !important; height: var(--deck-design-h) !important;
-        margin: 0 0 calc(var(--deck-design-h) * (var(--sl-s) - 1)) 0 !important;
-        transform: scale(var(--sl-s)) !important; transform-origin: 0 0 !important;
-        opacity: 1 !important; visibility: visible !important; pointer-events: auto;
-        box-shadow: 0 0 0 calc(1px / var(--sl-s)) rgba(255, 255, 255, 0.07), 0 calc(10px / var(--sl-s)) calc(32px / var(--sl-s)) rgba(0, 0, 0, 0.45);
-      }
-      :host([data-scroll]) .tapzones { display: none; }
-    }
-    .svh { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
-
-    /* ── Print: one page per slide, no chrome ────────────────────────────
-       The screen layout stacks every slide at inset:0 inside a scaled
-       canvas; for print we want them in document flow at the authored
-       design size so the browser paginates one slide per sheet. The
-       @page size is set from the width/height attributes via the inline
-       <style id="deck-stage-print-page"> that connectedCallback injects
-       into <head> (the @page at-rule has no effect inside shadow DOM). */
-    @media print {
-      :host {
-        position: static;
-        inset: auto;
-        background: none;
-        overflow: visible;
-        color: inherit;
-      }
-      .stage { position: static; display: block; }
-      .canvas {
-        transform: none !important;
-        width: auto !important;
-        height: auto !important;
-        background: none;
-        will-change: auto;
-      }
-      ::slotted(*) {
-        position: relative !important;
-        inset: auto !important;
-        width: var(--deck-design-w) !important;
-        height: var(--deck-design-h) !important;
-        box-sizing: border-box !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto;
-        break-after: page;
-        page-break-after: always;
-        break-inside: avoid;
-        overflow: hidden;
-      }
-      ::slotted(*:last-child) {
-        break-after: auto;
-        page-break-after: auto;
-      }
-      .overlay, .tapzones { display: none !important; }
-    }
-  `;
-
-  class DeckStage extends HTMLElement {
-    static get observedAttributes() { return ['width', 'height', 'noscale']; }
-
-    constructor() {
-      super();
-      this._root = this.attachShadow({ mode: 'open' });
-      this._index = 0;
-      this._slides = [];
-      this._notes = [];
-      this._hideTimer = null;
-      this._mouseIdleTimer = null;
-
-      this._onKey = this._onKey.bind(this);
-      this._onResize = this._onResize.bind(this);
-      this._onSlotChange = this._onSlotChange.bind(this);
-      this._onMouseMove = this._onMouseMove.bind(this);
-      this._onTapBack = this._onTapBack.bind(this);
-      this._onTapForward = this._onTapForward.bind(this);
-      this._scroll = false;
-      this._fake = false;
-      this._seen = [];
-      this._aim = -1;
-      this._aimAt = 0;
-      this._ticking = 0;
-      this._onScroll = this._onScroll.bind(this);
-      this._onIO = this._onIO.bind(this);
-    }
-
-    get designWidth() {
-      return parseInt(this.getAttribute('width'), 10) || DESIGN_W_DEFAULT;
-    }
-    get designHeight() {
-      return parseInt(this.getAttribute('height'), 10) || DESIGN_H_DEFAULT;
-    }
-
-    connectedCallback() {
-      this._render();
-      this._loadNotes();
-      this._syncPrintPageRule();
-      window.addEventListener('keydown', this._onKey);
-      window.addEventListener('resize', this._onResize);
-      window.addEventListener('mousemove', this._onMouseMove, { passive: true });
-      window.addEventListener('scroll', this._onScroll, { passive: true });
-      this._syncScrollPageRule();
-      this._canvasBg = getComputedStyle(this._canvas).backgroundColor;
-      if (this._scrollAllowed() && !this._isFs()) {
-        this._setScroll(true);
-        const toStart = () => { if (this._scroll) this._scrollToSlide(this._index, false); };
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toStart, { once: true });
-        else requestAnimationFrame(toStart);
-      }
-      // Initial collection + layout happens via slotchange, which fires on mount.
-    }
-
-    disconnectedCallback() {
-      window.removeEventListener('keydown', this._onKey);
-      window.removeEventListener('resize', this._onResize);
-      window.removeEventListener('mousemove', this._onMouseMove);
-      if (this._hideTimer) clearTimeout(this._hideTimer);
-      if (this._mouseIdleTimer) clearTimeout(this._mouseIdleTimer);
-    }
-
-    attributeChangedCallback() {
-      if (this._canvas) {
-        this._canvas.style.width = this.designWidth + 'px';
-        this._canvas.style.height = this.designHeight + 'px';
-        this._canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
-        this._canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
-        this._fit();
-        this._syncPrintPageRule();
-      }
-    }
-
-    _render() {
-      const style = document.createElement('style');
-      style.textContent = stylesheet;
-
-      const stage = document.createElement('div');
-      stage.className = 'stage';
-
-      const canvas = document.createElement('div');
-      canvas.className = 'canvas';
-      canvas.style.width = this.designWidth + 'px';
-      canvas.style.height = this.designHeight + 'px';
-      canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
-      canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
-
-      const slot = document.createElement('slot');
-      slot.addEventListener('slotchange', this._onSlotChange);
-      canvas.appendChild(slot);
-      stage.appendChild(canvas);
-
-      // Tap zones (mobile): left third = back, right third = forward.
-      const tapzones = document.createElement('div');
-      tapzones.className = 'tapzones export-hidden';
-      tapzones.setAttribute('aria-hidden', 'true');
-      tapzones.setAttribute('data-noncommentable', '');
-      const tzBack = document.createElement('div');
-      tzBack.className = 'tapzone tapzone--back';
-      const tzMid = document.createElement('div');
-      tzMid.className = 'tapzone tapzone--mid';
-      tzMid.style.pointerEvents = 'none';
-      const tzFwd = document.createElement('div');
-      tzFwd.className = 'tapzone tapzone--fwd';
-      tzBack.addEventListener('click', this._onTapBack);
-      tzFwd.addEventListener('click', this._onTapForward);
-      tapzones.append(tzBack, tzMid, tzFwd);
-
-      // Overlay: compact, solid black, with clickable controls.
-      const overlay = document.createElement('div');
-      overlay.className = 'overlay export-hidden';
-      overlay.setAttribute('role', 'toolbar');
-      overlay.setAttribute('aria-label', 'Deck controls');
-      overlay.setAttribute('data-noncommentable', '');
-      overlay.innerHTML = `
-        <button class="btn prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
-        </button>
-        <span class="count" aria-live="polite"><span class="current">1</span><span class="sep">/</span><span class="total">1</span></span>
-        <button class="btn next" type="button" aria-label="다음 슬라이드" title="다음 (→)">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-        </button>
-        <span class="divider"></span>
-        <button class="btn fs" type="button" aria-label="전체화면" title="전체화면 (F)">
-          <svg class="fs-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
-          <svg class="fs-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg>
-        </button>
-      `;
-
-      overlay.querySelector('.prev').addEventListener('click', () => { if (this._scroll) this._scrollStep(-1); else this._go(this._index - 1, 'click'); });
-      overlay.querySelector('.next').addEventListener('click', () => { if (this._scroll) this._scrollStep(1); else this._go(this._index + 1, 'click'); });
-      overlay.querySelector('.fs').addEventListener('click', (e) => { e.currentTarget.blur(); this._toggleFullscreen(); });
-      const syncFs = () => { const on = !!(document.fullscreenElement || document.webkitFullscreenElement); overlay.toggleAttribute('data-fullscreen', on); this.toggleAttribute('data-fullscreen', on); if (on) this._leaveScroll(); else if (!this._fake) this._enterScroll(); };
-      document.addEventListener('fullscreenchange', syncFs);
-      document.addEventListener('webkitfullscreenchange', syncFs);
-
-      const svh = document.createElement('div');
-      svh.className = 'svh';
-      this._root.append(style, stage, tapzones, overlay, svh);
-      this._svh = svh;
-      this._canvas = canvas;
-      this._slot = slot;
-      this._overlay = overlay;
-      this._countEl = overlay.querySelector('.current');
-      this._totalEl = overlay.querySelector('.total');
-    }
-
-    /** @page must live in the document stylesheet, it's a no-op inside
-     *  shadow DOM. Inject/update a single <head> style tag so the print
-     *  sheet matches the design size and Save-as-PDF yields one slide per
-     *  page with no margins. */
-    _syncPrintPageRule() {
-      const id = 'deck-stage-print-page';
-      let tag = document.getElementById(id);
-      if (!tag) {
-        tag = document.createElement('style');
-        tag.id = id;
-        document.head.appendChild(tag);
-      }
-      tag.textContent =
-        '@page { size: ' + this.designWidth + 'px ' + this.designHeight + 'px; margin: 0; } ' +
-        '@media print { html, body { margin: 0 !important; padding: 0 !important; background: none !important; overflow: visible !important; height: auto !important; } ' +
-        '* { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }';
-    }
-
-    _onSlotChange() {
-      this._collectSlides();
-      this._restoreIndex();
-      this._applyIndex({ showOverlay: false, broadcast: true, reason: 'init' });
-      this._observe();
-      this._fit();
-    }
-
-    _collectSlides() {
-      const assigned = this._slot.assignedElements({ flatten: true });
-      this._slides = assigned.filter((el) => {
-        // Skip template/style/script nodes even if someone slots them.
-        const tag = el.tagName;
-        return tag !== 'TEMPLATE' && tag !== 'SCRIPT' && tag !== 'STYLE';
-      });
-
-      this._slides.forEach((slide, i) => {
-        const n = i + 1;
-        // Determine a label for comment flow: prefer explicit data-label,
-        // then an existing data-screen-label, then first heading, else "Slide".
-        let label = slide.getAttribute('data-label');
-        if (!label) {
-          const existing = slide.getAttribute('data-screen-label');
-          if (existing) {
-            // Strip any leading number the author may have included.
-            label = existing.replace(/^\s*\d+\s*/, '').trim() || existing;
-          }
-        }
-        if (!label) {
-          const h = slide.querySelector('h1, h2, h3, [data-title]');
-          if (h) label = (h.textContent || '').trim().slice(0, 40);
-        }
-        if (!label) label = 'Slide';
-        slide.setAttribute('data-screen-label', `${pad2(n)} ${label}`);
-
-        // Validation attribute for comment flow / auto-checks.
-        if (!slide.hasAttribute('data-om-validate')) {
-          slide.setAttribute('data-om-validate', VALIDATE_ATTR);
-        }
-
-        slide.setAttribute('data-deck-slide', String(i));
-      });
-
-      if (this._totalEl) this._totalEl.textContent = String(this._slides.length || 1);
-      if (this._index >= this._slides.length) this._index = Math.max(0, this._slides.length - 1);
-    }
-
-    _loadNotes() {
-      const tag = document.getElementById('speaker-notes');
-      if (!tag) { this._notes = []; return; }
-      try {
-        const parsed = JSON.parse(tag.textContent || '[]');
-        if (Array.isArray(parsed)) this._notes = parsed;
-      } catch (e) {
-        console.warn('[deck-stage] Failed to parse #speaker-notes JSON:', e);
-        this._notes = [];
-      }
-    }
-
-    _restoreIndex() {
-      // The host's ?slide= param is delivered as a #<int> hash (1-indexed) on
-      // the iframe src. No hash → slide 1; the deck itself keeps no position
-      // state across loads.
-      const h = (location.hash || '').match(/^#(\d+)$/);
-      if (h) {
-        const n = parseInt(h[1], 10) - 1;
-        if (n >= 0 && n < this._slides.length) this._index = n;
-      }
-    }
-
-    _applyIndex({ showOverlay = true, broadcast = true, reason = 'init' } = {}) {
-      if (!this._slides.length) return;
-      const prev = this._prevIndex == null ? -1 : this._prevIndex;
-      const curr = this._index;
-      // Keep the iframe's own hash in sync so an in-iframe location.reload()
-      // (reload banner path in viewer-handle.ts) lands on the current slide,
-      // not the stale deep-link hash from initial load.
-      try { history.replaceState(null, '', '#' + (curr + 1)); } catch (e) {}
-      this._slides.forEach((s, i) => {
-        if (i === curr || (this._scroll && this._seen[i])) s.setAttribute('data-deck-active', '');
-        else s.removeAttribute('data-deck-active');
-      });
-      if (this._countEl) this._countEl.textContent = String(curr + 1);
-      if (this._overlay) { this._overlay.querySelector('.prev').disabled = curr <= 0; this._overlay.querySelector('.next').disabled = curr >= this._slides.length - 1; }
-
-      if (broadcast) {
-        // (1) Legacy: host-window postMessage for speaker-notes renderers.
-        try { window.postMessage({ slideIndexChanged: curr }, '*'); } catch (e) {}
-
-        // (2) In-page CustomEvent on the <deck-stage> element itself.
-        //     Bubbles and composes out of shadow DOM so slide code can listen:
-        //       document.querySelector('deck-stage').addEventListener('slidechange', e => {
-        //         e.detail.index, e.detail.previousIndex, e.detail.total, e.detail.slide, e.detail.reason
-        //       });
-        const detail = {
-          index: curr,
-          previousIndex: prev,
-          total: this._slides.length,
-          slide: this._slides[curr] || null,
-          previousSlide: prev >= 0 ? (this._slides[prev] || null) : null,
-          reason: reason, // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
-        };
-        this.dispatchEvent(new CustomEvent('slidechange', {
-          detail,
-          bubbles: true,
-          composed: true,
-        }));
-      }
-
-      this._prevIndex = curr;
-      if (showOverlay) this._flashOverlay();
-    }
-
-    _flashOverlay() {
-      if (!this._overlay) return;
-      this._overlay.setAttribute('data-visible', '');
-      if (this._hideTimer) clearTimeout(this._hideTimer);
-      this._hideTimer = setTimeout(() => {
-        this._overlay.removeAttribute('data-visible');
-      }, OVERLAY_HIDE_MS);
-    }
-
-    _fit() {
-      if (this._scroll) { this._fitScroll(); return; }
-      if (!this._canvas) return;
-      // PPTX export sets noscale so the DOM capture sees authored-size
-      // geometry, the scaled canvas is in shadow DOM, so the exporter's
-      // resetTransformSelector can't reach .canvas.style.transform directly.
-      if (this.hasAttribute('noscale')) {
-        this._canvas.style.transform = 'none';
-        return;
-      }
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const s = Math.min(vw / this.designWidth, vh / this.designHeight);
-      this._canvas.style.transform = `scale(${s})`;
-    }
-
-    _onResize() { this._fit(); }
-
-    _onMouseMove() {
-      // Keep overlay visible while mouse moves; hide after idle.
-      this._flashOverlay();
-    }
-
-    _onTapBack(e) {
-      e.preventDefault();
-      this._go(this._index - 1, 'tap');
-    }
-
-    _onTapForward(e) {
-      e.preventDefault();
-      this._go(this._index + 1, 'tap');
-    }
-
-    _toggleFullscreen() {
-      const r = document.documentElement;
-      if (!(r.requestFullscreen || r.webkitRequestFullscreen)) {
-        if (this._scroll) { this._fake = true; this._leaveScroll(); }
-        else if (this._fake) { this._fake = false; this._enterScroll(); }
-        this._overlay.toggleAttribute('data-fullscreen', this._fake);
-        return;
-      }
-      const d = document;
-      if (d.fullscreenElement || d.webkitFullscreenElement) {
-        (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-      } else {
-        const el = d.documentElement;
-        (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-      }
-    }
-
-    _onKey(e) {
-      // Ignore when the user is typing.
-      const t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-      const key = e.key;
-      let handled = true;
-
-      if (this._scroll) {
-        if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown') this._scrollStep(1);
-        else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') this._scrollStep(-1);
-        else if (key === 'f' || key === 'F') this._toggleFullscreen();
-        else if (/^[0-9]$/.test(key)) { const n = key === '0' ? 9 : parseInt(key, 10) - 1; if (n < this._slides.length) this._scrollToSlide(n, true); }
-        else return;
-        e.preventDefault();
-        this._flashOverlay();
-        return;
-      }
-      if (key === 'Escape' && this._fake) { this._toggleFullscreen(); return; }
-
-      if (key === 'ArrowRight' || key === 'PageDown' || key === ' ' || key === 'Spacebar') {
-        this._go(this._index + 1, 'keyboard');
-      } else if (key === 'ArrowLeft' || key === 'PageUp') {
-        this._go(this._index - 1, 'keyboard');
-      } else if (key === 'Home') {
-        this._go(0, 'keyboard');
-      } else if (key === 'End') {
-        this._go(this._slides.length - 1, 'keyboard');
-      } else if (key === 'f' || key === 'F') {
-        this._toggleFullscreen();
-      } else if (/^[0-9]$/.test(key)) {
-        // 1..9 jump to that slide; 0 jumps to 10.
-        const n = key === '0' ? 9 : parseInt(key, 10) - 1;
-        if (n < this._slides.length) this._go(n, 'keyboard');
-      } else {
-        handled = false;
-      }
-
-      if (handled) {
-        e.preventDefault();
-        this._flashOverlay();
-      }
-    }
-
-    _go(i, reason = 'api') {
-      if (!this._slides.length) return;
-      const clamped = Math.max(0, Math.min(this._slides.length - 1, i));
-      if (clamped === this._index) {
-        this._flashOverlay();
-        return;
-      }
-      this._index = clamped;
-      this._applyIndex({ showOverlay: true, broadcast: true, reason });
-    }
-
-    // 스크롤 모드 (slide-library 공통) -------------------------------------
-
-    _isFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
-
-    /** ?mode=slide, data-mode="slide", noscale, 자동화 브라우저(navigator.webdriver)에서는 발표 모드로 시작한다. ?mode=scroll은 강제로 켠다. */
-    _scrollAllowed() {
-      const q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-      if (!window.IntersectionObserver || q === 'slide' || this.getAttribute('data-mode') === 'slide' || this.hasAttribute('noscale')) return false;
-      return q === 'scroll' || !navigator.webdriver;
-    }
-
-    /** html, body의 스크롤과 바깥 배경은 문서 스타일이라 <head>에 한 번 넣는다. */
-    _syncScrollPageRule() {
-      if (document.getElementById('deck-stage-scroll-page')) return;
-      const tag = document.createElement('style');
-      tag.id = 'deck-stage-scroll-page';
-      tag.textContent = '@media screen { html.sl-scroll { overflow-x: hidden !important; overflow-y: auto !important; height: auto !important; } ' +
-        'html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; } ' +
-        'html.sl-scroll body { overflow: visible !important; height: auto !important; margin: 0 !important; } ' +
-        'html.sl-scroll body::before, html.sl-scroll body::after { display: none !important; } }';
-      document.head.appendChild(tag);
-    }
-
-    _setScroll(on) {
-      const root = document.documentElement;
-      if (on) {
-        this._scroll = true;
-        this.setAttribute('data-scroll', '');
-        root.classList.add('sl-scroll');
-        this._fitScroll();
-        this._observe();
-      } else {
-        this._scroll = false;
-        this.removeAttribute('data-scroll');
-        root.classList.remove('sl-scroll');
-        if (this._io) this._io.disconnect();
-        this._slides.forEach((sl) => { if (sl.hasAttribute('data-sl-bg')) { sl.style.backgroundColor = ''; sl.removeAttribute('data-sl-bg'); } });
-        window.scrollTo(0, 0);
-        this._fit();
-      }
-    }
-
-    _enterScroll() {
-      if (this._scroll || !this._scrollAllowed()) return;
-      const i = this._index;
-      this._setScroll(true);
-      this._applyIndex({ showOverlay: false, broadcast: false });
-      requestAnimationFrame(() => this._scrollToSlide(i, false));
-    }
-
-    _leaveScroll() {
-      if (!this._scroll) return;
-      const i = this._scrollCur();
-      this._setScroll(false);
-      this._index = i;
-      this._applyIndex({ showOverlay: true, broadcast: true, reason: 'api' });
-    }
-
-    _fitScroll() {
-      const vw = document.documentElement.clientWidth || window.innerWidth;
-      const vh = (this._svh && this._svh.offsetHeight) || window.innerHeight;
-      const k = (lo, v, hi) => Math.max(lo, Math.min(hi, v));
-      const side = k(12, window.innerWidth * 0.04, 56), pad = k(16, window.innerWidth * 0.04, 56), gap = k(16, window.innerWidth * 0.03, 44);
-      const w = Math.max(120, Math.min(vw - 2 * side, 1600, (vh - 2 * pad) * 16 / 9));
-      this._padPx = pad;
-      this.style.setProperty('--sl-w', w + 'px');
-      this.style.setProperty('--sl-s', String(w / this.designWidth));
-      this.style.setProperty('--sl-pad', pad + 'px');
-      this.style.setProperty('--sl-gap', gap + 'px');
-    }
-
-    _observe() {
-      if (!this._scroll || !window.IntersectionObserver) return;
-      if (!this._io) this._io = new IntersectionObserver(this._onIO, { threshold: [0, 0.2, 0.5] });
-      this._io.disconnect();
-      /* 배경이 투명한 장은 발표 모드의 캔버스 색(보통 흰색)을 깔아 준다. 스크롤 모드에서는 캔버스가 투명하기 때문이다. */
-      const bg = this._canvasBg || '#fff';
-      this._slides.forEach((sl) => {
-        this._io.observe(sl);
-        if (sl.hasAttribute('data-sl-bg') || sl.style.backgroundColor) return;
-        const cs = getComputedStyle(sl);
-        if ((cs.backgroundColor === 'rgba(0, 0, 0, 0)' || cs.backgroundColor === 'transparent') && cs.backgroundImage === 'none') { sl.style.backgroundColor = bg; sl.setAttribute('data-sl-bg', ''); }
-      });
-    }
-
-    /** 장이 처음 화면에 들어오면 data-deck-active를 붙이고 slidechange(reason: 'scroll')를 보낸다. 한 번 붙인 표시는 지우지 않는다. */
-    _onIO(entries) {
-      entries.forEach((en) => {
-        if (!en.isIntersecting || en.intersectionRatio < 0.2) return;
-        const i = this._slides.indexOf(en.target);
-        if (i < 0 || this._seen[i]) return;
-        this._seen[i] = true;
-        en.target.setAttribute('data-deck-active', '');
-        this.dispatchEvent(new CustomEvent('slidechange', { detail: { index: i, previousIndex: -1, total: this._slides.length, slide: en.target, previousSlide: null, reason: 'scroll' }, bubbles: true, composed: true }));
-      });
-    }
-
-    _scrollCur() {
-      const n = this._slides.length;
-      if (!n) return 0;
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) return n - 1;
-      const h = this._slides[0].getBoundingClientRect().height;
-      const line = Math.min(window.innerHeight * 0.3, h * 0.5);
-      let c = 0;
-      for (let i = 0; i < n; i++) { if (this._slides[i].getBoundingClientRect().top <= line) c = i; else break; }
-      return c;
-    }
-
-    _scrollToSlide(i, smooth) {
-      const sl = this._slides[Math.max(0, Math.min(this._slides.length - 1, i))];
-      if (!sl) return;
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const top = sl.getBoundingClientRect().top + window.scrollY - (this._padPx || 0);
-      window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-    }
-
-    _scrollStep(dir) {
-      const base = this._aim >= 0 && Date.now() - this._aimAt < 700 ? this._aim : this._scrollCur();
-      this._aim = Math.max(0, Math.min(this._slides.length - 1, base + dir));
-      this._aimAt = Date.now();
-      this._scrollToSlide(this._aim, true);
-    }
-
-    _onScroll() {
-      if (!this._scroll || this._ticking) return;
-      this._ticking = requestAnimationFrame(() => {
-        this._ticking = 0;
-        const c = this._scrollCur();
-        if (c !== this._index) {
-          this._index = c;
-          this._prevIndex = c;
-          if (this._countEl) this._countEl.textContent = String(c + 1);
-          if (this._overlay) { this._overlay.querySelector('.prev').disabled = c <= 0; this._overlay.querySelector('.next').disabled = c >= this._slides.length - 1; }
-          try { history.replaceState(null, '', '#' + (c + 1)); } catch (e) {}
-        }
-        this._flashOverlay();
-      });
-    }
-
-    // Public API ------------------------------------------------------------
-
-    /** Current slide index (0-based). */
-    get index() { return this._index; }
-    /** Total slide count. */
-    get length() { return this._slides.length; }
-    /** Programmatically navigate. */
-    goTo(i) { if (this._scroll) this._scrollToSlide(i, true); else this._go(i, 'api'); }
-    next() { this._go(this._index + 1, 'api'); }
-    prev() { this._go(this._index - 1, 'api'); }
-    reset() { this._go(0, 'api'); }
-  }
-
-  if (!customElements.get('deck-stage')) {
-    customElements.define('deck-stage', DeckStage);
-  }
-})();
 `````

@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `사업 포트폴리오 지도(Portfolio Strategy Map)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `사업 포트폴리오 지도(Portfolio Strategy Map)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -11,10 +11,15 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -30,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -96,7 +101,7 @@
 ### 2.3 레이아웃 그리드
 
 - 16:9 무대다. `.sl-frame`이 컨테이너이고 슬라이드 안의 크기는 모두 `cqw`, `cqh`로 쓴다. `vw`, `vh`는 쓰지 않는다. px는 테두리와 머리카락선에만 쓴다.
-- 층 구조: `.atlas.live`(화면용 지도, z 0) 위에 `.slide`(HUD, z 2)가 겹친다. 예전의 열쇠 지도(`.keymap`, ×1.6 구획 판독)는 글자가 작고 판단에 쓰이지 않아 뺐다. 다시 넣지 않는다. 각 `.slide` 안 첫 자식으로 `.atlas.snap`(인쇄용 정지 지도)이 스크립트에 의해 들어간다.
+- 층 구조: `.citymap.live`(화면용 지도, z 0) 위에 `.slide`(HUD, z 2)가 겹친다. 예전의 열쇠 지도(`.keymap`, ×1.6 구획 판독)는 글자가 작고 판단에 쓰이지 않아 뺐다. 다시 넣지 않는다. 각 `.slide` 안 첫 자식으로 `.citymap.snap`(인쇄용 정지 지도)이 스크립트에 의해 들어간다.
 - 지도 좌표계: 데이터는 평면 칸 단위(지반 판 17.2 × 17.2칸)로 적고, 스크립트가 아이소메트릭으로 투영해 월드 1600 × 900에 맞춘다. 투영은 `P(x, y, z) = [OX + (x − y) × S, OY + (x + y) × S ÷ 2 − z × S × 0.95]`(2:1 아이소메트릭, S는 판이 화면에 맞도록 자동 계산, z는 높이 칸)이다. 평면 x축은 화면 오른쪽 아래, y축은 왼쪽 아래로 뻗는다. 격자는 1칸 간격이고 열 A, B, C ...는 판의 오른쪽 위 변, 행 1, 2, 3 ...은 왼쪽 위 변 바깥에 적는다.
 - HUD 카드 자리: 내용 장(2~11번)의 근거 카드 `.card.pane`은 모두 같은 세로 범위 `top 4cqh; bottom 7.5cqh`(위 안쪽 여백 1.2cqw)에 놓고 왼쪽(`left 4cqw`) 또는 오른쪽(`right 4cqw`)에만 붙인다. 위 머리 카드와 아래 띠 카드로 나누지 않는다. 카드 안은 세로 flex로, 헤더 블록 `.chd`(태그, 헤드라인, 부제) 높이를 24cqh로 고정한 세로 flex로 두고 그 아래 콘텐츠 영역 `.cbd`가 카드 바닥까지 채운다. 헤드라인은 블록 위에 붙고, 부제는 `margin-top: auto`와 블록 padding-bottom 5.1cqh로 블록 아래에 붙어 콘텐츠 영역 바로 위에 놓인다. 1600 × 900에서 헤드라인 top 81px, 부제 top 193px(아래 끝 226px), 부제와 콘텐츠 사이 46px, 콘텐츠 영역 272px에서 801px이며 모든 내용 장에서 같다. 헤드라인은 81px에서 134px까지 한 줄이고 부제와 59px 떨어진다. 2줄이면 부제와 닿으므로 헤드라인은 카드 폭 안에서 한 줄에 들어가게 쓴다(카드를 넓히거나 문장을 줄인다). 콘텐츠가 넘치면 카드를 늘리지 않고 콘텐츠를 줄인다. 출처 `.src`는 콘텐츠 영역 맨 아래에 붙인다. 카드 너비는 장마다 다르다: 아젠다 42, 3번 59, 4번 59, 5번 63, 6번 57, 7번 57, 8번 57, 9번 63, 10번 54, 마무리 44.5(cqw). `data-free`는 카드 바깥 가장자리에서 2cqw 띄워 맞춘다(예: 왼쪽 카드가 4~60cqw면 `data-free` x0 = .62). 표지만 예외 장(`data-hd-skip`)이다.
 - 크롬: 모든 장 아래 왼쪽에 `.chrome`(록업 `.lk` 하나)이 `bottom 2.2cqh`에 있다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
@@ -141,7 +146,7 @@
 
 안전 영역(`paint`): 이름표, 격자 좌표, 연구소, 핀, 표석은 화면 상자가 `data-free` 안에 다 들어올 때만 보인다. 이름표는 포커스 구역부터 놓고, 이미 놓인 이름표와 겹치면 숨긴다. 세부 구획 꼬리표는 포커스 구역이고 배율 1.2 이상이고, 안전 영역 안이고, 이름표와 겹치지 않을 때만 켜진다. 꼬리표는 필지 뒤쪽 절반 건물이면 지붕 위, 앞쪽 절반이면 바닥 앞에 붙고 가는 지시선과 점으로 건물을 가리키며, 가로로는 구역 그림 폭 안에 묶이고 서로 겹치면 제 방향으로 밀려난다. 격자 좌표는 이름표나 꼬리표와 겹치면 숨는다. 그래서 화면 가장자리에서 잘린 글자나 경계선을 넘는 글자가 나오지 않는다.
 
-인쇄: 로드 시점에 장마다 정지 지도(`.atlas.snap`)를 SVG `transform` 속성으로 그려 둔다. 정지 지도는 화면용과 같은 `MAP`, 같은 `buildMap`, 같은 `cams`, 같은 `paint`로 만들므로 화면과 인쇄가 어긋날 수 없다. 정지 지도를 손으로 그린 SVG나 이미지로 바꾸지 않는다. `@media print`는 화면용 지도를 숨기고 정지 지도를 보인다. `beforeprint`나 복제를 쓰지 않으므로 Safari와 PDF 저장에서도 같은 결과가 나온다. 한 장이 한 페이지다.
+인쇄: 로드 시점에 장마다 정지 지도(`.citymap.snap`)를 SVG `transform` 속성으로 그려 둔다. 정지 지도는 화면용과 같은 `MAP`, 같은 `buildMap`, 같은 `cams`, 같은 `paint`로 만들므로 화면과 인쇄가 어긋날 수 없다. 정지 지도를 손으로 그린 SVG나 이미지로 바꾸지 않는다. `@media print`는 화면용 지도를 숨기고 정지 지도를 보인다. `beforeprint`나 복제를 쓰지 않으므로 Safari와 PDF 저장에서도 같은 결과가 나온다. 한 장이 한 페이지다.
 
 키보드: →, Space, PageDown 다음, ←, PageUp 이전, Home, End. 프레임 오른쪽 절반 클릭은 다음, 왼쪽 절반은 이전이다. `window.showSlide(i)`(0부터)를 노출한다. F 키와 조작 바은 무대 스니펫이 맡는다.
 
@@ -150,7 +155,7 @@
 | # | 레이아웃 | 핵심 클래스 | 지도 속성 | 시각 형식 |
 |---|---|---|---|---|
 | 1 | 표지 | `.card.cover > .co, h1, .sub, .legend, .meta` | view all | 전체 아이소메트릭 구역도 + 제목 카드 + 구역 범례 |
-| 2 | 아젠다(탐방 경로) | `.card.agenda > .stops` | view all, `tour` | 번호 핀과 도로 위 점선 경로, 다섯 정거장 목록. 태그는 `AGENDA · 오늘 들를 다섯 지점`, 헤드라인은 "아젠다", 부제는 명사구("1조 2,000억 원 목표를 점검할 다섯 지점과 대상 구역"). 정거장마다 박스 하나(종이색 `--sheet` 면에 1px 차콜 테두리, 그림자 없음)에 번호 원, 제목과 한 줄 설명, 대상 구역을 넣는다. 항목 사이 괘선이나 틱은 두지 않는다 |
+| 2 | 아젠다(검토 순서) | `.card.agenda > .stops` | view all, `tour` | 번호 핀과 도로 위 점선 경로, 검토 항목 5개 목록. 태그는 `AGENDA · 검토 순서와 대상 구역`, 헤드라인은 "아젠다", 부제는 명사구("2030년 매출 1조 2,000억 원 목표의 검토 항목 5개"). 항목마다 박스 하나(종이색 `--sheet` 면에 1px 차콜 테두리, 그림자 없음)에 번호 원, 제목과 한 줄 설명, 대상 구역을 넣는다. 항목 사이 괘선이나 틱은 두지 않는다 |
 | 3 | 구역 현황 | `.card.pane.s3 > .s3-bar > .share`, `.alloc.zl` | view all, focus core, `rev` | 왼쪽 카드 하나에 100% 가로 구성 막대와 구역별 매출, 비중, 유형 표. 8% 미만 조각은 막대 안을 비우고 `.tick` + `.call`(위 `.up`, 아래 `.dn`) 꼬리표로 밖에 적음. tick의 `left` = 조각 가운데 누적 비율 |
 | 4 | 성장 구역 선정 | `.card.s4 svg.chart`, `.mkt` | view all, focus bat semi, `pick` | 버블 매트릭스 + "시장 전체 증가분(조 원)" 막대. 지도 이름표는 사분면 판정만 보여 차트와 겹치지 않음 |
 | 5 | 경쟁 지형 | `.card.s5 > .score .row` | view all, `nolabel` | 구역별 점수표(순위, 점유율 막대, 상대 점유율, 역량) |
@@ -193,10 +198,11 @@
 - 표지 제목은 명사구다(예: "2030 전략 지도"). 회사명은 그 위 `.co`에 두고, 표지의 주장은 부제 `.sub`에 `~함`, `~임` 문장으로 쓴다.
 - 내용 장마다 헤드라인(`h2.hd`)과 부제(`.sub`)를 둔다. 부제는 콘텐츠의 제목이므로 콘텐츠 영역 바로 위에 놓는다. 부제는 문장이 아니라 명사구다. `~함`, `~임`, `~다`로 끝내지 않고, 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 예: "구역별 자사 매출 증감 분해(억 원, 2026년 대비 2030년)", "구역별 4년 투자, 매출 증가, 2030년 이익률(억 원, %)". 나쁜 예: "매출 8,000억 원에서 1조 2,000억 원까지 순증 4,000억 원이 필요함"(문장). 숫자와 근거 문장은 부제에 두지 않고 콘텐츠 영역의 주석, 캡션, 요약 줄로 옮긴다. 부제는 한 줄(줄바꿈 없음)이다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 이때 단위와 기준 시점은 차트나 표 제목으로 옮기고, 헤드라인 위치와 콘텐츠 시작선은 다른 장과 같게 둔다.
 - 구역 이름(`MAP.zones[].name`)은 띄어쓰기 포함 8자 이하다(예: "친환경 포장재"). 길면 전체 조망 장에서 이름표가 겹쳐 숨는다. 값 줄(`values`)은 한글 12자 안팎이다.
+- 장 태그는 `PART 01 · 사업 구역 현황`처럼 아젠다 번호와 주제를 적는다. 여행이나 탐방 비유는 쓰지 않는다.
 - 결정 문장은 장에 있는 숫자로 쓴다. 예: "투자를 줄임" 대신 "포장재 투자는 1,000억 원으로 제한함".
 - 헤드라인은 한 문장 한 주장이고 `~함` 또는 `~임`으로 끝난다(개조식). 카드 폭 안에서 한 줄(대개 공백 제외 22자 안팎)이다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 카드 폭 54~59cqw 약 23~25자, 63cqw 약 27자, 템플릿 실측). 두 줄로 넘치면 카드를 넓히거나, 뜻과 핵심 숫자를 지키며 기간, 단위, 수식어, 연결구를 덜어 줄인다. 글자 크기를 줄여 맞추지 않는다.
-- 본문 문장은 `~함`, `~임`으로 끝내고 60자 이내다. 라벨, 카드 제목, 축 이름은 명사구다. 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다.
+- 본문 문장은 `~함`, `~임`으로 끝내고 60자 이내다. 라벨, 카드 제목, 축 이름은 명사구다. 슬라이드 카피에 `~습니다`, `~입니다`, `~합니다`를 쓰지 않는다. 예외는 사람의 말이다. 편지 본문, 직접 인용, 사과, 감사와 끝인사는 `~습니다`로 쓴다.
 - 무생물 주어에 사람 동사를 붙이지 않는다. 은유 주어와 신조어를 쓰지 않는다.
 - 장에 보이는 데이터가 받쳐 주지 않는 인과 표현을 쓰지 않는다. 이유를 말하려면 근거 계열(예: 4번의 시장 증가분)을 같은 장에 둔다.
 - em dash와 en dash를 쓰지 않는다. 쉼표, 쌍점, 괄호로 끊는다. 범위는 "2027~2030"처럼 물결표를 쓴다. 화살표 기호 대신 "36%에서 54%로"처럼 말로 쓴다.
@@ -211,7 +217,7 @@
   - 2030 영업이익률 전망: 2차전지 14%, 반도체 24%, 코팅 9%, 포장재 6%. 반도체가 투자 대비 매출 증가(3,000억에 +900)는 작지만 이익률이 가장 높아 집중 투자 대상이 된다. 포장재는 매출 증가가 커 보여도 이익률이 낮고 시장 증가분이 0.7조 원이라 1,000억 원에 그친다.
   - 반도체 매출 다리: 1,100 + 시장 성장분 600 + 인증 대기 6건 중 3건 통과에 따른 점유율 상승분 300 = 2,000. 7번 부제, 8번 폭포, 10번 로드맵(2029년 인증 3건 통과)이 같은 "3건"을 쓴다.
   - 숫자 하나를 바꾸면 `MAP.zones[].values`, 차트, 본문을 함께 고친다.
-- 표지에는 "AI ROASTING" 록업을 둔다. 모든 장의 `.chrome`에도 같은 록업이 있다.
+- 표지에는 `{회사 이름}` 록업을 둔다. 모든 장의 `.chrome`에도 같은 록업이 있다.
 
 ## 5. 보존, 교체, 추가
 
@@ -262,7 +268,7 @@ milestones: [ { n: 1, zone: 'bat', t: .3 }, { n: 2, zone: 'semi', t: .3 }, { n: 
 3. 차트는 인라인 SVG나 HTML/CSS로 직접 그린다. 차트 라이브러리와 외부 이미지는 쓰지 않는다. SVG 바로 위에 눈금 공식을 주석으로 적는다.
 4. 차트 색은 구역 색을 따르고, 결론 값에만 `--accent`를 쓴다.
 5. 앞뒤 장과 시각 형식, 카드 자리가 같지 않게 한다.
-6. 새 레이어가 필요하면 `buildMap`에 `.lyr lyr-이름` 그룹을 더하고 CSS에 `.atlas[data-layers~="이름"] .lyr-이름 { opacity: 1; }`을 더한다. 새 값 줄이면 `values`에 같은 이름의 키를 더하고 `paint`의 레이어 키 목록에 넣는다.
+6. 새 레이어가 필요하면 `buildMap`에 `.lyr lyr-이름` 그룹을 더하고 CSS에 `.citymap[data-layers~="이름"] .lyr-이름 { opacity: 1; }`을 더한다. 새 값 줄이면 `values`에 같은 이름의 키를 더하고 `paint`의 레이어 키 목록에 넣는다.
 
 ## 7. 작업 절차
 
@@ -310,7 +316,7 @@ milestones: [ { n: 1, zone: 'bat', t: .3 }, { n: 2, zone: 'semi', t: .3 }, { n: 
 9. 이름표 값, 차트, 본문의 숫자가 서로 맞는가(합계, 비율, 시장분과 점유율분 포함).
 10. 1600 × 900에서 주석과 출처는 12px이고, 그 밖에는 13.6px보다 작은 글자가 없고, 근거 카드와 지도 이름표 글자가 15px 이상인가. 근거 카드가 프레임 너비의 55% 이상인가. 보조 글자 대비가 4.5:1 이상인가.
 11. 새 hex, 그라데이션을 들이지 않았고, 모든 글꼴이 Pretendard 스택인가.
-12. 표지와 크롬에 "AI ROASTING" 록업이 있는가.
+12. 표지와 크롬에 사용자의 회사 이름이나 로고를 넣었는가(없으면 그 자리를 지웠는가).
 13. 마무리가 결론 + 다음 결정 3개로 닫히는가.
 14. 처음 열 때 `.active`가 첫 장 하나뿐이고 `window.showSlide`가 동작하는가. 인쇄 미리보기에서 장마다 지도가 보이는가.
 14-1. 인쇄 시 배경색 유지(print-color-adjust: exact) 규칙을 지움 없이 둠.
@@ -336,6 +342,7 @@ PPTX 모드에서는 다음도 점검한다.
 
 - 색: 종이 `RGBColor(0xF2,0xF1,0xEC)`, 카드 `(0xFC,0xFB,0xF8)`, 잉크 `(0x1F,0x25,0x23)`, 보조 잉크 `(0x4A,0x52,0x4E)`, 약한 글자 `(0x61,0x66,0x5F)`, 성숙 `(0xC6,0xD3,0xBC)`, 성장 `(0xED,0xD2,0x9B)`, 정리 `(0xD6,0xD4,0xCD)`, 버밀리언 `(0xD9,0x47,0x2B)`, 작은 버밀리언 글자 `(0xA8,0x32,0x1A)`, 연한 버밀리언 `(0xF2,0xB4,0xA4)`.
 - 폰트: 본문, 제목, 코드, 판독 모두 `Pretendard` 하나다(제목 Bold, 코드 SemiBold, 본문 Regular). Latin과 East Asian을 함께 지정한다(`<a:latin>`, `<a:ea>`).
+- 글자 크기는 1cqw를 9.6pt로 환산한다. 헤드라인 27pt, 부제 14pt, 본문 11pt, 태그 9pt, 출처 7pt다.
 
 ### 10.3 지도 처리
 
@@ -347,8 +354,8 @@ PPTX 모드에서는 다음도 점검한다.
 
 | HTML | PPTX |
 |---|---|
-| 표지 | 지도 배경 + 왼쪽 카드(회사명 18pt, 제목 54pt, 부제, 범례 4칸, 메타 3칸) |
-| 아젠다(탐방 경로) | 왼쪽 카드에 번호 박스 5개(박스마다 테두리 사각형) + 지도 위 번호 원과 점선 연결 |
+| 표지 | 지도 배경 + 왼쪽 카드(회사명 15pt, 제목 60pt, 부제, 범례 4칸, 메타 3칸) |
+| 아젠다(검토 순서) | 왼쪽 카드에 번호 박스 5개(박스마다 테두리 사각형) + 지도 위 번호 원과 점선 연결 |
 | 구역 현황 | 왼쪽 카드에 헤드라인, 100% 누적 가로 막대(`BAR_STACKED_100`, 코팅 시리즈만 버밀리언 외곽선), 구역 표 |
 | 성장 구역 선정 | `BUBBLE` 차트, 성장 구역 두 점만 버밀리언 + 시장 증가분 막대 4개 |
 | 경쟁 지형 | 표 5행 6열, 점유율 칸에 가로 막대 도형 2개 |
@@ -429,12 +436,12 @@ PPTX 모드에서는 다음도 점검한다.
   .sl-frame { background: var(--sheet); font-size: clamp(9px, 1.05cqw, 22px); }
 
   /* ===== 지도 레이어. SVG 하나가 프레임 전체를 덮고, 월드 좌표 1600 x 900 = 화면 1600 x 900 단위 =====
-     지도는 스크립트의 MAP 데이터로 그린다. 화면용 .atlas.live 하나가 카메라를 움직이고,
-     장마다 .atlas.snap(인쇄용 정지 지도)이 로드 시점에 미리 만들어져 있다. */
-  .atlas { position: absolute; inset: 0; overflow: hidden; background: var(--sheet); }
-  .atlas svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .atlas.live { z-index: 0; }
-  .atlas.snap { display: none; z-index: -1; }
+     지도는 스크립트의 MAP 데이터로 그린다. 화면용 .citymap.live 하나가 카메라를 움직이고,
+     장마다 .citymap.snap(인쇄용 정지 지도)이 로드 시점에 미리 만들어져 있다. */
+  .citymap { position: absolute; inset: 0; overflow: hidden; background: var(--sheet); }
+  .citymap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .citymap.live { z-index: 0; }
+  .citymap.snap { display: none; z-index: -1; }
   .live .world, .live .cs, .live .dt, .live .zone, .live .lbl, .live .lyr { transition: transform var(--cam) var(--ease), opacity .5s ease; }
   .live .lbl, .live .cs-hide { transition: transform var(--cam) var(--ease), opacity .35s ease; }
   .snap * { transition: none !important; }
@@ -469,7 +476,7 @@ PPTX 모드에서는 다음도 점검한다.
   .zone.t-grow .side { fill: var(--grow); stroke: var(--grow-ink); }
   .zone.t-new  .side { fill: #F4D3C8; stroke: var(--accent); }
   .zone.t-exit .side { fill: var(--exit); stroke: var(--exit-ink); }
-  .atlas[data-layers~="fut"] .zone.t-new .side { fill: var(--grow); stroke: var(--grow-ink); }
+  .citymap[data-layers~="fut"] .zone.t-new .side { fill: var(--grow); stroke: var(--grow-ink); }
   .zone .shape { stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke .4s, stroke-width .4s, fill .5s; }
   .zone.t-core .shape { stroke: var(--core-ink); }
   .zone.t-grow .shape { fill: var(--grow); stroke: var(--grow-ink); }
@@ -478,8 +485,8 @@ PPTX 모드에서는 다음도 점검한다.
   .zone.t-core .shape { fill: var(--core); }
   .has-f .zone:not(.f) { opacity: .45; }
   .zone.f .shape { stroke: var(--accent); stroke-width: 2.6; }
-  .atlas[data-layers~="fut"] .zone.t-exit { opacity: .3; }
-  .atlas[data-layers~="fut"] .zone.t-new .shape { fill: var(--grow); stroke: var(--grow-ink); stroke-dasharray: none; }
+  .citymap[data-layers~="fut"] .zone.t-exit { opacity: .3; }
+  .citymap[data-layers~="fut"] .zone.t-new .shape { fill: var(--grow); stroke: var(--grow-ink); stroke-dasharray: none; }
 
   /* 세부 구획 꼬리표(의미론적 줌): 포커스 구역이고 배율 1.2 이상일 때만 켜짐. 글자는 월드 단위라 확대와 함께 커짐 */
   .dt { opacity: 0; }
@@ -504,7 +511,7 @@ PPTX 모드에서는 다음도 점검한다.
   .hub text { font: 600 16px var(--font); fill: var(--ink-2); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
 
   .lyr { opacity: 0; }
-  .atlas[data-layers~="tour"] .lyr-tour, .atlas[data-layers~="road"] .lyr-road { opacity: 1; }
+  .citymap[data-layers~="tour"] .lyr-tour, .citymap[data-layers~="road"] .lyr-road { opacity: 1; }
   .live .lyr { transition: opacity .6s ease .3s; }
   .tour-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .pin circle { fill: var(--accent); stroke: var(--card); stroke-width: 2.5; }
@@ -709,8 +716,8 @@ PPTX 모드에서는 다음도 점검한다.
   /* 인쇄: 장마다 미리 만든 정지 지도(.snap)를 보이고 움직이는 지도는 숨김. 복제나 beforeprint 없음 */
   @media print {
     html, body { background: var(--sheet); overflow: visible; }
-    .atlas.live { display: none !important; }
-    .atlas.snap { display: block !important; }
+    .citymap.live { display: none !important; }
+    .citymap.snap { display: block !important; }
     .slide { position: relative !important; opacity: 1 !important; visibility: visible !important; transform: none !important; width: 100%; height: 100cqh; break-after: page; overflow: hidden; container-type: size; }
     .slide .card { animation: none !important; }
   }
@@ -718,39 +725,58 @@ PPTX 모드에서는 다음도 점검한다.
   .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
 </style>
 <style id="sl-scroll-adapter">
-  /* 스크롤 모드: 장마다 미리 그린 정지 지도(.snap)를 보인다. 움직이는 지도(.live)는 공통 규칙이 숨긴다. */
-  @media screen { html.sl-scroll .atlas.snap { display: block !important; } }
+@media screen { html.sl-scroll .citymap.snap { display: block !important; } }
 </style>
 <style id="sl-169">
-  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
-     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
-  html, body { height: 100%; }
-  .sl-frame {
-    position: fixed; inset: 0; margin: auto;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    container-type: size;
-    contain: layout;
-    overflow: hidden;
-  }
-  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
-  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
-  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
-  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
-  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
-  @page { size: 1600px 900px; margin: 0; }
-  @media print {
-    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
-  }
+html, body { height: 100%; }
+.sl-frame {
+position: fixed; inset: 0; margin: auto;
+width: min(100vw, calc(100vh * 16 / 9));
+height: min(100vh, calc(100vw * 9 / 16));
+container-type: size;
+contain: layout;
+overflow: hidden;
+}
+html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+@media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+.sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+}
 </style>
+<style id="sl-fit">
+@media screen {
+html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+}
+</style>
+<script id="sl-fit-js">
+(function () {
+var root = document.documentElement;
+function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+function fit() {
+var w = root.clientWidth || innerWidth, h = innerHeight;
+var k = Math.min(w / 1600, h / 900);
+var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+}
+fit();
+addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame" id="deck">
 
   <!-- ===== 화면용 지도 레이어. 내용은 스크립트의 MAP 데이터가 그림 ===== -->
-  <div class="atlas live" aria-hidden="true"></div>
+  <div class="citymap live" aria-hidden="true"></div>
 
   <!-- ===== 슬라이드 =====
        data-free  = "x0,y0,x1,y1": 카드가 덮지 않는 화면 영역(프레임 비율 0~1). 카메라는 이 영역 안에 구역을 맞춤
@@ -764,7 +790,7 @@ PPTX 모드에서는 다음도 점검한다.
       <div class="lock"><span>AI ROASTING</span><em>STRATEGY ATLAS</em></div>
       <p class="co">도담머티리얼즈</p>
       <h1>2030 전략 지도</h1>
-      <p class="sub">다섯 사업 구역을 재배치해 2030년 매출 1조 2,000억 원을 목표로 함</p>
+      <p class="sub">5개 사업 구역을 재편해 2030년 매출 1조 2,000억 원을 달성하는 전략임</p>
       <div class="legend">
         <span><i class="sw-core"></i>성숙 구역</span>
         <span><i class="sw-grow"></i>성장 구역</span>
@@ -772,7 +798,7 @@ PPTX 모드에서는 다음도 점검한다.
         <span><i class="sw-exit"></i>정리 검토</span>
       </div>
       <div class="meta">
-        <div>자리<b>임원 전략 워크숍</b></div>
+        <div>회의<b>임원 전략 워크숍</b></div>
         <div>일자<b>2026.12.18</b></div>
         <div>작성<b>전략기획실</b></div>
       </div>
@@ -784,9 +810,9 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".49,.05,.98,.92" data-view="all" data-focus="" data-layers="tour">
     <div class="card pane agenda">
       <header class="chd">
-        <div class="tag"><i class="acc"></i>AGENDA · 오늘 들를 다섯 지점</div>
+        <div class="tag"><i class="acc"></i>AGENDA · 검토 순서와 대상 구역</div>
         <h2 class="hd" data-hd="title">아젠다</h2>
-        <p class="sub" data-hd="sub">1조 2,000억 원 목표를 점검할 다섯 지점과 대상 구역</p>
+        <p class="sub" data-hd="sub">2030년 매출 1조 2,000억 원 목표의 검토 항목 5개</p>
       </header>
       <div class="cbd" data-hd="body">
         <ol class="stops">
@@ -794,7 +820,7 @@ PPTX 모드에서는 다음도 점검한다.
           <li><span class="n">02</span><span><b>성장 구역 선정</b><small>시장 성장률, 시장 증가분, 경쟁 지형</small></span><span class="z">전 구역</span></li>
           <li><span class="n">03</span><span><b>성장 구역 심층</b><small>2차전지 시장, 반도체 역량 공백</small></span><span class="z">Z-02 · 03</span></li>
           <li><span class="n">04</span><span><b>매출 경로와 투자</b><small>순증 4,000억 원과 투자 1조 원</small></span><span class="z">전 구역</span></li>
-          <li><span class="n">05</span><span><b>실행 로드맵</b><small>2027~2030 3단계 표석</small></span><span class="z">전 구역</span></li>
+          <li><span class="n">05</span><span><b>실행 로드맵</b><small>2027~2030년 3단계 과제와 지표</small></span><span class="z">전 구역</span></li>
         </ol>
       </div>
     </div>
@@ -805,8 +831,8 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".65,.05,.98,.92" data-view="all" data-focus="core" data-layers="rev" data-hd-nosub>
     <div class="card pane s3">
       <header class="chd">
-        <div class="tag"><i class="all"></i>STOP 01 · 전체 조망</div>
-        <h2 class="hd" data-hd="title">매출의 52.5%가 성숙 구역 산업용 코팅에 몰려 있음</h2>
+        <div class="tag"><i class="all"></i>PART 01 · 사업 구역 현황</div>
+        <h2 class="hd" data-hd="title">매출의 52.5%가 성숙 구역 산업용 코팅에 집중됨</h2>
       </header>
       <div class="cbd" data-hd="body">
         <div class="ctitle" style="margin-top:0">2026년 구역별 매출 구성<small>합계 8,000억 원 = 100%</small></div>
@@ -839,7 +865,7 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".65,.05,.98,.92" data-view="all" data-focus="bat semi" data-layers="pick">
     <div class="card pane s4">
       <header class="chd">
-        <div class="tag"><i class="grow"></i>STOP 02 · 성장 구역 선정</div>
+        <div class="tag"><i class="grow"></i>PART 02 · 성장 구역 선정</div>
         <h2 class="hd" data-hd="title">성장 투자는 2차전지와 반도체 두 구역에 집중함</h2>
         <p class="sub" data-hd="sub">구역별 시장 성장률, 자사 역량, 시장 증가분(2026~2030년)</p>
       </header>
@@ -896,8 +922,8 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".69,.06,.98,.92" data-view="all" data-focus="bat semi" data-layers="nolabel">
     <div class="card pane s5">
       <header class="chd">
-        <div class="tag"><i class="all"></i>STOP 02 · 포트폴리오 경쟁 지형</div>
-        <h2 class="hd" data-hd="title">성장 구역 두 곳 모두 선두와의 점유율 격차가 4배를 넘음</h2>
+        <div class="tag"><i class="all"></i>PART 02 · 포트폴리오 경쟁 지형</div>
+        <h2 class="hd" data-hd="title">성장 구역 두 곳 모두 선두와의 점유율 격차가 4배 이상임</h2>
         <p class="sub" data-hd="sub">구역별 순위, 점유율, 상대 점유율, 역량 점수(2026년)</p>
       </header>
       <div class="cbd" data-hd="body">
@@ -929,8 +955,8 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".63,.05,.98,.92" data-view="bat" data-focus="bat" data-layers="">
     <div class="card pane s6">
       <header class="chd">
-        <div class="tag"><i class="grow"></i>STOP 03 · Z-02 2차전지 확대</div>
-        <h2 class="hd" data-hd="title">2차전지 소재 시장은 2030년까지 연 18%씩 커짐</h2>
+        <div class="tag"><i class="grow"></i>PART 03 · Z-02 2차전지 확대</div>
+        <h2 class="hd" data-hd="title">2차전지 소재 시장은 2030년까지 연 18% 성장함</h2>
         <p class="sub" data-hd="sub">국내 2차전지 소재 시장 규모와 자사 점유율(조 원, 2024~2030년)</p>
       </header>
       <div class="cbd" data-hd="body">
@@ -960,7 +986,7 @@ PPTX 모드에서는 다음도 점검한다.
           <div class="on">2030 목표 (매출 4,500억 원)<b>5.4%</b></div>
           <div>매출 증가 +2,700억 원<b style="font-size:1.2cqw;margin-top:.4cqh">시장 +1,700 · 점유율 +1,000</b></div>
         </div>
-        <p class="src">출처: 전략기획실 시장 모델(2026.10), 2027년 이후는 전망치</p>
+        <p class="src">출처: 전략기획실 시장 모델(2026.10), 2026년은 추정치, 2027년 이후는 전망치</p>
       </div>
     </div>
     <div class="chrome"><span class="lk"><b>AI ROASTING</b> · 도담머티리얼즈 2030 전략 지도</span></div>
@@ -970,7 +996,7 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".63,.05,.98,.92" data-view="semi" data-focus="semi" data-layers="" data-hd-nosub>
     <div class="card pane s7">
       <header class="chd">
-        <div class="tag"><i class="grow"></i>STOP 03 · Z-03 반도체 확대</div>
+        <div class="tag"><i class="grow"></i>PART 03 · Z-03 반도체 확대</div>
         <h2 class="hd" data-hd="title">반도체 구역의 가장 큰 역량 공백은 고객 인증임</h2>
       </header>
       <div class="cbd" data-hd="body">
@@ -1018,8 +1044,8 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".63,.05,.98,.92" data-view="all" data-focus="bat semi" data-layers="dlt" data-hd-nosub>
     <div class="card pane s8">
       <header class="chd">
-        <div class="tag"><i class="acc"></i>STOP 04 · 매출 경로</div>
-        <h2 class="hd" data-hd="title">순증 4,000억 원 중 3,600억 원이 성장 구역 몫임</h2>
+        <div class="tag"><i class="acc"></i>PART 04 · 매출 경로</div>
+        <h2 class="hd" data-hd="title">순증 4,000억 원의 90%가 성장 구역 증가분임</h2>
       </header>
       <div class="cbd" data-hd="body">
         <div class="ctitle">자사 매출 증감, 2026년 대비 2030년<small>단위 억 원, 세로축 0부터</small></div>
@@ -1067,7 +1093,7 @@ PPTX 모드에서는 다음도 점검한다.
           </g>
         </svg>
         <div class="wlegend"><span><i style="background:#EDD29B"></i>시장 성장분 3,000억 원</span><span><i style="background:#D9472B"></i>점유율 상승분 1,600억 원</span><span><i style="background:#D6D4CD"></i>매각 -600억 원</span></div>
-        <p class="wnote">포장재 자사 매출 +700억 원은 시장 증가분 0.7조 원과 다른 값이며, 점유율 5%에서 7.5%로 오르는 것을 전제로 함</p>
+        <p class="wnote">포장재 자사 매출 +700억 원은 시장 증가분 0.7조 원과 다른 값이며, 점유율 5%에서 7.5%로 상승하는 것을 전제로 함</p>
         <p class="src">출처: 전략기획실 중기 사업계획 초안(2026.12), 시장 성장분은 2026 점유율 유지 기준</p>
       </div>
     </div>
@@ -1078,7 +1104,7 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".69,.05,.98,.92" data-view="all" data-focus="bat semi" data-layers="inv">
     <div class="card pane s9">
       <header class="chd">
-        <div class="tag"><i class="grow"></i>STOP 04 · 투자 배분</div>
+        <div class="tag"><i class="grow"></i>PART 04 · 투자 배분</div>
         <h2 class="hd" data-hd="title">4년 투자 1조 원의 75%를 두 성장 구역에 배정함</h2>
         <p class="sub" data-hd="sub">구역별 4년 투자, 매출 증가, 2030년 이익률(억 원, %)</p>
       </header>
@@ -1112,23 +1138,23 @@ PPTX 모드에서는 다음도 점검한다.
   <section class="slide" data-free=".60,.05,.98,.92" data-view="all" data-focus="" data-layers="road">
     <div class="card pane s10">
       <header class="chd">
-        <div class="tag"><i class="acc"></i>STOP 05 · 실행 도로</div>
-        <h2 class="hd" data-hd="title">정비, 확장, 전환 3단계로 2030년에 마무리함</h2>
+        <div class="tag"><i class="acc"></i>PART 05 · 실행 로드맵</div>
+        <h2 class="hd" data-hd="title">3단계 실행 과제를 2030년까지 완료함</h2>
         <p class="sub" data-hd="sub">실행 3단계별 과제와 도달 지표(2027~2030년)</p>
       </header>
       <div class="cbd" data-hd="body">
         <div class="route">
           <div class="phase"><span class="ph"><b>1단계</b>정비 · 2027</span>
-            <h3>정리할 구역을 먼저 정리함</h3>
+            <h3>정리 구역 매각과 증설에 착수함</h3>
             <ul><li><i>1</i>실란트 매각 자문 착수 (상반기)</li><li><i>2</i>오창 증설 착공 (하반기)</li><li><i>3</i>반도체 인증 전담조직 가동</li></ul>
           </div>
           <div class="phase"><span class="ph"><b>2단계</b>확장 · 2028~2029</span>
-            <h3>성장 구역의 생산 능력을 늘림</h3>
+            <h3>성장 구역의 생산 능력을 확대함</h3>
             <ul><li><i>4</i>오창 2라인 가동, 실란트 매각 완료 (2028)</li><li><i>5</i>평택 정제 설비 가동, 인증 3건 통과 (2029)</li><li><i>6</i>포장재 합작법인 설립 (2029)</li></ul>
           </div>
           <div class="phase last"><span class="ph"><b>3단계</b>전환 · 2030</span>
             <h3>매출 구조 전환을 확인함</h3>
-            <ul><li>매출 <b>1조 2,000억 원</b></li><li>성장 구역 매출 <b>6,500억 원 (54%, 2026년 36%)</b></li><li>코팅 비중 52.5%에서 37.5%로 낮아짐</li></ul>
+            <ul><li>매출 <b>1조 2,000억 원</b></li><li>성장 구역 매출 <b>6,500억 원 (54%, 2026년 36%)</b></li><li>코팅 비중 52.5%에서 37.5%로 하락</li></ul>
           </div>
         </div>
         <p class="src">출처: 전략기획실 2030 실행 계획안(2026.12), 일정은 이사회 승인 전 기준</p>
@@ -1142,7 +1168,7 @@ PPTX 모드에서는 다음도 점검한다.
     <div class="card pane closing">
       <header class="chd">
         <div class="tag"><i class="all"></i>2030 구역도 · 다음 결정</div>
-        <h2 class="hd" data-hd="title">1분기 안에 세 가지 결정을 확정해야 함</h2>
+        <h2 class="hd" data-hd="title">1분기까지 결정 3건의 확정이 필요함</h2>
         <p class="sub" data-hd="sub">1분기 결정 3건과 성장 구역 매출 비중 변화</p>
       </header>
       <div class="cbd" data-hd="body">
@@ -1152,7 +1178,7 @@ PPTX 모드에서는 다음도 점검한다.
           <li><span>02</span><div><b>오창 증설 1차 투자 2,100억 원 승인</b><small>2027년 2월 이사회 · 2차전지사업부</small></div></li>
           <li><span>03</span><div><b>반도체 고객 인증 전담조직 20명 구성</b><small>2027년 3월 · 반도체사업팀</small></div></li>
         </ol>
-        <p class="wnote">세 결정을 3월까지 마쳐야 2030년 성장 구역 매출 6,500억 원을 달성할 수 있음.</p>
+        <p class="wnote">결정 3건을 3월까지 완료해야 2030년 성장 구역 매출 6,500억 원을 달성할 수 있음.</p>
       </div>
     </div>
     <div class="chrome"><span class="lk"><b>AI ROASTING</b> · 도담머티리얼즈 2030 전략 지도</span></div>
@@ -1217,7 +1243,7 @@ PPTX 모드에서는 다음도 점검한다.
         values: { st: '정리 검토', rev: '매출 600억 원', pick: '정리 검토', inv: '투자 없음', fut: '2028 매각 완료', dlt: '매각 -600억 원' },
         details: [
           { c: 'P-51', t: ['시화 공장'], u: 0, v: 0 },
-          { c: 'P-52', t: ['매각 자문 착수'], u: 1, v: 1 } ] }
+          { c: 'P-52', t: ['매각 검토 중'], u: 1, v: 1 } ] }
     ],
     tour: ['core', 'bat', 'semi', 'exit', 'new'],
     milestones: [ { n: 1, zone: 'exit', t: .8 }, { n: 2, zone: 'bat', t: .3 }, { n: 3, zone: 'semi', t: .3 },
@@ -1623,12 +1649,12 @@ PPTX 모드에서는 다음도 점검한다.
   var deck = document.getElementById('deck');
   var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
   var cams = slides.map(camFor);
-  var live = buildMap(deck.querySelector('.atlas.live'));
+  var live = buildMap(deck.querySelector('.citymap.live'));
   /* 인쇄용 정지 지도: 장마다 로드 시점에 한 번 그림. 화면용과 같은 MAP, 같은 buildMap, 같은 cams, 같은 paint를 쓰므로
      화면과 인쇄가 따로 놀 수 없음. 지도를 손으로 그린 SVG로 바꾸지 않음 */
   slides.forEach(function (sl, i) {
     var host = document.createElement('div');
-    host.className = 'atlas snap';
+    host.className = 'citymap snap';
     host.setAttribute('aria-hidden', 'true');
     sl.insertBefore(host, sl.firstChild);
     paint(buildMap(host), sl, cams[i], false);
@@ -1662,7 +1688,7 @@ PPTX 모드에서는 다음도 점검한다.
   });
 })();
 </script>
-<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<!-- 슬라이드 조작 바. 그대로 둔다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -1678,314 +1704,304 @@ PPTX 모드에서는 다음도 점검한다.
   </button>
 </div>
 <style>
-  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
-  @media screen {
-    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
-    html.sl-black body::before, html.sl-black body::after { display: none !important; }
-  }
-  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
-  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-  .sl-nav-btn:focus { outline: none; }
-  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
-  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
-  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
-  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
-  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
-  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
-  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
-  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
-     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
-  @media screen {
-    html.sl-pending .sl-frame { visibility: hidden; }
-    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
-    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
-    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
-    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
-    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
-    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
-    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
-    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
-  }
-  @media print { .sl-cell { display: contents !important; } }
+@media screen {
+html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+html.sl-black body::before, html.sl-black body::after { display: none !important; }
+}
+.sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+.sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+.sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+.sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.sl-nav-btn:focus { outline: none; }
+.sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+.sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+.sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+.sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+:fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+:root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+:root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+@media screen {
+html.sl-pending .sl-frame { visibility: hidden; }
+html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+}
+@media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var d = document, root = d.documentElement, W = window;
-  var bar = d.querySelector('.sl-nav');
-  var frame = d.querySelector('.sl-frame');
-  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
-  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
-
-  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
-  if (frame) {
-    var cs = getComputedStyle(d.body);
-    var bg = cs.backgroundColor;
-    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
-    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
-    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
-    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
-      frame.style.backgroundImage = cs.backgroundImage;
-      frame.style.backgroundSize = cs.backgroundSize;
-      frame.style.backgroundRepeat = cs.backgroundRepeat;
-      frame.style.backgroundPosition = cs.backgroundPosition;
-    }
-    root.classList.add('sl-black');
-  }
-
-  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
-  var C = W.SL_SCROLL || {};
-  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
-  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
-  if (canScroll) root.classList.add('sl-pending');
-
-  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
-  function slides() {
-    var scope = frame || d;
-    var all = scope.querySelectorAll(C.slides || '.slide');
-    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
-    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
-  }
-  function shown(el) {
-    var s = getComputedStyle(el);
-    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
-    var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
-  }
-  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
-  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
-
-  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
-  function presIndex() {
-    var l = slides(), i;
-    if (C.current) return clamp(C.current(), l.length);
-    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
-    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
-    return 0;
-  }
-  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
-  function presGo(i) {
-    if (C.go) return C.go(i);
-    if (typeof W.showSlide === 'function') return W.showSlide(i);
-    var n = slides().length, k;
-    for (k = 0; k < n; k++) key('ArrowLeft', 37);
-    for (k = 0; k < i; k++) key('ArrowRight', 39);
-  }
-
-  /* ===== 스크롤 모드 ===== */
-  function mark(s, on) {
-    if (act) s.classList.toggle(act, on);
-    s.classList.toggle('sl-seen', on);
-  }
-  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
-  function reveal(k) {
-    if (seen[k]) return;
-    seen[k] = true;
-    var s = list[k];
-    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
-    if (fn) {
-      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
-      var els = [];
-      list.forEach(function (el, j) {
-        els.push(el);
-        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
-      });
-      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
-      var y = W.scrollY, url = location.href;
-      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
-      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
-      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
-      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
-      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
-      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
-      els.forEach(function (el, j) {
-        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
-        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
-      });
-      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
-      if (W.scrollY !== y) W.scrollTo(0, y);
-    }
-    mark(s, true);
-  }
-  function onIO(entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
-    });
-  }
-  function scrollCur() {
-    var n = cells.length;
-    if (!n) return 0;
-    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
-    var h = cells[0].getBoundingClientRect().height;
-    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
-    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
-    return c;
-  }
-  function toCell(i, smooth) {
-    var c = cells[clamp(i, cells.length)];
-    if (!c) return;
-    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
-    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  }
-  function enterScroll(i) {
-    if (scrollOn || !canScroll) return;
-    list = slides();
-    if (!list.length) return;
-    scrollOn = true;
-    if (seen.length !== list.length) seen = list.map(function () { return false; });
-    i = clamp(i, list.length);
-    seen[i] = true;
-    cells = list.map(function (s) {
-      var c = d.createElement('div');
-      c.className = 'sl-cell';
-      if (cellBg) c.style.cssText = cellBg;
-      s.parentNode.insertBefore(c, s);
-      c.appendChild(s);
-      return c;
-    });
-    root.classList.add('sl-scroll');
-    list.forEach(function (s, k) { mark(s, seen[k]); });
-    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
-    cells.forEach(function (c) { io.observe(c); });
-    toCell(i, false);
-    cur = i;
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function leaveScroll() {
-    if (!scrollOn) return;
-    var i = scrollCur();
-    io.disconnect();
-    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
-    cells = [];
-    scrollOn = false;
-    root.classList.remove('sl-scroll');
-    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
-    W.scrollTo(0, 0);
-    presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function scrollStep(dir) {
-    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
-    aim = clamp(base + dir, cells.length);
-    aimAt = Date.now();
-    toCell(aim, true);
-  }
-  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
-
-  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
-  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
-  guard('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    var k = e.key;
-    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
-    e.stopImmediatePropagation();
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
-  });
-  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
-    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
-  });
-  guard('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
-    var go = t.closest('[data-go]');
-    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
-    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
-  });
-
-  function sync() {
-    var l = scrollOn ? list : slides(), c = 0;
-    if (scrollOn) c = cur;
-    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
-    curEl.textContent = l.length ? c + 1 : 0;
-    totalEl.textContent = l.length;
-    prevBtn.disabled = c <= 0;
-    nextBtn.disabled = c >= l.length - 1;
-  }
-  function step(dir) {
-    if (scrollOn) { scrollStep(dir); return; }
-    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
-    setTimeout(sync, 60); setTimeout(sync, 400);
-  }
-  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
-  function toggleFs() {
-    if (!hasFsApi) {
-      if (!canScroll) return;
-      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
-      root.classList.toggle('sl-fake', fake);
-      return;
-    }
-    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-  }
-  function onFs() {
-    if (isFs()) leaveScroll();
-    else if (!fake) enterScroll(presIndex());
-  }
-  d.addEventListener('fullscreenchange', onFs);
-  d.addEventListener('webkitfullscreenchange', onFs);
-  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
-  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
-
-  var timer = null;
-  function show() {
-    sync();
-    bar.setAttribute('data-visible', '');
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
-  }
-  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
-  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
-  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
-    bar.addEventListener(t, function (e) { e.stopPropagation(); });
-  });
-  bar.addEventListener('mouseleave', show);
-  d.addEventListener('mousemove', show, { passive: true });
-  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
-  d.addEventListener('keydown', function (e) {
-    setTimeout(sync, 60); setTimeout(sync, 400);
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    if (e.key === 'f' || e.key === 'F') toggleFs();
-    else if (e.key === 'Escape' && fake) toggleFs();
-  });
-  var ticking = 0;
-  W.addEventListener('scroll', function () {
-    if (!scrollOn || ticking) return;
-    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
-  }, { passive: true });
-  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
-  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
-  var pending = 0;
-  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
-  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
-  d.addEventListener('transitionend', later, true);
-  W.addEventListener('load', sync);
-
-  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
-  function start() {
-    list = slides();
-    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
-    if (canScroll && !isFs()) {
-      var fc = getComputedStyle(frame);
-      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
-      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
-      enterScroll(h ? h - 1 : presIndex());
-    }
-    root.classList.remove('sl-pending');
-    sync();
-  }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+var d = document, root = d.documentElement, W = window;
+var bar = d.querySelector('.sl-nav');
+var frame = d.querySelector('.sl-frame');
+var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+if (frame) {
+var cs = getComputedStyle(d.body);
+var bg = cs.backgroundColor;
+if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+frame.style.backgroundImage = cs.backgroundImage;
+frame.style.backgroundSize = cs.backgroundSize;
+frame.style.backgroundRepeat = cs.backgroundRepeat;
+frame.style.backgroundPosition = cs.backgroundPosition;
+}
+root.classList.add('sl-black');
+}
+var C = W.SL_SCROLL || {};
+var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+if (canScroll) root.classList.add('sl-pending');
+function slides() {
+var scope = frame || d;
+var all = scope.querySelectorAll(C.slides || '.slide');
+if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+}
+function shown(el) {
+var s = getComputedStyle(el);
+if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+var r = el.getBoundingClientRect();
+return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+}
+function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+function presIndex() {
+var l = slides(), i;
+if (C.current) return clamp(C.current(), l.length);
+if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+return 0;
+}
+function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+function presGo(i) {
+if (C.go) return C.go(i);
+if (typeof W.showSlide === 'function') return W.showSlide(i);
+var n = slides().length, k;
+for (k = 0; k < n; k++) key('ArrowLeft', 37);
+for (k = 0; k < i; k++) key('ArrowRight', 39);
+}
+function mark(s, on) {
+if (act) s.classList.toggle(act, on);
+s.classList.toggle('sl-seen', on);
+}
+function reveal(k) {
+if (seen[k]) return;
+seen[k] = true;
+var s = list[k];
+var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+if (fn) {
+var els = [];
+list.forEach(function (el, j) {
+els.push(el);
+if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+});
+var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+var y = W.scrollY, url = location.href;
+var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+els.forEach(function (el, j) {
+if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+});
+if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+if (W.scrollY !== y) W.scrollTo(0, y);
+}
+mark(s, true);
+}
+function onIO(entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+});
+}
+function scrollCur() {
+var n = cells.length;
+if (!n) return 0;
+if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+var h = cells[0].getBoundingClientRect().height;
+var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+return c;
+}
+function toCell(i, smooth) {
+var c = cells[clamp(i, cells.length)];
+if (!c) return;
+var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+function enterScroll(i) {
+if (scrollOn || !canScroll) return;
+list = slides();
+if (!list.length) return;
+scrollOn = true;
+if (seen.length !== list.length) seen = list.map(function () { return false; });
+i = clamp(i, list.length);
+seen[i] = true;
+cells = list.map(function (s) {
+var c = d.createElement('div');
+c.className = 'sl-cell';
+if (cellBg) c.style.cssText = cellBg;
+s.parentNode.insertBefore(c, s);
+c.appendChild(s);
+return c;
+});
+root.classList.add('sl-scroll');
+list.forEach(function (s, k) { mark(s, seen[k]); });
+io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+cells.forEach(function (c) { io.observe(c); });
+toCell(i, false);
+cur = i;
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function leaveScroll() {
+if (!scrollOn) return;
+var i = scrollCur();
+io.disconnect();
+cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+cells = [];
+scrollOn = false;
+root.classList.remove('sl-scroll');
+list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+W.scrollTo(0, 0);
+presGo(i);
+moved = false;
+setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function scrollStep(dir) {
+var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+aim = clamp(base + dir, cells.length);
+aimAt = Date.now();
+toCell(aim, true);
+}
+function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+guard('keydown', function (e) {
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key;
+if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+e.stopImmediatePropagation();
+if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+});
+guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+W.addEventListener('keydown', function (e) {
+if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key, n = slides().length, t = e.target;
+if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+else if (k === 'PageUp' || k === ' ') step(-1);
+else if (k === 'Home') presGo(0);
+else if (k === 'End') presGo(n - 1);
+else return;
+e.preventDefault(); e.stopImmediatePropagation();
+show(); setTimeout(sync, 400);
+}, true);
+['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+});
+guard('click', function (e) {
+var t = e.target;
+if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+var go = t.closest('[data-go]');
+if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+});
+function sync() {
+var l = scrollOn ? list : slides(), c = 0;
+if (scrollOn) c = cur;
+else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+curEl.textContent = l.length ? c + 1 : 0;
+totalEl.textContent = l.length;
+prevBtn.disabled = c <= 0;
+nextBtn.disabled = c >= l.length - 1;
+}
+function step(dir) {
+if (scrollOn) { scrollStep(dir); return; }
+if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+setTimeout(sync, 60); setTimeout(sync, 400);
+}
+function toggleFs() {
+if (!hasFsApi) {
+if (!canScroll) return;
+if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+root.classList.toggle('sl-fake', fake);
+return;
+}
+if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+}
+function onFs() {
+if (isFs()) leaveScroll();
+else if (!fake) enterScroll(presIndex());
+}
+d.addEventListener('fullscreenchange', onFs);
+d.addEventListener('webkitfullscreenchange', onFs);
+W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+var timer = null;
+function show() {
+sync();
+bar.setAttribute('data-visible', '');
+clearTimeout(timer);
+timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+}
+prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+bar.addEventListener(t, function (e) { e.stopPropagation(); });
+});
+bar.addEventListener('mouseleave', show);
+d.addEventListener('mousemove', show, { passive: true });
+d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+d.addEventListener('keydown', function (e) {
+setTimeout(sync, 60); setTimeout(sync, 400);
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+if (e.key === 'f' || e.key === 'F') toggleFs();
+else if (e.key === 'Escape' && fake) toggleFs();
+});
+var ticking = 0;
+W.addEventListener('scroll', function () {
+if (!scrollOn || ticking) return;
+ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+}, { passive: true });
+W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+var pending = 0;
+function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+d.addEventListener('transitionend', later, true);
+W.addEventListener('load', sync);
+function start() {
+list = slides();
+act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+if (canScroll && !isFs()) {
+var fc = getComputedStyle(frame);
+cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+enterScroll(h ? h - 1 : presIndex());
+}
+root.classList.remove('sl-pending');
+sync();
+}
+if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

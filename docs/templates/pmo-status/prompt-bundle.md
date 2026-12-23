@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `프로젝트 현황 보고(Project Status Report)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `프로젝트 현황 보고(Project Status Report)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -11,10 +11,15 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -30,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -115,7 +120,7 @@
 그 밖의 장치는 다음과 같다.
 
 - 기준일 도장(`.asof b`): 잉크 1.5px 테두리 안의 mono 날짜. `DATA.asOf`에서 온다.
-- 키커에는 장 이름만 쓰고 장 번호 칩을 두지 않는다. 슬라이드 안에는 쪽 번호, 장 번호, 진행 점이나 진행 막대 같은 위치 표시를 두지 않는다. 쪽수는 조작 바에만 보인다. 꼬리말 오른쪽 `.lk`에는 스크립트가 잠금 문구(`AI ROASTING · 회사 프로그램명`)만 채운다.
+- 키커에는 장 이름만 쓰고 장 번호 칩을 두지 않는다. 슬라이드 안에는 쪽 번호, 장 번호, 진행 점이나 진행 막대 같은 위치 표시를 두지 않는다. 쪽수는 조작 바에만 보인다. 꼬리말 오른쪽 `.lk`에는 스크립트가 잠금 문구(`{회사 이름} · 회사 프로그램명`)만 채운다.
 - 근거 쪽도 손으로 쓰지 않는다. 근거가 되는 장에 `id="s-cp"`처럼 id를 달고, 요약과 결정 장에는 `<span class="ref" data-ref="s-cp"></span>쪽`을 쓴다. 스크립트가 그 장의 순번(06 형식)으로 바꾸므로 장 순서를 바꿔도 맞는다.
 - 계산 숫자 자리: 헤드라인, 본문, KPI의 숫자는 `<span data-c="spent"></span>`처럼 쓰고 스크립트의 `CALC`가 채운다. 주요 키는 `overallKo`, `overallStreak`("3개월째 주의 단계"), `overallTrendCap`, `wsN`, `wsR`, `wsA`, `wsG`, `wsNotR`, `progPlan`, `progAct`, `progGap`, `spi`, `msN`, `msLeft`, `msLate`, `msDone`, `slipMax`, `floatNow`, `floatB`, `delayW`, `buffer`, `compress`, `overdue`, `openTotal`, `hotCount`, `issueShown`, `issueHidden`, `budget`, `planTD`, `spent`, `spentPct`, `ev`, `cpi`, `eacCheck`, `eac`, `eacOver`, `ws1Over`, `incr`, `newBudget`, `decCount`다. 개수("6개 워크스트림", "마일스톤 12개", "나머지 7건")와 기간("3개월째")도 손으로 쓰지 않고 이 키로 쓴다. 없는 키를 쓰면 `??`가 보이므로 바로 드러난다.
 
@@ -188,7 +193,7 @@
 ### 4.5 한국어 표기
 
 - em dash(U+2014), en dash(U+2013)는 0개다. 범위는 `~`, 끊어 읽기는 쉼표와 괄호로 한다. 화살표 기호 대신 "주의에서 위험"처럼 말로 쓴다.
-- 슬라이드 본문은 `~함`/`~임`으로 끝내고 `~습니다`/`~입니다`를 쓰지 않는다.
+- 슬라이드 본문은 `~함`/`~임`으로 끝내고 `~습니다`/`~입니다`를 쓰지 않는다. 직접 인용, 편지, 사과, 감사만 예외로 `~습니다`로 쓴다.
 - 번역투, 과장어("혁신적", "획기적"), 이모지를 쓰지 않는다. 담당은 실명 대신 직책으로 쓴다.
 
 ## 5. 보존 / 교체 / 추가
@@ -282,7 +287,7 @@ PPTX 모드에서는 추가로 점검한다.
 
 - 색은 §2.1 hex를 `RGBColor`로 그대로 쓴다. 슬라이드 배경은 `--canvas`, 패널은 흰 사각형 + 0.75pt `--line` 테두리다.
 - 폰트는 본문, 헤드라인, 코드, 날짜 모두 `Pretendard` 하나로 하고(헤드라인 Bold, 코드와 라벨 SemiBold, 본문 Regular), Latin과 East Asian을 모두 지정한다(`<a:latin>`, `<a:ea>`). 쪽 번호는 넣지 않는다.
-- 크기: 헤드라인 28pt, 서브타이틀 Bold 16pt(본문 잉크색), 본문 10.5~11pt, 라벨 10pt 이상, 주석과 출처 9pt(화면 12px에 해당), 큰 수치 Light 28~32pt.
+- 크기: 헤드라인 27pt, 서브타이틀 Bold 14pt(본문 잉크색), 본문 10.5~11pt, 라벨 9pt 이상, 주석과 출처 7pt(화면 12px에 해당), 큰 수치 Light 28~32pt.
 
 ### 10.3 데코레이션 매핑
 
@@ -294,7 +299,7 @@ PPTX 모드에서는 추가로 점검한다.
 
 | HTML | PPTX 구현 |
 |---|---|
-| 표지 `.cover` | 왼쪽 제목(40pt) + 핵심 수치 3개 + 메타 5칸, 오른쪽 흰 패널에 큰 상태 도형과 워크스트림 목록 |
+| 표지 `.cover` | 왼쪽 제목(43pt) + 핵심 수치 3개 + 메타 5칸, 오른쪽 흰 패널에 큰 상태 도형과 워크스트림 목록 |
 | 요약 `.kpis` | 흰 사각형 5개 KPI + 3행 표 + 결정 목록 |
 | 매트릭스 `#tb-ws` | 네이티브 표 + 칸 안 형태 신호 도형 |
 | 덤벨 `#ch-ms` | 행마다 선 + 마름모 도형 2개, 세로 기준일 선 |
@@ -605,29 +610,49 @@ PPTX 모드에서는 추가로 점검한다.
   .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
 </style>
 <style id="sl-169">
-  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
-     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
-  html, body { height: 100%; }
-  .sl-frame {
-    position: fixed; inset: 0; margin: auto;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    container-type: size;
-    contain: layout;
-    overflow: hidden;
-  }
-  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
-  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
-  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
-  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
-  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
-  @page { size: 1600px 900px; margin: 0; }
-  @media print {
-    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
-  }
+html, body { height: 100%; }
+.sl-frame {
+position: fixed; inset: 0; margin: auto;
+width: min(100vw, calc(100vh * 16 / 9));
+height: min(100vh, calc(100vw * 9 / 16));
+container-type: size;
+contain: layout;
+overflow: hidden;
+}
+html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+@media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+.sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+}
 </style>
+<style id="sl-fit">
+@media screen {
+html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+}
+</style>
+<script id="sl-fit-js">
+(function () {
+var root = document.documentElement;
+function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+function fit() {
+var w = root.clientWidth || innerWidth, h = innerHeight;
+var k = Math.min(w / 1600, h / 900);
+var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+}
+fit();
+addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
@@ -643,7 +668,7 @@ PPTX 모드에서는 추가로 점검한다.
       <div class="cv-keys">
         <div><p class="k">누적 진척률</p><p class="v"><span data-c="progAct"></span><small>%</small></p><p class="c">계획 <span data-c="progPlan"></span>%</p></div>
         <div><p class="k">완료 시 예상 비용</p><p class="v"><span data-c="eac"></span><small>억 원</small></p><p class="c">예산 <span data-c="budget"></span>억 원</p></div>
-        <div class="fb"><p class="k">ERP 가동일 앞 여유</p><p class="v pt"><span data-c="floatNow"></span><small>주</small></p><p class="c">원래 계획 <span data-c="buffer"></span>주</p></div>
+        <div class="fb"><p class="k">ERP 가동 전 여유</p><p class="v pt"><span data-c="floatNow"></span><small>주</small></p><p class="c">원래 계획 <span data-c="buffer"></span>주</p></div>
       </div>
       <dl class="cv-meta">
         <div><dt>회차</dt><dd>제9차 운영위원회</dd></div>
@@ -683,9 +708,9 @@ PPTX 모드에서는 추가로 점검한다.
     </div>
     <div class="sum2">
       <ul class="judg">
-        <li><span class="t">일정</span><span class="d">ERP 데이터 이관이 <span data-c="slipMax"></span>주 늦어질 전망이라 가동일까지 여유가 <span data-c="floatNow"></span>주임</span><span class="r"><span class="ref" data-ref="s-cp"></span>쪽</span></li>
+        <li><span class="t">일정</span><span class="d">ERP 데이터 이관이 <span data-c="slipMax"></span>주 지연될 전망이라 가동일까지 여유가 <span data-c="floatNow"></span>주임</span><span class="r"><span class="ref" data-ref="s-cp"></span>쪽</span></li>
         <li><span class="t">비용</span><span class="d">ERP 통합 초과 <span data-c="ws1Over"></span>억 원 때문에 완료 시 비용이 예산을 넘을 전망임</span><span class="r"><span class="ref" data-ref="s-budget"></span>쪽</span></li>
-        <li><span class="t">실행</span><span class="d">기한을 넘긴 이슈 <span data-c="overdue"></span>건은 모두 이관 데이터 품질과 검증 인력 문제임</span><span class="r"><span class="ref" data-ref="s-issue"></span>쪽</span></li>
+        <li><span class="t">실행</span><span class="d">기한을 초과한 이슈 <span data-c="overdue"></span>건은 모두 이관 데이터 품질과 검증 인력 문제임</span><span class="r"><span class="ref" data-ref="s-issue"></span>쪽</span></li>
       </ul>
       <div class="asks panel">
         <h3><span>운영위원회 결정 요청</span><span class="lab"><span class="ref" data-ref="s-dec"></span>쪽</span></h3>
@@ -722,7 +747,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="sig"></div>
   <div class="head">
     <p class="kick">마일스톤 계획 대비 실적</p>
-    <h2 class="hl" data-hd="title">남은 마일스톤 <span data-c="msLeft"></span>개 중 <span data-c="msLate"></span>개가 계획보다 늦어질 전망임</h2>
+    <h2 class="hl" data-hd="title">남은 마일스톤 <span data-c="msLeft"></span>개 중 <span data-c="msLate"></span>개가 계획보다 지연될 전망임</h2>
     <p class="sub" data-hd="sub">마일스톤별 계획일, 실적일, 전망일과 지연 주 수(2026년 7월~2027년 4월)</p>
   </div>
   <div class="body" data-hd="body">
@@ -774,7 +799,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="sig"></div>
   <div class="head">
     <p class="kick">이슈·리스크 로그</p>
-    <h2 class="hl" data-hd="title">기한을 넘긴 이슈 <span data-c="overdue"></span>건은 모두 ERP 데이터 이관 건임</h2>
+    <h2 class="hl" data-hd="title">기한을 초과한 이슈 <span data-c="overdue"></span>건은 모두 ERP 데이터 이관 건임</h2>
     <p class="sub" data-hd="sub">영향 중간 이상 이슈·리스크 목록과 기한 상태별 건수(2026년 11월 30일 기준)</p>
   </div>
   <div class="body" data-hd="body">
@@ -808,7 +833,7 @@ PPTX 모드에서는 추가로 점검한다.
         <div class="calc" id="bud-sum" style="margin-top:.6cqw"></div>
         <div class="ptitle" style="margin-top:1.2cqw"><span>WS1 초과 <span data-c="ws1Over"></span>억 원 내역</span><span class="unit">억 원</span></div>
         <div class="calc" id="ws1-break" style="margin-top:.4cqw"></div>
-        <p class="lab" style="margin-top:1cqw; line-height:1.45">내부 인력 투입(연 인원 41명 상당)은 현금 지출이 아니어서 이 표에서 뺌</p>
+        <p class="lab" style="margin-top:1cqw; line-height:1.45">내부 인력 투입(연 인원 41명 상당)은 현금 지출이 아니어서 이 표에서 제외함</p>
       </div>
     </div>
   </div>
@@ -820,7 +845,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="sig"></div>
   <div class="head">
     <p class="kick">운영위원회 결정 요청</p>
-    <h2 class="hl" data-hd="title">운영위원회 결정 <span data-c="decCount"></span>건은 12월 15일까지 필요함</h2>
+    <h2 class="hl" data-hd="title">운영위원회 결정 <span data-c="decCount"></span>건은 12월 9일과 15일까지 필요함</h2>
     <p class="sub" data-hd="sub">결정 안건별 선택지, 비용, 근거와 기한(억 원)</p>
   </div>
   <div class="body" data-hd="body">
@@ -829,8 +854,8 @@ PPTX 모드에서는 추가로 점검한다.
         <div class="top"><span class="dchip" style="padding:0 .5cqw">D1</span><span class="rq ap">승인</span></div>
         <h3>ERP 가동일: 4월 5일 유지 또는 5월 3일로 4주 연기</h3>
         <table class="opt" id="tb-opt"></table>
-        <p class="mot">권고 근거: 여유 0주로는 리허설 결함이 곧 가동 지연으로 이어짐</p>
-        <p class="mot">B안 채택 시 M09, M10, M12 계획일을 4주씩 다시 기준선으로 잡음</p>
+        <p class="mot">권고 근거: 여유가 0주여서 리허설 결함 발생 시 가동이 지연됨</p>
+        <p class="mot">B안 채택 시 M09, M10, M12 계획일을 4주씩 늦춰 기준선을 재설정함</p>
         <div class="meta"><span>근거 <span class="ref" data-ref="s-cp"></span>쪽</span><span>기한 12.15</span></div>
       </div>
       <div class="dec">
@@ -838,7 +863,7 @@ PPTX 모드에서는 추가로 점검한다.
         <h3>프로그램 예산 <span data-c="incr"></span>억 원 증액</h3>
         <div class="calc" id="d2-calc"></div>
         <p class="mot">의안: 프로그램 예산을 <span data-c="newBudget"></span>억 원으로 조정함</p>
-        <p class="mot">PMO는 D1 B안(<span data-c="delayW"></span>주 연기)과 이 증액을 한 묶음으로 권고함</p>
+        <p class="mot">PMO는 D1 B안(<span data-c="delayW"></span>주 연기)과 이 증액을 함께 승인할 것을 권고함</p>
         <p class="mot">증액분은 예비비가 아니라 WS1 ERP 통합 예산에 배정하고 월별 집행을 따로 보고함</p>
         <div class="meta"><span>근거 <span class="ref" data-ref="s-budget"></span>쪽</span><span>기한 12.15</span></div>
       </div>
@@ -847,15 +872,15 @@ PPTX 모드에서는 추가로 점검한다.
         <h3>현업 검증 인력 5명 12월 9일 배치</h3>
         <p class="mot">영업 3명, 재무 2명을 데이터 검증에 8주간 전담 배치함</p>
         <div class="calc">
-          <div class="row"><span>배치 기간</span><span>12.09 ~ 02.03 (8주)</span></div>
+          <div class="row"><span>배치 기간</span><span>12.09 ~ 02.02 (8주)</span></div>
           <div class="row"><span>현금 비용</span><span>없음 (내부 인력)</span></div>
-          <div class="row"><span>현업 공백 보완</span><span>영업 대리 2명 지정</span></div>
+          <div class="row"><span>현업 공백 보완</span><span>영업 대체 인력 2명 지정</span></div>
         </div>
         <p class="mot">미배치가 기한 초과 이슈 I-11의 원인이며, 이관 일정 전망은 배치를 전제로 함</p>
         <div class="meta"><span>근거 <span class="ref" data-ref="s-issue"></span>쪽</span><span>기한 12.09</span></div>
       </div>
     </div>
-    <div class="late"><b>결정이 늦어질 때</b><span>12월 15일을 넘기면 구축사 인력 연장 계약 시한(12.18)을 놓쳐 B안의 4주 확보가 어려워짐</span></div></div>
+    <div class="late"><b>결정이 지연될 때</b><span>12월 15일을 넘기면 구축사 인력 연장 계약 시한(12.18)이 지나 B안의 4주 확보가 어려워짐</span></div></div>
   </div>
   <footer class="foot"><p class="src"><b>주:</b> 연기안 비용 7억 원은 구 시스템 유지 계약 연장 3억 원과 구축사 인력 연장 4억 원의 합. <b>출처:</b> PMO 회복안 검토, 재무팀 비용 검증(2026.12.02)</p><p class="lk"></p></footer>
 </section>
@@ -866,7 +891,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="head">
     <p class="kick">결론과 다음 단계</p>
     <h2 class="hl" data-hd="title"><span data-c="delayW"></span>주 연기와 <span data-c="incr"></span>억 원 증액을 승인하면 가동 전 여유 <span data-c="floatB"></span>주를 확보함</h2>
-    <p class="sub" data-hd="sub">이번 달 결론과 12월 주차별 실행 항목, 주말 정합률 목표(%)</p>
+    <p class="sub" data-hd="sub">이번 달 결론과 12월 주차별 실행 항목, 주차별 정합률 목표(%)</p>
   </div>
   <div class="body" data-hd="body">
     <div class="close">
@@ -874,7 +899,7 @@ PPTX 모드에서는 추가로 점검한다.
         <h3>이번 달 결론</h3>
         <ol>
           <li><span class="code">01</span><span>최대 지연은 ERP 데이터 이관 <span data-c="slipMax"></span>주이며, 나머지 <span data-c="wsNotR"></span>개 워크스트림에는 위험 판정이 없음</span></li>
-          <li><span class="code">02</span><span>4월 5일을 지키면 여유가 <span data-c="floatNow"></span>주라 리허설 결함 하나에도 가동이 밀리므로, <span data-c="delayW"></span>주 연기가 더 안전함</span></li>
+          <li><span class="code">02</span><span>4월 5일 가동은 여유가 <span data-c="floatNow"></span>주여서 리허설 결함 1건에도 지연되므로, <span data-c="delayW"></span>주 연기를 권고함</span></li>
           <li><span class="code">03</span><span>연기 비용을 더한 증액 <span data-c="incr"></span>억 원은 재무팀 검증을 거친 금액임</span></li>
         </ol>
         <p class="next">다음 운영위원회: <b class="mono">2027.01.12</b> 제10차, 보고 항목은 품목 마스터 정합률 99.5% 도달 여부와 테스트 착수 준비도임</p>
@@ -886,7 +911,7 @@ PPTX 모드에서는 추가로 점검한다.
 </section>
 
 </div>
-<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<!-- 슬라이드 조작 바. 그대로 둔다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -902,314 +927,304 @@ PPTX 모드에서는 추가로 점검한다.
   </button>
 </div>
 <style>
-  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
-  @media screen {
-    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
-    html.sl-black body::before, html.sl-black body::after { display: none !important; }
-  }
-  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
-  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-  .sl-nav-btn:focus { outline: none; }
-  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
-  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
-  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
-  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
-  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
-  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
-  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
-  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
-     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
-  @media screen {
-    html.sl-pending .sl-frame { visibility: hidden; }
-    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
-    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
-    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
-    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
-    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
-    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
-    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
-    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
-  }
-  @media print { .sl-cell { display: contents !important; } }
+@media screen {
+html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+html.sl-black body::before, html.sl-black body::after { display: none !important; }
+}
+.sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+.sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+.sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+.sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.sl-nav-btn:focus { outline: none; }
+.sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+.sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+.sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+.sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+:fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+:root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+:root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+@media screen {
+html.sl-pending .sl-frame { visibility: hidden; }
+html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+}
+@media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var d = document, root = d.documentElement, W = window;
-  var bar = d.querySelector('.sl-nav');
-  var frame = d.querySelector('.sl-frame');
-  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
-  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
-
-  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
-  if (frame) {
-    var cs = getComputedStyle(d.body);
-    var bg = cs.backgroundColor;
-    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
-    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
-    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
-    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
-      frame.style.backgroundImage = cs.backgroundImage;
-      frame.style.backgroundSize = cs.backgroundSize;
-      frame.style.backgroundRepeat = cs.backgroundRepeat;
-      frame.style.backgroundPosition = cs.backgroundPosition;
-    }
-    root.classList.add('sl-black');
-  }
-
-  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
-  var C = W.SL_SCROLL || {};
-  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
-  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
-  if (canScroll) root.classList.add('sl-pending');
-
-  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
-  function slides() {
-    var scope = frame || d;
-    var all = scope.querySelectorAll(C.slides || '.slide');
-    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
-    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
-  }
-  function shown(el) {
-    var s = getComputedStyle(el);
-    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
-    var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
-  }
-  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
-  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
-
-  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
-  function presIndex() {
-    var l = slides(), i;
-    if (C.current) return clamp(C.current(), l.length);
-    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
-    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
-    return 0;
-  }
-  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
-  function presGo(i) {
-    if (C.go) return C.go(i);
-    if (typeof W.showSlide === 'function') return W.showSlide(i);
-    var n = slides().length, k;
-    for (k = 0; k < n; k++) key('ArrowLeft', 37);
-    for (k = 0; k < i; k++) key('ArrowRight', 39);
-  }
-
-  /* ===== 스크롤 모드 ===== */
-  function mark(s, on) {
-    if (act) s.classList.toggle(act, on);
-    s.classList.toggle('sl-seen', on);
-  }
-  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
-  function reveal(k) {
-    if (seen[k]) return;
-    seen[k] = true;
-    var s = list[k];
-    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
-    if (fn) {
-      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
-      var els = [];
-      list.forEach(function (el, j) {
-        els.push(el);
-        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
-      });
-      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
-      var y = W.scrollY, url = location.href;
-      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
-      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
-      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
-      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
-      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
-      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
-      els.forEach(function (el, j) {
-        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
-        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
-      });
-      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
-      if (W.scrollY !== y) W.scrollTo(0, y);
-    }
-    mark(s, true);
-  }
-  function onIO(entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
-    });
-  }
-  function scrollCur() {
-    var n = cells.length;
-    if (!n) return 0;
-    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
-    var h = cells[0].getBoundingClientRect().height;
-    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
-    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
-    return c;
-  }
-  function toCell(i, smooth) {
-    var c = cells[clamp(i, cells.length)];
-    if (!c) return;
-    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
-    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  }
-  function enterScroll(i) {
-    if (scrollOn || !canScroll) return;
-    list = slides();
-    if (!list.length) return;
-    scrollOn = true;
-    if (seen.length !== list.length) seen = list.map(function () { return false; });
-    i = clamp(i, list.length);
-    seen[i] = true;
-    cells = list.map(function (s) {
-      var c = d.createElement('div');
-      c.className = 'sl-cell';
-      if (cellBg) c.style.cssText = cellBg;
-      s.parentNode.insertBefore(c, s);
-      c.appendChild(s);
-      return c;
-    });
-    root.classList.add('sl-scroll');
-    list.forEach(function (s, k) { mark(s, seen[k]); });
-    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
-    cells.forEach(function (c) { io.observe(c); });
-    toCell(i, false);
-    cur = i;
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function leaveScroll() {
-    if (!scrollOn) return;
-    var i = scrollCur();
-    io.disconnect();
-    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
-    cells = [];
-    scrollOn = false;
-    root.classList.remove('sl-scroll');
-    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
-    W.scrollTo(0, 0);
-    presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function scrollStep(dir) {
-    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
-    aim = clamp(base + dir, cells.length);
-    aimAt = Date.now();
-    toCell(aim, true);
-  }
-  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
-
-  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
-  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
-  guard('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    var k = e.key;
-    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
-    e.stopImmediatePropagation();
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
-  });
-  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
-    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
-  });
-  guard('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
-    var go = t.closest('[data-go]');
-    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
-    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
-  });
-
-  function sync() {
-    var l = scrollOn ? list : slides(), c = 0;
-    if (scrollOn) c = cur;
-    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
-    curEl.textContent = l.length ? c + 1 : 0;
-    totalEl.textContent = l.length;
-    prevBtn.disabled = c <= 0;
-    nextBtn.disabled = c >= l.length - 1;
-  }
-  function step(dir) {
-    if (scrollOn) { scrollStep(dir); return; }
-    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
-    setTimeout(sync, 60); setTimeout(sync, 400);
-  }
-  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
-  function toggleFs() {
-    if (!hasFsApi) {
-      if (!canScroll) return;
-      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
-      root.classList.toggle('sl-fake', fake);
-      return;
-    }
-    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-  }
-  function onFs() {
-    if (isFs()) leaveScroll();
-    else if (!fake) enterScroll(presIndex());
-  }
-  d.addEventListener('fullscreenchange', onFs);
-  d.addEventListener('webkitfullscreenchange', onFs);
-  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
-  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
-
-  var timer = null;
-  function show() {
-    sync();
-    bar.setAttribute('data-visible', '');
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
-  }
-  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
-  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
-  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
-    bar.addEventListener(t, function (e) { e.stopPropagation(); });
-  });
-  bar.addEventListener('mouseleave', show);
-  d.addEventListener('mousemove', show, { passive: true });
-  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
-  d.addEventListener('keydown', function (e) {
-    setTimeout(sync, 60); setTimeout(sync, 400);
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    if (e.key === 'f' || e.key === 'F') toggleFs();
-    else if (e.key === 'Escape' && fake) toggleFs();
-  });
-  var ticking = 0;
-  W.addEventListener('scroll', function () {
-    if (!scrollOn || ticking) return;
-    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
-  }, { passive: true });
-  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
-  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
-  var pending = 0;
-  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
-  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
-  d.addEventListener('transitionend', later, true);
-  W.addEventListener('load', sync);
-
-  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
-  function start() {
-    list = slides();
-    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
-    if (canScroll && !isFs()) {
-      var fc = getComputedStyle(frame);
-      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
-      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
-      enterScroll(h ? h - 1 : presIndex());
-    }
-    root.classList.remove('sl-pending');
-    sync();
-  }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+var d = document, root = d.documentElement, W = window;
+var bar = d.querySelector('.sl-nav');
+var frame = d.querySelector('.sl-frame');
+var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+if (frame) {
+var cs = getComputedStyle(d.body);
+var bg = cs.backgroundColor;
+if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+frame.style.backgroundImage = cs.backgroundImage;
+frame.style.backgroundSize = cs.backgroundSize;
+frame.style.backgroundRepeat = cs.backgroundRepeat;
+frame.style.backgroundPosition = cs.backgroundPosition;
+}
+root.classList.add('sl-black');
+}
+var C = W.SL_SCROLL || {};
+var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+if (canScroll) root.classList.add('sl-pending');
+function slides() {
+var scope = frame || d;
+var all = scope.querySelectorAll(C.slides || '.slide');
+if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+}
+function shown(el) {
+var s = getComputedStyle(el);
+if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+var r = el.getBoundingClientRect();
+return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+}
+function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+function presIndex() {
+var l = slides(), i;
+if (C.current) return clamp(C.current(), l.length);
+if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+return 0;
+}
+function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+function presGo(i) {
+if (C.go) return C.go(i);
+if (typeof W.showSlide === 'function') return W.showSlide(i);
+var n = slides().length, k;
+for (k = 0; k < n; k++) key('ArrowLeft', 37);
+for (k = 0; k < i; k++) key('ArrowRight', 39);
+}
+function mark(s, on) {
+if (act) s.classList.toggle(act, on);
+s.classList.toggle('sl-seen', on);
+}
+function reveal(k) {
+if (seen[k]) return;
+seen[k] = true;
+var s = list[k];
+var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+if (fn) {
+var els = [];
+list.forEach(function (el, j) {
+els.push(el);
+if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+});
+var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+var y = W.scrollY, url = location.href;
+var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+els.forEach(function (el, j) {
+if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+});
+if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+if (W.scrollY !== y) W.scrollTo(0, y);
+}
+mark(s, true);
+}
+function onIO(entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+});
+}
+function scrollCur() {
+var n = cells.length;
+if (!n) return 0;
+if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+var h = cells[0].getBoundingClientRect().height;
+var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+return c;
+}
+function toCell(i, smooth) {
+var c = cells[clamp(i, cells.length)];
+if (!c) return;
+var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+function enterScroll(i) {
+if (scrollOn || !canScroll) return;
+list = slides();
+if (!list.length) return;
+scrollOn = true;
+if (seen.length !== list.length) seen = list.map(function () { return false; });
+i = clamp(i, list.length);
+seen[i] = true;
+cells = list.map(function (s) {
+var c = d.createElement('div');
+c.className = 'sl-cell';
+if (cellBg) c.style.cssText = cellBg;
+s.parentNode.insertBefore(c, s);
+c.appendChild(s);
+return c;
+});
+root.classList.add('sl-scroll');
+list.forEach(function (s, k) { mark(s, seen[k]); });
+io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+cells.forEach(function (c) { io.observe(c); });
+toCell(i, false);
+cur = i;
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function leaveScroll() {
+if (!scrollOn) return;
+var i = scrollCur();
+io.disconnect();
+cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+cells = [];
+scrollOn = false;
+root.classList.remove('sl-scroll');
+list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+W.scrollTo(0, 0);
+presGo(i);
+moved = false;
+setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function scrollStep(dir) {
+var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+aim = clamp(base + dir, cells.length);
+aimAt = Date.now();
+toCell(aim, true);
+}
+function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+guard('keydown', function (e) {
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key;
+if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+e.stopImmediatePropagation();
+if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+});
+guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+W.addEventListener('keydown', function (e) {
+if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key, n = slides().length, t = e.target;
+if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+else if (k === 'PageUp' || k === ' ') step(-1);
+else if (k === 'Home') presGo(0);
+else if (k === 'End') presGo(n - 1);
+else return;
+e.preventDefault(); e.stopImmediatePropagation();
+show(); setTimeout(sync, 400);
+}, true);
+['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+});
+guard('click', function (e) {
+var t = e.target;
+if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+var go = t.closest('[data-go]');
+if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+});
+function sync() {
+var l = scrollOn ? list : slides(), c = 0;
+if (scrollOn) c = cur;
+else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+curEl.textContent = l.length ? c + 1 : 0;
+totalEl.textContent = l.length;
+prevBtn.disabled = c <= 0;
+nextBtn.disabled = c >= l.length - 1;
+}
+function step(dir) {
+if (scrollOn) { scrollStep(dir); return; }
+if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+setTimeout(sync, 60); setTimeout(sync, 400);
+}
+function toggleFs() {
+if (!hasFsApi) {
+if (!canScroll) return;
+if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+root.classList.toggle('sl-fake', fake);
+return;
+}
+if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+}
+function onFs() {
+if (isFs()) leaveScroll();
+else if (!fake) enterScroll(presIndex());
+}
+d.addEventListener('fullscreenchange', onFs);
+d.addEventListener('webkitfullscreenchange', onFs);
+W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+var timer = null;
+function show() {
+sync();
+bar.setAttribute('data-visible', '');
+clearTimeout(timer);
+timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+}
+prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+bar.addEventListener(t, function (e) { e.stopPropagation(); });
+});
+bar.addEventListener('mouseleave', show);
+d.addEventListener('mousemove', show, { passive: true });
+d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+d.addEventListener('keydown', function (e) {
+setTimeout(sync, 60); setTimeout(sync, 400);
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+if (e.key === 'f' || e.key === 'F') toggleFs();
+else if (e.key === 'Escape' && fake) toggleFs();
+});
+var ticking = 0;
+W.addEventListener('scroll', function () {
+if (!scrollOn || ticking) return;
+ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+}, { passive: true });
+W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+var pending = 0;
+function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+d.addEventListener('transitionend', later, true);
+W.addEventListener('load', sync);
+function start() {
+list = slides();
+act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+if (canScroll && !isFs()) {
+var fc = getComputedStyle(frame);
+cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+enterScroll(h ? h - 1 : presIndex());
+}
+root.classList.remove('sl-pending');
+sync();
+}
+if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 <script>
@@ -1225,9 +1240,9 @@ const DATA = {
   // d = [일정, 예산, 범위, 인력, 리스크], tr = 9월, 10월 종합 판정 (11월은 d에서 계산)
   // 프로그램 전체 판정은 세 달 모두 tr과 d에서 같은 규칙으로 계산한다 (손으로 적지 않음)
   ws: [
-    { id: 'WS1', n: 'ERP 통합',        s: 'ERP',  owner: '정보전략실장', d: ['R','R','A','A','R'], tr: ['A','A'], note: '품목 마스터 정합률 91%, 이관 기준 99.5%에 못 미침' },
+    { id: 'WS1', n: 'ERP 통합',        s: 'ERP',  owner: '정보전략실장', d: ['R','R','A','A','R'], tr: ['A','A'], note: '품목 마스터 정합률 91%, 이관 기준 99.5%에 미달' },
     { id: 'WS2', n: '수요예측·S&OP',   s: 'S&OP', owner: 'SCM본부장',   d: ['A','G','G','A','A'], tr: ['G','A'], note: '시범 운영 2주 지연 전망, 수요기획 1명 공석' },
-    { id: 'WS3', n: '물류센터 자동화', s: '물류', owner: '물류혁신팀장', d: ['G','G','G','G','A'], tr: ['A','G'], note: '설비 반입 통관 일정만 감시 중' },
+    { id: 'WS3', n: '물류센터 자동화', s: '물류', owner: '물류혁신팀장', d: ['G','G','G','G','A'], tr: ['A','G'], note: '설비 반입 통관 일정 점검 중' },
     { id: 'WS4', n: '영업 채널 재편',  s: '채널', owner: '채널전략팀장', d: ['G','G','A','G','A'], tr: ['G','G'], note: '대리점 12곳 계약 전환 거부, 범위 조정 검토 중' },
     { id: 'WS5', n: '조직·인력 전환',  s: '조직', owner: '인사팀장',     d: ['G','G','G','G','G'], tr: ['G','G'], note: '신 조직 발표 후 이동 인원 배치 완료' },
     { id: 'WS6', n: '데이터 플랫폼',   s: '데이터', owner: '데이터팀장', d: ['G','A','G','G','G'], tr: ['G','G'], note: '클라우드 사용량 증가로 예산만 주의' }
@@ -1242,7 +1257,7 @@ const DATA = {
     { c: 'M04', ws: 'WS5', n: '신 조직 발표',         p: '2026-09-30', f: '2026-09-30', done: true },
     { c: 'M05', ws: 'WS6', n: '데이터 플랫폼 1단계',  p: '2026-10-30', f: '2026-10-30', done: true },
     { c: 'M06', ws: 'WS1', n: 'ERP 데이터 이관 완료', p: '2026-11-27', f: '2027-01-08' },
-    { c: 'M07', ws: 'WS2', n: 'S&OP 시범 운영 착수',  p: '2026-12-11', f: '2026-12-25' },
+    { c: 'M07', ws: 'WS2', n: 'S&OP 시범 운영 착수',  p: '2026-12-10', f: '2026-12-24' },
     { c: 'M08', ws: 'WS4', n: '대리점 계약 전환 50%', p: '2026-12-18', f: '2026-12-18' },
     { c: 'M09', ws: 'WS1', n: 'ERP 통합 테스트 완료', p: '2027-01-29', f: '2027-03-05' },
     { c: 'M10', ws: 'WS1', n: 'ERP 전환 리허설 완료', p: '2027-02-26', f: '2027-04-02' },
@@ -1309,14 +1324,14 @@ const DATA = {
   opt: {
     rows: ['가동일', '남은 여유', '추가 비용', '주요 위험'],
     // 남은 여유와 추가 비용 칸은 스크립트가 floatNow, delayW, optBcost로 채운다
-    A: ['2027.04.05', '', '없음', '리허설 결함이 곧 가동 지연'],
+    A: ['2027.04.05', '', '없음', '리허설 결함 시 가동 지연'],
     B: ['2027.05.03', '', '', '구 시스템 병행 4주 연장']
   },
   // 다음 4주 (gate: 다음 운영위원회 전에 끝나야 하는 관문)
   weeks: [
     { w: 'W1', tgt: 94.0, d: '12.07 ~ 12.11', items: [ { t: '현업 검증 인력 5명 배치', o: '경영지원본부장' }, { t: '구축사 이관 재계획안 확정', o: '정보전략실장' }, { t: '외부 테스터 6명 계약', o: 'PMO 실장' } ] },
     { w: 'W2', tgt: 96.0, d: '12.14 ~ 12.18', items: [ { t: '결정 D1·D2 의결 기한', o: '운영위원회, 12.15', gate: true }, { t: '대리점 계약 전환 50% (M08)', o: '채널전략팀장' }, { t: '구축사 인력 연장 계약', o: '정보전략실장, 12.18' } ] },
-    { w: 'W3', tgt: 98.0, d: '12.21 ~ 12.25', items: [ { t: '거래처 코드 중복 정리 완료', o: '재무팀장' }, { t: 'S&OP 시범 운영 착수 (M07)', o: 'SCM본부장' }, { t: '통관 서류 사전 제출', o: '물류혁신팀장' } ] },
+    { w: 'W3', tgt: 98.0, d: '12.21 ~ 12.24', items: [ { t: '거래처 코드 중복 정리 완료', o: '재무팀장' }, { t: 'S&OP 시범 운영 착수 (M07)', o: 'SCM본부장' }, { t: '통관 서류 사전 제출', o: '물류혁신팀장' } ] },
     { w: 'W4', tgt: 99.5, d: '12.28 ~ 12.31', items: [ { t: '품목 마스터 정합률 99.5% 도달', o: '정보전략실장', gate: true }, { t: '통합 테스트 시나리오 승인', o: 'PMO 실장' }, { t: '1월 운영위원회 보고 준비', o: 'PMO' } ] }
   ]
 };
@@ -1488,7 +1503,7 @@ document.getElementById('ask-list').innerHTML = DATA.decisions.map(d => `<li><sp
   });
   P.m.forEach((m, i) => { g += T(X(i), base + 26, m, { fs: 15, c: i === li ? C.ink : C.muted, a: 'middle', mono: true, w: i === li ? 700 : 400 }); });
   g += `<rect x="${X(li)}" y="${Y(100) - 4}" width="${X(n - 1) - X(li)}" height="${base - Y(100) + 4}" fill="${C.canvas}"/>`;
-  g += T(X(li) + 10, Y(100) + 14, '앞으로의 계획', { fs: 15, c: C.muted });
+  g += T(X(li) + 10, Y(100) + 14, '향후 계획', { fs: 15, c: C.muted });
   g += `<line x1="${X(li)}" y1="${Y(100) - 4}" x2="${X(li)}" y2="${base}" stroke="${C.ink}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
   g += `<polyline points="${P.plan.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${C.faint}" stroke-width="3"/>`;
   g += `<polyline points="${P.act.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${C.ink}" stroke-width="3.5"/>`;
@@ -1548,7 +1563,7 @@ document.getElementById('ask-list').innerHTML = DATA.decisions.map(d => `<li><sp
   // 여유 기간 계산 띠 (1주 = cw, 축척 일정)
   const by = 370, bh = 36;
   g += `<line x1="0" y1="${by - 22}" x2="${W}" y2="${by - 22}" stroke="${C.line}"/>`;
-  g += T(0, by + 4, '가동일 앞 여유 기간 계산', { fs: 16, w: 700 });
+  g += T(0, by + 4, '가동 전 여유 기간 계산', { fs: 16, w: 700 });
   g += T(0, by + 28, '칸 하나 = 1주', { fs: 15, c: C.muted });
   const cells = (x, k, fill, stroke, lab, sub) => {
     let s = '';
@@ -1571,7 +1586,7 @@ document.getElementById('ask-list').innerHTML = DATA.decisions.map(d => `<li><sp
   g += T(x + 18, by + 62, '남은 여유', { fs: 16, c: C.point, w: 700 });
   g += T(x + 18, by + 92, `${floatNow}주`, { fs: 26, c: C.point, w: 800 });
   g += T(x + 270, by + 62, '리허설에서 결함이 나오면', { fs: 15, c: C.ink2 });
-  g += T(x + 270, by + 86, '가동일이 바로 밀림', { fs: 15, c: C.ink2 });
+  g += T(x + 270, by + 86, '가동일이 바로 지연됨', { fs: 15, c: C.ink2 });
   mount('ch-cp', W, H, g);
 })();
 
@@ -1649,7 +1664,7 @@ document.getElementById('ask-list').innerHTML = DATA.decisions.map(d => `<li><sp
 
 /* ---------- 10 다음 4주 ---------- */
 // 주말 정합률 목표 tgt: 현재 91%에서 99.5%까지 (마지막 주가 관문)
-document.getElementById('weeks').innerHTML = DATA.weeks.map((w, i) => `<div class="wk"><div class="wh"><b>${w.w}</b><span class="mono">${w.d}</span></div><ul>${w.items.map(it => `<li class="${it.gate ? 'gate' : ''}">${it.t}<em>${it.o}</em></li>`).join('')}</ul><div class="tgt${i === DATA.weeks.length - 1 ? ' key' : ''}"><span>주말 정합률 목표</span><b>${w.tgt.toFixed(1)}<small>%</small></b></div></div>`).join('');
+document.getElementById('weeks').innerHTML = DATA.weeks.map((w, i) => `<div class="wk"><div class="wh"><b>${w.w}</b><span class="mono">${w.d}</span></div><ul>${w.items.map(it => `<li class="${it.gate ? 'gate' : ''}">${it.t}<em>${it.o}</em></li>`).join('')}</ul><div class="tgt${i === DATA.weeks.length - 1 ? ' key' : ''}"><span>주 마감 정합률 목표</span><b>${w.tgt.toFixed(1)}<small>%</small></b></div></div>`).join('');
 
 /* ---------- 근거 쪽 (손으로 쓰지 않는다). 슬라이드 안에는 쪽 번호와 장 번호를 두지 않는다 ---------- */
 const slides = [...document.querySelectorAll('.slide')], total = slides.length;

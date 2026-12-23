@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `흑백 리서치 리포트(Monochrome Ledger)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `흑백 리서치 리포트(Monochrome Ledger)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -11,10 +11,15 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -30,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -143,7 +148,7 @@
 
 | # | 레이아웃 | 핵심 클래스 | 시각 장치와 용도 |
 |---|---|---|---|
-| 1 | 표지 | `.slide--cover` | 이중 괘선, 가는 120px 제목(결론 문장, 핵심 어구에 `<u>`), 리드, 오른쪽 요지 3행 `.gist`(가는 숫자 + 설명 + 근거 띠), 아래 문서 정보 4칸 `.cover-meta` |
+| 1 | 표지 | `.slide--cover` | 이중 괘선, 가는 120px 제목(명사구 세 줄, 핵심 어구에 `<u>`), 리드, 오른쪽 요지 3행 `.gist`(가는 숫자 + 설명 + 근거 띠), 아래 문서 정보 4칸 `.cover-meta` |
 | 2 | 요약 | `.slide--summary` `.sum` | 왼쪽 먹 바탕 결론 상자 `.panel-ink`(결론 문단, 자료 규모 4칸 `.src4`, 지금과 목표 표 `.kpi-tbl` 4행, 목표 열만 굵게, 목표의 근거와 지표 정의는 대괄호 각주로) + 오른쪽 원장 4행 `.ledger`(발견 1, 발견 2, 제안, 요청. 행마다 가는 숫자, 제목, 설명, 근거 띠) |
 | 3 | 장 구분 | `.slide--chapter` | 가는 장 번호 `01`, 이중 괘선, `h1` 제목, 리드, 장 핵심 수치 3개 `.chap-fig`, 오른쪽 목차 `.toc`(지금 장 `.on`) |
 | 4 | 잔존 곡선 | `.slide--chart` | SVG 선 차트 3개 코호트(최근 코호트만 먹 굵은 선, 이전은 회색과 점선), 14일 세로 기준선과 값 라벨(바탕색 사각형으로 선 위에서도 읽힘), 오른쪽 곁 패널 `.side` 3항목 |
@@ -169,7 +174,7 @@
 - 표본 구성은 6번 단위 격자, 관찰 항목 × 집단의 빈도는 10번 표다. 둘 다 근거 띠를 쓰므로 연달아 두지 않는다.
 - 원인과 근거의 구조는 12번 나무, 지금과 제안의 차이는 14번 전후 비교, 여러 안의 순위는 15번 산점도와 표다.
 - 기대 효과의 산식은 16번, 일정과 관문은 17번 간트다.
-- 사람의 말 한 줄이 결론을 대신할 때만 9번 인용을 쓴다. 실제 참가자의 말이어야 하고, 참가자 번호와 유형을 적는다. 이름을 지어내지 않는다.
+- 사람의 말 한 줄이 결론을 대신할 때만 9번 인용을 쓴다. 실제 참가자 발언이어야 하고, 참가자 번호와 유형을 적는다. 이름을 지어내지 않는다.
 - 같은 시각 장치를 두 장 연속 쓰지 않는다. 곁 패널(4번) 다음 장은 흐름 도식(5번), 퍼널(8번) 다음 장은 먹 바탕 인용(9번)으로 바꾼다.
 - 장 구분은 장마다 한 장이다. 목차의 지금 장만 `.on`으로 바꾼다.
 - 마무리는 맨 끝이다. 결정 요청, 다음 일정, 담당자와 연락처를 싣는다. "감사합니다", "Thank you", "Q&A"는 쓰지 않는다.
@@ -209,7 +214,7 @@
 - 나쁜 예: "설정 퍼널 현황"(명사구), "사용자가 6단계에서 떠남"(종결 위반), "퍼널을 보여 주는 장임"(자기 설명).
 - 강조는 쓰지 않거나 `<u>` 하나다. 헤드라인은 이미 굵으므로 대개 강조 없이 쓴다.
 - 실측 폭: 견본 헤드라인 12개는 공백 뺀 18~26자이고, 글자당 약 40px이다. 쓸 수 있는 폭은 1,392px이므로 공백 뺀 28자(약 1,120px)를 상한으로 잡는다. 넘으면 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어를 덜어 낸다. 글자 크기를 줄여 맞추지 않는다.
-- 장 구분 제목과 마무리 제목도 같은 종결 규칙을 따른다. 표지 `.display` 제목도 결론 문장이지만, 표지에 한해 "사용자는 다음 할 일을 몰라서 떠남"처럼 관찰을 그대로 옮긴 종결을 쓸 수 있다.
+- 장 구분 제목과 마무리 제목도 같은 종결 규칙을 따른다. 표지 `.display` 제목은 문장이 아니라 명사구다(예: "신규 사용자 14일 이탈의 원인과 개선안"). 표지의 주장은 리드에 `~함` / `~임` 문장으로 둔다.
 
 ### 4.2 서브타이틀
 
@@ -252,9 +257,9 @@
 
 ### 4.6 표지, 장 구분, 인용, 마무리
 
-- 표지: 위 이중 괘선과 회사, 부서, 문서 번호 줄. 왼쪽에 kicker(조사 이름과 회차), 가는 120px 제목 세 줄(핵심 어구 하나만 `<u>`), 리드 한 문장. 오른쪽에 요지 3행(가는 숫자, 짧은 설명, 근거 띠). 아래 이중 괘선과 문서 정보 4칸(조사 기간, 참가자, 자료, 작성).
+- 표지: 위 이중 괘선과 회사, 부서, 문서 번호 줄. 왼쪽에 kicker(조사 이름과 회차), 가는 120px 명사구 제목 세 줄(핵심 어구 하나만 `<u>`), 리드 한 문장. 오른쪽에 요지 3행(가는 숫자, 짧은 설명, 근거 띠). 아래 이중 괘선과 문서 정보 4칸(조사 기간, 참가자, 자료, 작성).
 - 장 구분: 위에 장 이름과 문서 번호, 이중 괘선, 가는 장 번호(`01`), `h1` 제목 한 문장, 리드, 장 핵심 수치 3개, 오른쪽 목차(장 셋, 지금 장 `.on`, 장마다 한 줄 설명). 장 번호는 로마 숫자 대신 `01`, `02`, `03`을 쓴다. 가는 굵기의 I은 막대처럼 보인다.
-- 인용: 먹 바탕. 큰 인용문은 인용 부호 글리프를 따로 크게 두지 않고 문장 안 따옴표로 쓴다. 화자는 "P16 · 이탈 사용자 · 디자이너 · 가입 3일 만에 이탈"처럼 참가자 번호와 속성으로 적는다. 아래 근거 수치 4칸이 인용을 숫자로 받친다.
+- 인용: 먹 바탕. 인용문은 말한 사람의 높임말 `~습니다`로 쓰고, 녹취의 뜻을 바꾸지 않고 정리했음을 각주에 밝힌다. 큰 인용문은 인용 부호 글리프를 따로 크게 두지 않고 문장 안 따옴표로 쓴다. 화자는 "P16 · 이탈 사용자 · 디자이너 · 가입 3일 만에 이탈"처럼 참가자 번호와 속성으로 적는다. 아래 근거 수치 4칸이 인용을 숫자로 받친다.
 - 마무리: 위아래 이중 괘선, kicker(회의와 날짜), `h1` 결론 한 문장, 결정 요청 3칸(번호, 가는 숫자나 짧은 명사, 설명), 핵심 수치 다시 보기 4칸, 다음 일정 4단계, 담당자와 연락처. 연락처는 사용자가 준 것만 쓴다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
@@ -276,7 +281,7 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 인용, 편지, 사과, 감사 인사는 예외로 높임말 `~습니다`를 쓴다("감사함"이 아니라 "감사합니다"). 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -331,9 +336,9 @@
               <div class="fun-r done"><span class="n"><span></span>설정 완료</span><div class="fun-bar"><i style="width: 8.4cqw"></i><b>30%<small>1,530명</small></b></div><span class="d"></span></div>
             </div>
             <div class="side">
-              <div class="side-item"><span class="kicker">6단계 이탈</span><div class="bignum">1,377<small>명</small></div><p class="side-txt">진입 3,366명 중 41%. 권한 용어와 공유 범위를 정해야 다음으로 넘어감</p></div>
-              <div class="side-item"><span class="kicker">전체 이탈 중 비중</span><div class="bignum">39<small>%</small></div><p class="side-txt">설정 중 떠난 3,570명 가운데 한 단계에서 떠난 몫</p></div>
-              <div class="side-item"><span class="kicker">첫 가치의 위치</span><div class="bignum">9<small>단계</small></div><p class="side-txt">첫 문서는 마지막 단계에 있어 가입자의 32%만 그 화면을 봄. 초대는 8단계라 35%만 봄</p></div>
+              <div class="side-item"><span class="kicker">6단계 이탈</span><div class="bignum">1,377<small>명</small></div><p class="side-txt">진입 3,366명 중 41%. 권한 용어를 이해하고 공유 범위를 정해야 다음 단계로 진행됨</p></div>
+              <div class="side-item"><span class="kicker">전체 이탈 중 비중</span><div class="bignum">39<small>%</small></div><p class="side-txt">설정 이탈 3,570명 중 6단계 이탈자의 비율</p></div>
+              <div class="side-item"><span class="kicker">첫 가치의 위치</span><div class="bignum">9<small>단계</small></div><p class="side-txt">첫 문서는 마지막 단계로 가입자의 32%만 도달함. 초대는 8단계로 35%만 도달함</p></div>
             </div>
           </div>
         </div>
@@ -1035,29 +1040,49 @@ PPTX 모드에서는 다음을 더 본다.
       }
     </style>
   <style id="sl-169">
-  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
-     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
-  html, body { height: 100%; }
-  .sl-frame {
-    position: fixed; inset: 0; margin: auto;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    container-type: size;
-    contain: layout;
-    overflow: hidden;
-  }
-  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
-  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
-  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
-  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
-  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
-  @page { size: 1600px 900px; margin: 0; }
-  @media print {
-    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
-  }
+html, body { height: 100%; }
+.sl-frame {
+position: fixed; inset: 0; margin: auto;
+width: min(100vw, calc(100vh * 16 / 9));
+height: min(100vh, calc(100vw * 9 / 16));
+container-type: size;
+contain: layout;
+overflow: hidden;
+}
+html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+@media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+.sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+}
 </style>
+<style id="sl-fit">
+@media screen {
+html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+}
+</style>
+<script id="sl-fit-js">
+(function () {
+var root = document.documentElement;
+function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+function fit() {
+var w = root.clientWidth || innerWidth, h = innerHeight;
+var k = Math.min(w / 1600, h / 900);
+var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+}
+fit();
+addEventListener('resize', fit);
+})();
+</script>
 </head>
   <body>
 <div class="sl-frame">
@@ -1074,13 +1099,13 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="cover-main">
           <div class="cover-title">
             <span class="kicker" data-anim="fade-in" data-delay="1">사용자 리서치 종합 보고서</span>
-            <h1 class="display" data-anim="fade-up" data-delay="2">사용자는<br />다음 할 일을<br />몰라서 떠남</h1>
-            <p class="lead" data-anim="fade-up" data-delay="3">인터뷰 24건과 교차 검증 자료 740건으로 14일 이탈률 68%의 원인 2개를 찾고, 개선안 5개와 착수 순서를 정리함.</p>
+            <h1 class="display" data-anim="fade-up" data-delay="2">신규 사용자<br />14일 이탈의<br />원인과 개선안</h1>
+            <p class="lead" data-anim="fade-up" data-delay="3">인터뷰 24건과 검증 자료 740건으로 14일 이탈률 68%의 원인 2개를 확인하고, 개선안 5개와 착수 순서를 제안함.</p>
           </div>
           <div class="gist" data-anim="fade-up" data-delay="3">
             <span class="kicker">이 보고서의 요지</span>
-            <div class="gist-row"><b>1</b><div><h4>참가자 24명 중 17명이 다음 할 일을 모른다고 답함</h4><p>흥미를 잃어서가 아니라 첫 가치에 닿기 전에 떠남</p><span class="ev-row"><i class="ev" style="--n: 17"></i>17/24</span></div></div>
-            <div class="gist-row"><b>2</b><div><h4>설정 6단계에서 진입자의 41%가 이탈함</h4><p>첫 문서는 9단계 끝, 팀원 초대는 8단계에 있음</p></div></div>
+            <div class="gist-row"><b>1</b><div><h4>참가자 24명 중 17명이 다음 할 일을 모른다고 답함</h4><p>첫 가치에 도달하기 전에 이탈함</p><span class="ev-row"><i class="ev" style="--n: 17"></i>17/24</span></div></div>
+            <div class="gist-row"><b>2</b><div><h4>설정 6단계에서 진입자의 41%가 이탈함</h4><p>첫 문서는 9단계, 팀원 초대는 8단계에 배치됨</p></div></div>
             <div class="gist-row"><b>3</b><div><h4>설정을 3단계로 줄여 90일 리텐션 29~34%를 목표로 함</h4><p>12월 10일 제품 리뷰에 개선안 1번 착수 결정을 요청함</p></div></div>
           </div>
         </div>
@@ -1106,10 +1131,10 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="two sum" data-anim="fade-up" data-delay="2">
             <div class="panel-ink">
               <span class="kicker">결론</span>
-              <p class="h3">사용자는 흥미를 잃어서가 아니라 <b>다음에 무엇을 할지 몰라서</b> 떠남. 설정 9단계를 역할별 3단계로 줄이는 개선안 1번부터 착수를 요청함.</p>
+              <p class="h3">사용자는 <b>첫 화면에서 다음 할 일을 찾지 못해</b> 이탈함. 설정 9단계를 역할별 3단계로 줄이는 개선안 1번부터 착수를 요청함.</p>
               <div class="src4"><div><b>24건</b>인터뷰</div><div><b>240건</b>세션 레코딩</div><div><b>500건</b>지원 티켓</div><div><b>13,900명</b>제품 로그</div></div>
               <table class="kpi-tbl">
-                <thead><tr><th>지표</th><th class="r">지금</th><th class="r">목표</th></tr></thead>
+                <thead><tr><th>지표</th><th class="r">현재</th><th class="r">목표</th></tr></thead>
                 <tbody>
                   <tr><td>설정 완료율<span class="fr">[1]</span></td><td class="r now">30%</td><td class="r goal">70%</td></tr>
                   <tr><td>첫 가치 도달 시간</td><td class="r now">6.4분</td><td class="r goal">1.5분</td></tr>
@@ -1119,15 +1144,15 @@ PPTX 모드에서는 다음을 더 본다.
               </table>
             </div>
             <div class="ledger">
-              <div class="ledger-row"><b>발견 1<span>17</span></b><div><h4>참가자 17명이 첫 화면에서 다음 할 일을 모른다고 답함</h4><p>첫 문서가 설정 9단계 끝에 있어 첫 가치까지 6.4분이 걸림. 설정 중 이탈자는 평균 3.2분 만에 떠남.</p><span class="ev-row"><i class="ev" style="--n: 17"></i>참가자 17/24</span></div></div>
-              <div class="ledger-row"><b>발견 2<span>35%</span></b><div><h4>가입자의 35%만 팀원 초대 단계에 도달함</h4><p>초대는 8단계에 있음. 초대한 사용자의 90일 리텐션은 38%로 초대하지 않은 사용자 17%의 2.2배임.</p><span class="ev-row"><i class="ev" style="--n: 13"></i>초대 메뉴를 못 찾은 참가자 13/24</span></div></div>
+              <div class="ledger-row"><b>발견 1<span>17</span></b><div><h4>참가자 17명이 첫 화면에서 다음 할 일을 모른다고 답함</h4><p>첫 문서가 설정 9단계 끝에 있어 첫 가치까지 6.4분이 걸림. 설정 중 이탈자는 평균 3.2분 만에 이탈함.</p><span class="ev-row"><i class="ev" style="--n: 17"></i>참가자 17/24</span></div></div>
+              <div class="ledger-row"><b>발견 2<span>35%</span></b><div><h4>가입자의 35%만 팀원 초대 단계에 도달함</h4><p>초대는 8단계에 배치됨. 초대한 사용자의 90일 리텐션은 38%로 미초대 사용자 17%의 2.2배임.</p><span class="ev-row"><i class="ev" style="--n: 13"></i>초대 메뉴를 찾지 못한 참가자 13/24</span></div></div>
               <div class="ledger-row"><b>제안<span>5</span></b><div><h4>개선안 5개를 2단계로 출시함</h4><p>1차(개선안 1~3)는 1월 25일 실험 시작, 2차(개선안 4, 5)는 2월 22일 판정 뒤 출시. 핵심 행동 완료율을 18%에서 48%로 올리는 것이 목표임.</p></div></div>
-              <div class="ledger-row"><b>요청<span>3</span></b><div><h4>개선안 1번 착수, 실험 트래픽 50%, 2주 단위 지표 보고 승인</h4><p>12월 10일 제품 리뷰 안건. 승인되면 12월 14일 개발에 들어감.</p></div></div>
+              <div class="ledger-row"><b>요청<span>3</span></b><div><h4>개선안 1번 착수, 실험 트래픽 50%, 2주 단위 지표 보고 승인</h4><p>12월 10일 제품 리뷰 안건. 승인되면 12월 14일 개발에 착수함.</p></div></div>
             </div>
           </div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>[1] 1에서 2, 4에서 5, 9에서 완료 통과율 곱 약 80%에서 보수적으로 약 10%p 덜어 냄</i><i>[2] 가입 후 84~90일에 문서를 연 사용자 비율</i><i>[3] 산식과 가정은 16장</i><i>출처: 제품 로그, 인터뷰 24건, 2026.11</i></span>
+          <span class="fn"><i>[1] 1에서 2, 4에서 5, 9에서 완료 통과율 곱 약 80%에서 보수적으로 약 10%p 하향 조정함</i><i>[2] 가입 후 84~90일에 문서를 연 사용자 비율</i><i>[3] 산식과 가정은 16장</i><i>출처: 제품 로그, 인터뷰 24건, 2026.11</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
@@ -1142,12 +1167,12 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="chap-no num" data-anim="fade-in" data-delay="1">01</div>
           <div class="dbl" style="width: 12cqw" data-anim="reveal-right" data-delay="2"></div>
           <h1 class="h1" data-anim="fade-up" data-delay="2">이탈 원인을 로그 대신<br />사용자에게 직접 확인함</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">로그로는 어디서 떠나는지만 보임. 왜 떠나는지는 참가자 24명과의 인터뷰로 확인하고, 세션 레코딩과 지원 티켓으로 다시 맞춰 봄.</p>
+          <p class="lead" data-anim="fade-up" data-delay="3">로그로는 이탈 위치만 파악됨. 이탈 이유는 참가자 24명 인터뷰로 확인하고, 세션 레코딩과 지원 티켓으로 교차 검증함.</p>
           <div class="chap-fig" data-anim="fade-up" data-delay="4"><div><b>68<small>%</small></b><span>코호트 3의 14일 이탈률</span></div><div><b>24<small>명</small></b><span>인터뷰 참가자</span></div><div><b>740<small>건</small></b><span>교차 검증 자료</span></div></div>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3">
           <div class="toc-item on"><div class="toc-h"><b>I</b>맥락과 방법</div><p>이탈률 추이, 조사 설계, 참가자 구성</p></div>
-          <div class="toc-item"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자의 말, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
+          <div class="toc-item"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
           <div class="toc-item"><div class="toc-h"><b>III</b>제안</div><p>설정 경로 비교, 개선안 우선순위, 기대 효과, 출시 일정</p></div>
         </div>
         <div class="chap-foot" data-anim="fade-in" data-delay="4">
@@ -1163,7 +1188,7 @@ PPTX 모드에서는 다음을 더 본다.
           <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
         </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">14일 이탈률은 두 분기 만에 19%p 오른 68%임</h2>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">14일 이탈률은 두 분기 만에 19%p 상승한 68%임</h2>
           <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">가입 분기별 잔존 곡선(가입자 대비 %, 가입 후 0~90일)</p>
         </header>
         <div class="slide-body" data-hd="body">
@@ -1174,9 +1199,9 @@ PPTX 모드에서는 다음을 더 본다.
               <svg viewBox="0 0 860 460" style="width: 53.75cqw; height: 28.75cqw" role="img" aria-label="가입 분기별 잔존 곡선"><rect x="123.2" y="40" width="53.2" height="380" fill="#dedcc0" opacity="0.7"/><rect x="175.4" y="40" width="2" height="380" fill="#1a1a16"/><text x="184.4" y="56" font-size="15" font-weight="800" fill="#1a1a16">14일</text><line x1="70" x2="754" y1="420" y2="420" stroke="#1a1a16" stroke-width="1"/><text x="60" y="425" text-anchor="end" font-size="15" fill="#5e5e54">0%</text><line x1="70" x2="754" y1="325" y2="325" stroke="#cfcdb4" stroke-width="1"/><text x="60" y="330" text-anchor="end" font-size="15" fill="#5e5e54">25%</text><line x1="70" x2="754" y1="230" y2="230" stroke="#cfcdb4" stroke-width="1"/><text x="60" y="235" text-anchor="end" font-size="15" fill="#5e5e54">50%</text><line x1="70" x2="754" y1="135" y2="135" stroke="#cfcdb4" stroke-width="1"/><text x="60" y="140" text-anchor="end" font-size="15" fill="#5e5e54">75%</text><line x1="70" x2="754" y1="40" y2="40" stroke="#cfcdb4" stroke-width="1"/><text x="60" y="45" text-anchor="end" font-size="15" fill="#5e5e54">100%</text><text x="70" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">0일</text><text x="123.2" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">7일</text><text x="176.4" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">14일</text><text x="298" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">30일</text><text x="526" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">60일</text><text x="754" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#5e5e54">90일</text><polyline points="70,40 123.2,180.6 176.4,226.2 298,260.4 526,287 754,302.2" fill="none" stroke="#8a8a80" stroke-width="2" stroke-dasharray="2 5" stroke-linejoin="round"/><circle cx="123.2" cy="180.6" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><circle cx="176.4" cy="226.2" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><circle cx="298" cy="260.4" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><circle cx="526" cy="287" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><circle cx="754" cy="302.2" r="4" fill="#fafadf" stroke="#8a8a80" stroke-width="2"/><polyline points="70,40 123.2,199.6 176.4,245.2 298,279.4 526,306 754,321.2" fill="none" stroke="#5e5e54" stroke-width="2.5" stroke-dasharray="9 5" stroke-linejoin="round"/><circle cx="123.2" cy="199.6" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><circle cx="176.4" cy="245.2" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><circle cx="298" cy="279.4" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><circle cx="526" cy="306" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><circle cx="754" cy="321.2" r="4" fill="#fafadf" stroke="#5e5e54" stroke-width="2"/><polyline points="70,40 123.2,249 176.4,298.4 298,313.6 526,328.8 754,336.4" fill="none" stroke="#1a1a16" stroke-width="4" stroke-linejoin="round"/><circle cx="123.2" cy="249" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><circle cx="176.4" cy="298.4" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><circle cx="298" cy="313.6" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><circle cx="526" cy="328.8" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><circle cx="754" cy="336.4" r="5" fill="#1a1a16" stroke="#1a1a16" stroke-width="2"/><rect x="184.4" y="197.2" width="40" height="20" fill="#fafadf"/><text x="188.4" y="212.2" font-size="16" font-weight="600" fill="#5e5e54">51%</text><rect x="184.4" y="244.2" width="40" height="20" fill="#fafadf"/><text x="188.4" y="259.2" font-size="16" font-weight="600" fill="#5e5e54">46%</text><rect x="184.4" y="301.4" width="40" height="20" fill="#fafadf"/><text x="188.4" y="316.4" font-size="16" font-weight="800" fill="#1a1a16">32%</text><text x="766" y="307.2" font-size="16" font-weight="600" fill="#5e5e54">31% · 코호트 1</text><text x="766" y="328.2" font-size="16" font-weight="600" fill="#5e5e54">26% · 코호트 2</text><text x="766" y="349.4" font-size="16" font-weight="800" fill="#1a1a16">22% · 코호트 3</text></svg>
             </div>
             <div class="side">
-              <div class="side-item"><span class="kicker">14일 이탈률 · 코호트 3</span><div class="bignum">68<small>%</small></div><p class="side-txt">가입자 5,100명 중 3,468명이 14일 안에 떠남. 코호트 1은 49%, 코호트 2는 54%였음</p></div>
-              <div class="side-item"><span class="kicker">90일 리텐션<span class="fr">[1]</span></span><div class="bignum">22<small>%</small></div><p class="side-txt">두 분기 연속 하락(31%, 26%, 22%). 이탈의 대부분이 첫 14일에 몰려 있음</p></div>
-              <div class="side-item"><span class="kicker">로그의 한계</span><p class="side-txt" style="color: var(--c-fg); font-size: var(--sz-body); font-weight: 600">로그는 어디서 떠나는지 보여 주지만 왜 떠나는지는 보여 주지 않음. 이유는 인터뷰로 확인함</p></div>
+              <div class="side-item"><span class="kicker">14일 이탈률 · 코호트 3</span><div class="bignum">68<small>%</small></div><p class="side-txt">가입자 5,100명 중 3,468명이 14일 안에 이탈함. 코호트 1은 49%, 코호트 2는 54%임</p></div>
+              <div class="side-item"><span class="kicker">90일 리텐션<span class="fr">[1]</span></span><div class="bignum">22<small>%</small></div><p class="side-txt">두 분기 연속 하락(31%, 26%, 22%). 이탈의 대부분이 첫 14일에 집중됨</p></div>
+              <div class="side-item"><span class="kicker">로그의 한계</span><p class="side-txt" style="color: var(--c-fg); font-size: var(--sz-body); font-weight: 600">로그로는 이탈 위치만 알 수 있고 이유는 알 수 없음. 이유는 인터뷰로 확인함</p></div>
             </div>
           </div>
         </div>
@@ -1200,10 +1225,10 @@ PPTX 모드에서는 다음을 더 본다.
           <div data-anim="fade-up" data-delay="2">
             <div class="flow5">
               <div class="f-step"><div class="lab"><span>01</span>모집</div><div class="bignum">24<small>명</small></div><p>지원자 312명을 스크리닝해 사용 단계 4개에 걸쳐 선발함(선발률 7.7%)</p></div>
-              <div class="f-step"><div class="lab"><span>02</span>인터뷰</div><div class="bignum">24<small>건</small></div><p>60분 진행자 동반 세션. 핵심 플로우를 직접 밟으며 생각을 말하게 함(녹화 1,440분)</p></div>
-              <div class="f-step"><div class="lab"><span>03</span>코딩</div><div class="bignum">340<small>건</small></div><p>관찰 항목 340건을 코드 86개로 묶음. 말한 선호보다 실제 행동을 기준으로 삼음</p></div>
-              <div class="f-step"><div class="lab"><span>04</span>종합</div><div class="bignum">2<small>개</small></div><p>테마 12개와 행동 패턴 5개를 거쳐 인사이트 2개로 좁힘</p></div>
-              <div class="f-step"><div class="lab"><span>05</span>검증</div><div class="bignum">740<small>건</small><span class="fr">[1]</span></div><p>세션 레코딩 240건과 지원 티켓 500건으로 인사이트를 다시 맞춰 봄</p></div>
+              <div class="f-step"><div class="lab"><span>02</span>인터뷰</div><div class="bignum">24<small>건</small></div><p>60분 진행자 동반 세션. 핵심 과업을 수행하며 생각을 말하도록 요청함(녹화 1,440분)</p></div>
+              <div class="f-step"><div class="lab"><span>03</span>코딩</div><div class="bignum">340<small>건</small></div><p>관찰 항목 340건을 코드 86개로 분류함. 진술한 선호보다 실제 행동을 우선함</p></div>
+              <div class="f-step"><div class="lab"><span>04</span>종합</div><div class="bignum">2<small>개</small></div><p>테마 12개와 행동 패턴 5개를 거쳐 인사이트 2개로 정리함</p></div>
+              <div class="f-step"><div class="lab"><span>05</span>검증</div><div class="bignum">740<small>건</small><span class="fr">[1]</span></div><p>세션 레코딩 240건과 지원 티켓 500건으로 인사이트를 교차 검증함</p></div>
             </div>
             <div class="wk">
               <div class="wk-h">단계</div><div class="wk-h">1주차<small>10.05~10.09</small></div><div class="wk-h">2주차<small>10.12~10.16</small></div><div class="wk-h">3주차<small>10.19~10.23</small></div><div class="wk-h">4주차<small>10.26~10.30</small></div><div class="wk-h">5주차<small>11.02~11.06</small></div>
@@ -1242,7 +1267,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="side" style="justify-content: space-between">
               <div><div class="mini-h">역할 분포(명)</div><div class="mini"><span>기획</span><i style="width: 8.4cqw"></i><b>7</b></div><div class="mini"><span>디자인</span><i style="width: 7.2cqw"></i><b>6</b></div><div class="mini"><span>개발</span><i style="width: 6cqw"></i><b>5</b></div><div class="mini"><span>마케팅</span><i style="width: 4.8cqw"></i><b>4</b></div><div class="mini"><span>운영</span><i style="width: 2.4cqw"></i><b>2</b></div></div>
               <div><div class="mini-h">팀 규모(명)</div><div class="mini"><span>1~5명</span><i style="width: 5.3cqw"></i><b>7</b></div><div class="mini"><span>6~20명</span><i style="width: 8.4cqw"></i><b>11</b></div><div class="mini"><span>21명 이상</span><i style="width: 4.6cqw"></i><b>6</b></div></div>
-              <div><div class="mini-h">선발</div><div class="bignum">7.7<small>%</small></div><p class="side-txt">지원자 312명 중 24명. 이탈 사용자는 가입 14일 안에 떠난 사람만 뽑음</p></div>
+              <div><div class="mini-h">선발</div><div class="bignum">7.7<small>%</small></div><p class="side-txt">지원자 312명 중 24명. 이탈 사용자는 가입 14일 안에 이탈한 사람만 선발함</p></div>
             </div>
           </div>
         </div>
@@ -1261,13 +1286,13 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="chap-main">
           <div class="chap-no num" data-anim="fade-in" data-delay="1">02</div>
           <div class="dbl" style="width: 12cqw" data-anim="reveal-right" data-delay="2"></div>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">흥미가 아니라 길을 잃은<br />것이 이탈 원인임</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">설정 퍼널, 참가자의 말, 관찰 빈도, 핵심 행동, 지원 티켓이 같은 두 원인을 가리킴. 늦은 활성화와 늦은 초대 노출임.</p>
-          <div class="chap-fig" data-anim="fade-up" data-delay="4"><div><b>41<small>%</small></b><span>6단계 진입자 이탈</span></div><div><b>3.2<small>분</small></b><span>설정 중 이탈자가 떠나기까지</span></div><div><b>4<small>배</small></b><span>핵심 행동 완료자 리텐션</span></div></div>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">다음 할 일을 찾지 못한 것이<br />이탈의 주된 원인임</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 지원 티켓에서 같은 원인 2개를 확인함. 늦은 활성화와 늦은 초대 노출임.</p>
+          <div class="chap-fig" data-anim="fade-up" data-delay="4"><div><b>41<small>%</small></b><span>6단계 진입자 이탈</span></div><div><b>3.2<small>분</small></b><span>설정 중 이탈까지 평균</span></div><div><b>4<small>배</small></b><span>핵심 행동 완료자 리텐션</span></div></div>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3">
           <div class="toc-item"><div class="toc-h"><b>I</b>맥락과 방법</div><p>이탈률 추이, 조사 설계, 참가자 구성</p></div>
-          <div class="toc-item on"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자의 말, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
+          <div class="toc-item on"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
           <div class="toc-item"><div class="toc-h"><b>III</b>제안</div><p>설정 경로 비교, 개선안 우선순위, 기대 효과, 출시 일정</p></div>
         </div>
         <div class="chap-foot" data-anim="fade-in" data-delay="4">
@@ -1303,9 +1328,9 @@ PPTX 모드에서는 다음을 더 본다.
               <div class="fun-r done"><span class="n"><span></span>설정 완료</span><div class="fun-bar"><i style="width: 8.4cqw"></i><b>30%<small>1,530명</small></b></div><span class="d"></span></div>
             </div>
             <div class="side">
-              <div class="side-item"><span class="kicker">6단계 이탈</span><div class="bignum">1,377<small>명</small></div><p class="side-txt">진입 3,366명 중 41%. 권한 용어와 공유 범위를 정해야 다음으로 넘어감</p></div>
-              <div class="side-item"><span class="kicker">전체 이탈 중 비중</span><div class="bignum">39<small>%</small></div><p class="side-txt">설정 이탈 3,570명 중 6단계에서 떠난 비율</p></div>
-              <div class="side-item"><span class="kicker">첫 가치의 위치</span><div class="bignum">9<small>단계</small></div><p class="side-txt">첫 문서는 마지막 단계에 있어 가입자의 32%만 그 화면을 봄. 초대는 8단계라 35%만 봄</p></div>
+              <div class="side-item"><span class="kicker">6단계 이탈</span><div class="bignum">1,377<small>명</small></div><p class="side-txt">진입 3,366명 중 41%. 권한 용어를 이해하고 공유 범위를 정해야 다음 단계로 진행됨</p></div>
+              <div class="side-item"><span class="kicker">전체 이탈 중 비중</span><div class="bignum">39<small>%</small></div><p class="side-txt">설정 이탈 3,570명 중 6단계 이탈자의 비율</p></div>
+              <div class="side-item"><span class="kicker">첫 가치의 위치</span><div class="bignum">9<small>단계</small></div><p class="side-txt">첫 문서는 마지막 단계로 가입자의 32%만 도달함. 초대는 8단계로 35%만 도달함</p></div>
             </div>
           </div>
         </div>
@@ -1318,28 +1343,28 @@ PPTX 모드에서는 다음을 더 본다.
       <!-- 9 · 인용(먹 바탕). 큰 인용과 근거 띠, 오른쪽 근거 수치 2개, 아래 짧은 인용 3개 -->
       <section class="slide ink slide--quote" data-hd-skip>
         <div class="slide-chrome" data-anim="fade-in" data-delay="0">
-          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">II</b>발견 · 참가자의 말</span>
+          <span class="rh-doc"><b>UR-2611</b><b style="margin-right:0.5em">II</b>발견 · 참가자 발언</span>
           <div class="prog"><span>I 맥락과 방법</span><span class="on">II 발견</span><span>III 제안</span></div>
           <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
         </div>
         <div class="q-main">
           <div data-anim="fade-up" data-delay="1">
-            <p class="quote-text">“앱을 열었다가 계속 다시 닫았어요. <span style="white-space: nowrap">뭘 해야 하는지</span> <b style="white-space: nowrap">전혀 몰랐거든요.</b>”</p>
-            <div class="quote-attr"><b>P16</b><span>이탈 사용자 · 디자이너 · 가입 3일 만에 이탈</span><span class="ev-row" style="color: var(--c-ink-fg)"><i class="ev" style="--n: 6; --t: 6"></i>이탈 사용자 6명 전원이 같은 어려움을 말함</span></div>
+            <p class="quote-text">“앱을 열었다가 여러 번 닫았습니다. <span style="white-space: nowrap">무엇을 해야 하는지</span> <b style="white-space: nowrap">알 수 없었습니다.</b>”</p>
+            <div class="quote-attr"><b>P16</b><span>이탈 사용자 · 디자이너 · 가입 3일 만에 이탈</span><span class="ev-row" style="color: var(--c-ink-fg)"><i class="ev" style="--n: 6; --t: 6"></i>이탈 사용자 6명 전원이 같은 어려움을 언급함</span></div>
           </div>
           <div class="q-evid" data-anim="fade-up" data-delay="2">
-            <div><b>19<small>/24</small></b><span>기능 투어를 끝까지 보지 않고 닫은 참가자. 5장짜리 투어 방식으로는 풀리지 않음</span></div>
-            <div><b>13<small>/24</small></b><span>팀원 초대 메뉴를 스스로 찾지 못한 참가자. 진행자가 알려 준 뒤에야 찾음</span></div>
+            <div><b>19<small>/24</small></b><span>기능 투어를 끝까지 보지 않고 닫은 참가자. 5장 투어 방식으로는 해결이 어려움</span></div>
+            <div><b>13<small>/24</small></b><span>팀원 초대 메뉴를 스스로 찾지 못한 참가자. 진행자의 안내를 받은 뒤 확인함</span></div>
             <div><b>11<small>/24</small></b><span>빈 문서보다 완성된 예시 문서를 먼저 보고 싶다고 한 참가자</span></div>
           </div>
         </div>
         <div class="q-more" data-anim="fade-in" data-delay="3">
-          <div><p>“권한 설정에서 멈췄어요. 누구까지 볼 수 있게 할지 아직 정할 수가 없었어요.”</p><span>P03 · 파워 유저 · 디자이너</span></div>
-          <div><p>“팀원을 부르고 싶었는데 그 메뉴가 어디 있는지 한참 찾았어요.”</p><span>P11 · 일반 사용자 · 개발자</span></div>
-          <div><p>“빈 화면보다 잘 만든 예시 하나를 먼저 보고 싶었어요.”</p><span>P21 · 잠재 고객 · 기획자</span></div>
+          <div><p>“권한 설정에서 중단했습니다. 공개 범위를 아직 정할 수 없었습니다.”</p><span>P03 · 파워 유저 · 디자이너</span></div>
+          <div><p>“팀원을 초대하고 싶었지만 메뉴를 찾는 데 오래 걸렸습니다.”</p><span>P11 · 일반 사용자 · 개발자</span></div>
+          <div><p>“빈 화면보다 완성된 예시를 먼저 보고 싶었습니다.”</p><span>P21 · 잠재 고객 · 기획자</span></div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>인용은 녹취를 줄이지 않고 옮김. 괄호 안 속성은 모집 스크리너 기준</i><i>출처: 인터뷰 24건 전사본, 2026.10</i></span>
+          <span class="fn"><i>인용은 녹취의 뜻을 유지해 높임말로 정리함. 참가자 속성은 모집 스크리너 기준</i><i>출처: 인터뷰 24건 전사본, 2026.10</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
@@ -1359,10 +1384,10 @@ PPTX 모드에서는 다음을 더 본다.
           <table class="tbl mx" data-anim="fade-up" data-delay="2">
             <thead><tr><th>관찰 항목<span class="fr">[1]</span></th><th>파워 유저(8)</th><th>일반 사용자(6)</th><th>이탈 사용자(6)</th><th>잠재 고객(4)</th><th>합계(24)</th><th class="c">개선안</th></tr></thead>
             <tbody>
-              <tr class="hi"><td class="o">첫 화면에서 다음 할 일을 모름<small>앱을 열고 무엇을 눌러야 할지 묻거나 닫음</small></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 8"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 6"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 6; --t: 6"></i>6</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 4"></i>4</span></td><td><span class="tot"><b>17</b><i class="ev" style="--n: 17"></i></span></td><td class="c rec"><span class="nt">1</span><span class="nt">2</span></td></tr>
+              <tr class="hi"><td class="o">첫 화면에서 다음 할 일을 찾지 못함<small>앱을 열고 무엇을 눌러야 할지 묻거나 앱을 종료함</small></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 8"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 6"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 6; --t: 6"></i>6</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 4"></i>4</span></td><td><span class="tot"><b>17</b><i class="ev" style="--n: 17"></i></span></td><td class="c rec"><span class="nt">1</span><span class="nt">2</span></td></tr>
               <tr><td class="o">기능 투어를 끝까지 보지 않고 닫음<small>5장 투어 중 2장 안에 건너뜀</small></td><td><span class="cell"><i class="ev" style="--n: 6; --t: 8"></i>6</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 4"></i>3</span></td><td><span class="tot"><b>19</b><i class="ev" style="--n: 19"></i></span></td><td class="c rec"><span class="nt">4</span></td></tr>
               <tr><td class="o">6단계 권한 설정에서 멈추거나 건너뜀<small>권한 용어를 이해하지 못하거나 나중에 하겠다고 함</small></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 8"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 6"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 4"></i>2</span></td><td><span class="tot"><b>14</b><i class="ev" style="--n: 14"></i></span></td><td class="c rec"><span class="nt">1</span></td></tr>
-              <tr><td class="o">팀원 초대 기능을 스스로 찾지 못함<small>진행자가 알려 주기 전까지 초대 메뉴를 못 찾음</small></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 8"></i>2</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 6"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 4"></i>2</span></td><td><span class="tot"><b>13</b><i class="ev" style="--n: 13"></i></span></td><td class="c rec"><span class="nt">3</span></td></tr>
+              <tr><td class="o">팀원 초대 기능을 스스로 찾지 못함<small>진행자가 안내하기 전까지 초대 메뉴를 찾지 못함</small></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 8"></i>2</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 6"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 5; --t: 6"></i>5</span></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 4"></i>2</span></td><td><span class="tot"><b>13</b><i class="ev" style="--n: 13"></i></span></td><td class="c rec"><span class="nt">3</span></td></tr>
               <tr><td class="o">완성된 예시 문서를 먼저 보고 싶어 함<small>빈 문서보다 결과물 예시를 원한다고 말함</small></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 8"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 6"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 3; --t: 6"></i>3</span></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 4"></i>2</span></td><td><span class="tot"><b>11</b><i class="ev" style="--n: 11"></i></span></td><td class="c rec"><span class="nt">4</span></td></tr>
               <tr><td class="o">가입 후 안내 메일을 열어 보지 않음<small>받은 메일함에서 안내 메일을 확인하지 않음</small></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 8"></i>2</span></td><td><span class="cell"><i class="ev" style="--n: 2; --t: 6"></i>2</span></td><td><span class="cell"><i class="ev" style="--n: 4; --t: 6"></i>4</span></td><td><span class="cell"><i class="ev" style="--n: 1; --t: 4"></i>1</span></td><td><span class="tot"><b>9</b><i class="ev" style="--n: 9"></i></span></td><td class="c rec"><span class="nt">5</span></td></tr>
             </tbody>
@@ -1414,11 +1439,11 @@ PPTX 모드에서는 다음을 더 본다.
                 <div class="blk-h">초대 여부별 90일 리텐션<span>2.2배</span></div>
                 <div class="hb"><span>초대함<small>가입자의 24%</small></span><div class="hb-bar" style="height: 3.6cqh"><i style="width: 11.4cqw; background: var(--c-fg)"></i><b>38%</b></div></div>
                 <div class="hb"><span>초대 안 함<small>가입자의 76%</small></span><div class="hb-bar" style="height: 3.6cqh"><i style="width: 5.1cqw; background: var(--c-k4)"></i><b>17%</b></div></div>
-                <p class="side-txt">0.24 × 38 + 0.76 × 17 = 22%로 전체 리텐션과 맞음</p>
+                <p class="side-txt">0.24 × 38 + 0.76 × 17 = 22%로 전체 리텐션과 일치함</p>
               </div>
               <div>
                 <div class="blk-h">해석의 한계<span>상관</span></div>
-                <p class="side-txt" style="color: var(--c-fg)">완료와 리텐션은 함께 움직이지만, 완료를 늘리면 리텐션이 오르는지는 아직 모름. 1월 25일 실험으로 확인하고 16장 목표에 하한 29%로 반영함</p>
+                <p class="side-txt" style="color: var(--c-fg)">완료와 리텐션은 상관관계가 있으나, 완료 증가가 리텐션을 높이는지는 확인되지 않음. 1월 25일 실험으로 확인하고 16장 목표에 하한 29%로 반영함</p>
               </div>
             </div>
           </div>
@@ -1444,14 +1469,14 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="tree">
               <div class="t-root"><span>결과</span><b>68%</b><p>코호트 3의 14일 이탈률. 가입자 5,100명 중 3,468명</p></div>
               <div class="t-br"><i></i></div>
-              <div class="t-cause" style="grid-column: 3; grid-row: 1"><span class="kicker">원인 1</span><h4>늦은 활성화</h4><p>첫 가치(첫 문서)가 설정 9단계 끝에 있어 보기 전에 떠남</p></div>
+              <div class="t-cause" style="grid-column: 3; grid-row: 1"><span class="kicker">원인 1</span><h4>늦은 활성화</h4><p>첫 가치(첫 문서)가 설정 9단계 끝에 있어 도달 전에 이탈함</p></div>
               <div class="t-br2" style="grid-column: 4; grid-row: 1"><i style="left: 0; width: 50%; top: 50%"></i><i style="left: 50%; width: 50%; top: 16.7%"></i><i style="left: 50%; width: 50%; top: 50%"></i><i style="left: 50%; width: 50%; top: 83.3%"></i></div>
               <div class="t-leaves" style="grid-column: 5; grid-row: 1">
                 <div class="t-leaf"><b>6.4분</b><p>첫 문서 저장까지 중앙값<span class="fr">[1]</span></p><span class="tagsrc">레코딩</span></div>
-                <div class="t-leaf"><b>3.2분</b><p>설정 중 이탈자가 떠나기까지 평균</p><span class="tagsrc">레코딩</span></div>
+                <div class="t-leaf"><b>3.2분</b><p>설정 중 이탈자의 이탈까지 평균 시간</p><span class="tagsrc">레코딩</span></div>
                 <div class="t-leaf"><b>19/24</b><p>기능 투어를 끝까지 보지 않고 닫은 참가자</p><span class="tagsrc">인터뷰</span></div>
               </div>
-              <div class="t-cause" style="grid-column: 3; grid-row: 2"><span class="kicker">원인 2</span><h4>늦은 초대 노출</h4><p>리텐션을 2.2배로 높이는 초대가 8단계에 있어 대부분 못 봄</p></div>
+              <div class="t-cause" style="grid-column: 3; grid-row: 2"><span class="kicker">원인 2</span><h4>늦은 초대 노출</h4><p>리텐션을 2.2배로 높이는 초대가 8단계에 있어 대부분 확인하지 못함</p></div>
               <div class="t-br2" style="grid-column: 4; grid-row: 2"><i style="left: 0; width: 50%; top: 50%"></i><i style="left: 50%; width: 50%; top: 16.7%"></i><i style="left: 50%; width: 50%; top: 50%"></i><i style="left: 50%; width: 50%; top: 83.3%"></i></div>
               <div class="t-leaves" style="grid-column: 5; grid-row: 2">
                 <div class="t-leaf"><b>35%</b><p>초대 단계(8단계)에 도달한 가입자</p><span class="tagsrc">로그</span></div>
@@ -1463,11 +1488,11 @@ PPTX 모드에서는 다음을 더 본다.
               <div class="blk-h">지원 티켓 500건 분류<span>건</span></div>
               <div class="tk"><span>권한 설정 문의</span><i class="c1" style="width: 10.4cqw"></i><b>155</b></div><div class="tk"><span>외부 도구 연동 오류</span><i class="" style="width: 7.4cqw"></i><b>110</b></div><div class="tk"><span>시작 방법 문의</span><i class="c1" style="width: 6.4cqw"></i><b>95</b></div><div class="tk"><span>초대 방법 문의</span><i class="c2" style="width: 4.7cqw"></i><b>70</b></div><div class="tk"><span>결제와 요금제</span><i class="" style="width: 2.7cqw"></i><b>40</b></div><div class="tk"><span>기타</span><i class="" style="width: 2cqw"></i><b>30</b></div>
               <div class="legend" style="margin: 1.4cqh 0 0; flex-wrap: wrap; gap: 0.6cqh 1.4cqw"><span><i class="sq" style="background: var(--c-fg)"></i>원인 1</span><span><i class="sq" style="border: 1.5px solid var(--c-fg); background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, transparent 2px 5px)"></i>원인 2</span><span><i class="sq" style="background: var(--c-k4)"></i>기타</span></div>
-              <p class="side-txt" style="margin-top: 1cqh; color: var(--c-fg); font-weight: 600">500건 중 320건(64%)이 두 원인과 이어짐</p>
+              <p class="side-txt" style="margin-top: 1cqh; color: var(--c-fg); font-weight: 600">500건 중 320건(64%)이 두 원인에 해당함</p>
               <!-- 비례 띠: 폭(%) = 건수 ÷ 500 -->
               <div class="strip" style="height: 3.4cqh; margin-top: 1cqh"><div class="a" style="width: 50%"></div><div style="width: 14.000000000000002%; border: 1.5px solid var(--c-fg); background: repeating-linear-gradient(135deg, var(--c-fg) 0 2px, transparent 2px 6px)"></div><div class="b" style="width: 36%"></div></div>
               <div class="strip-lab"><span style="left: 0">원인 1 · 250</span><span style="left: 50%">원인 2 · 70</span><span style="right: 0">기타 · 180</span></div>
-              <div class="tk-q"><p>“권한을 어디까지 열어야 하는지 몰라서 설정을 못 끝냈어요.”</p><span>권한 설정 문의 · 9월</span></div>
+              <div class="tk-q"><p>“권한 범위를 판단하기 어려워 설정을 완료하지 못했습니다.”</p><span>권한 설정 문의 · 9월</span></div>
             </div>
           </div>
         </div>
@@ -1486,13 +1511,13 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="chap-main">
           <div class="chap-no num" data-anim="fade-in" data-delay="1">03</div>
           <div class="dbl" style="width: 12cqw" data-anim="reveal-right" data-delay="2"></div>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">첫 가치는 앞으로, 초대는<br />첫 문서 바로 뒤로 옮겨야 함</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">설정 9단계를 역할별 3단계로 줄이고, 개선안 5개를 영향과 공수로 줄 세워 2단계로 출시함. 2단계는 1차 실험 판정 뒤에 내보냄.</p>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">첫 문서 작성을 앞당기고<br />초대를 직후에 배치해야 함</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">설정 9단계를 역할별 3단계로 줄이고, 개선안 5개의 우선순위를 영향과 공수로 정해 2단계로 출시함. 2차 출시는 1차 실험 판정 뒤에 진행함.</p>
           <div class="chap-fig" data-anim="fade-up" data-delay="4"><div><b>3<small>단계</small></b><span>제안 설정 경로</span></div><div><b>1.5<small>분</small></b><span>첫 가치 도달 목표</span></div><div><b>34<small>%</small></b><span>90일 리텐션 목표(상한)</span></div></div>
         </div>
         <div class="toc" data-anim="fade-up" data-delay="3">
           <div class="toc-item"><div class="toc-h"><b>I</b>맥락과 방법</div><p>이탈률 추이, 조사 설계, 참가자 구성</p></div>
-          <div class="toc-item"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자의 말, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
+          <div class="toc-item"><div class="toc-h"><b>II</b>발견</div><p>설정 퍼널, 참가자 발언, 관찰 빈도, 핵심 행동, 원인 구조</p></div>
           <div class="toc-item on"><div class="toc-h"><b>III</b>제안</div><p>설정 경로 비교, 개선안 우선순위, 기대 효과, 출시 일정</p></div>
         </div>
         <div class="chap-foot" data-anim="fade-in" data-delay="4">
@@ -1518,8 +1543,8 @@ PPTX 모드에서는 다음을 더 본다.
               <div class="cmp-l"><b>현재 9단계</b><span>순서 고정, 모든 사용자 같은 경로</span></div>
               <div class="st"><b>1</b><span>계정 만들기</span><em>0.3분</em></div><div class="st"><b>2</b><span>프로필 입력</span><em>0.6분</em></div><div class="st"><b>3</b><span>작업공간 이름</span><em>0.4분</em></div><div class="st"><b>4</b><span>템플릿 고르기</span><em>0.7분</em></div><div class="st"><b>5</b><span>외부 도구 연동</span><em>1.1분</em></div><div class="st x"><b>6</b><span>권한과 공유 설정</span><em>1.4분<br>41% 이탈</em></div><div class="st"><b>7</b><span>알림 설정</span><em>0.5분</em></div><div class="st"><b>8</b><span>팀원 초대</span><em>0.6분</em></div><div class="st"><b>9</b><span>첫 문서 만들기</span><em>0.8분</em></div>
               <div class="cmp-l"><b>제안 3단계</b><span>가입할 때 고른 역할로 분기</span></div>
-              <div class="st p" style="grid-column: span 3"><b>1</b><span>역할 고르기. 계정과 작업공간은 자동으로 만듦</span><em>0.3분</em></div>
-              <div class="st p" style="grid-column: span 2"><b>2</b><span>예시 문서로 시작. 연동은 나중에</span><em>0.5분</em></div>
+              <div class="st p" style="grid-column: span 3"><b>1</b><span>역할 고르기. 계정과 작업공간은 자동으로 생성함</span><em>0.3분</em></div>
+              <div class="st p" style="grid-column: span 2"><b>2</b><span>예시 문서로 시작. 연동은 이후 설정</span><em>0.5분</em></div>
               <div class="st later" style="grid-column: span 3"><span>권한, 알림, 초대는 첫 문서 저장 직후 한 화면에서 기본값으로 안내</span></div>
               <div class="st p"><b>3</b><span>첫 문서 저장</span><em>0.7분</em></div>
             </div>
@@ -1528,10 +1553,10 @@ PPTX 모드에서는 다음을 더 본다.
               <span>첫 가치 도달 · 제안</span><div class="tbar-t"><i style="width: 23.4%; background: var(--c-fg)"></i><b>1.5분(90초)</b></div>
             </div>
             <div class="kstrip">
-              <div><span>단계 수</span><b>9에서 <em>3</em></b><p>나머지 6단계는 자동 처리하거나 미룸<span class="fr">[2]</span></p></div>
-              <div><span>화면에서 고를 선택지</span><b>23개에서 <em>4개</em></b><p>역할 4종 중 하나만 고르면 경로가 정해짐</p></div>
+              <div><span>단계 수</span><b>9에서 <em>3</em></b><p>나머지 6단계는 자동 처리하거나 이후로 연기함<span class="fr">[2]</span></p></div>
+              <div><span>사용자 선택 항목</span><b>23개에서 <em>4개</em></b><p>역할 4종 중 하나를 선택하면 경로가 결정됨</p></div>
               <div><span>첫 가치 도달</span><b>6.4분에서 <em>1.5분</em></b><p>프로토타입 테스트 5명의 중앙값 1.4분</p></div>
-              <div><span>초대 노출 위치</span><b>8단계에서 <em>첫 문서 직후</em></b><p>첫 문서를 저장한 사용자 전원이 봄</p></div>
+              <div><span>초대 노출 위치</span><b>8단계에서 <em>첫 문서 직후</em></b><p>첫 문서를 저장한 사용자 전원에게 노출함</p></div>
             </div>
           </div>
         </div>
@@ -1568,7 +1593,7 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>[1] 겨냥한 10장 관찰 항목의 참가자 수</i><i>[2] 두 팀의 1~5점 평균</i><i>[3] 2, 3번은 1번 화면 위에 올라감</i><i>[4] 선행 과제 1번이 먼저, 나머지는 영향 점수 말고 근거 많은 순</i><i>출처: 워크숍, 2026.11.18</i></span>
+          <span class="fn"><i>[1] 겨냥한 10장 관찰 항목의 참가자 수</i><i>[2] 두 팀의 1~5점 평균</i><i>[3] 2, 3번은 1번 화면을 기반으로 함</i><i>[4] 선행 과제 1번 우선, 나머지는 근거 참가자 수 순</i><i>출처: 워크숍, 2026.11.18</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
@@ -1580,7 +1605,7 @@ PPTX 모드에서는 다음을 더 본다.
           <span class="rh-meta">라운드 3 · 2026.11 · 내부용</span>
         </div>
         <header class="hd">
-          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">90일 리텐션 목표는 29~34%이며 위쪽 끝은 상한 가정임</h2>
+          <h2 class="h2" data-hd="title" data-anim="fade-in" data-delay="1">90일 리텐션 목표는 29~34%이며 34%는 상한 가정임</h2>
           <p class="hd-sub" data-hd="sub" data-anim="fade-in" data-delay="1">가입 분기별 90일 리텐션 실적과 목표(%), 목표 산식과 가정별 민감도</p>
         </header>
         <div class="slide-body" data-hd="body">
@@ -1593,7 +1618,7 @@ PPTX 모드에서는 다음을 더 본다.
             <div style="display: flex; flex-direction: column; justify-content: flex-start; gap: 5cqh">
               <div class="calc">
                 <div class="calc-r"><span>48시간 핵심 행동 완료율<small>개선안 1~3이 직접 올림</small></span><b>18%에서 48%</b></div>
-                <div class="calc-r"><span>완료자와 미완료자의 90일 리텐션<small>새 완료자도 지금 완료자와 같다고 가정(상한)</small></span><b>56%, 14%<span class="fr">[1]</span></b></div>
+                <div class="calc-r"><span>완료자와 미완료자의 90일 리텐션<small>새 완료자도 현재 완료자와 같다고 가정(상한)</small></span><b>56%, 14%<span class="fr">[1]</span></b></div>
                 <div class="calc-r"><span>산식<small>0.48 × 56 + 0.52 × 14</small></span><b>26.9 + 7.3 = 34.2%</b></div>
                 <div class="calc-r eq"><span><b style="font-size: var(--sz-body); font-weight: 800">목표 리텐션</b><small>2027년 2분기 가입자. 상한 가정, 하한 29%</small></span><b>34%</b></div>
               </div>
@@ -1609,7 +1634,7 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>[1] 지금 산식 0.18 × 56 + 0.82 × 14 = 21.6%, 실적 22%</i><i>[2] 새 완료자 = 새로 완료하게 될 30%p, 하한도 코호트 2의 26%보다 높음</i><i>출처: 제품 로그, 리서치팀 추정, 2026.11</i></span>
+          <span class="fn"><i>[1] 현재 산식 0.18 × 56 + 0.82 × 14 = 21.6%, 실적 22%</i><i>[2] 새 완료자 = 새로 완료하게 될 30%p, 하한도 코호트 2의 26%보다 높음</i><i>출처: 제품 로그, 리서치팀 추정, 2026.11</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
@@ -1631,20 +1656,20 @@ PPTX 모드에서는 다음을 더 본다.
               <div class="g-m" style="border-left: 0"></div><div class="g-m" style="grid-column: span 3">2026년 12월</div><div class="g-m" style="grid-column: span 4">2027년 1월</div><div class="g-m" style="grid-column: span 4">2027년 2월</div><div class="g-m">3월</div>
               <div class="g-w" style="border-left: 0; padding-left: 0">개선안</div><div class="g-w">1주<small>12.14</small></div><div class="g-w">2주<small>12.21</small></div><div class="g-w">3주<small>12.28</small></div><div class="g-w">4주<small>1.04</small></div><div class="g-w">5주<small>1.11</small></div><div class="g-w">6주<small>1.18</small></div><div class="g-w">7주<small>1.25</small></div><div class="g-w">8주<small>2.01</small></div><div class="g-w">9주<small>2.08</small></div><div class="g-w">10주<small>2.15</small></div><div class="g-w">11주<small>2.22</small></div><div class="g-w">12주<small>3.01</small></div>
               <div class="g-lab"><span><span class="nt">1</span>설정 3단계 재설계</span><small>디자이너 1명, 개발자 3명</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 0%; width: 50%">개발 6주</div><div class="g-bar exp" style="left: 50%; width: 33.3%"><span>1차 실험 4주 · 트래픽 50%</span></div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">전체 적용</div></div>
-              <div class="g-lab"><span><span class="nt">2</span>역할별 시작 안내</span><small>1번의 새 화면 위</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 33.3%; width: 16.7%">개발 2주</div><div class="g-bar exp" style="left: 50%; width: 33.3%"><span>1차 실험</span></div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">전체 적용</div></div>
+              <div class="g-lab"><span><span class="nt">2</span>역할별 시작 안내</span><small>1번의 새 화면 적용</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 33.3%; width: 16.7%">개발 2주</div><div class="g-bar exp" style="left: 50%; width: 33.3%"><span>1차 실험</span></div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">전체 적용</div></div>
               <div class="g-lab"><span><span class="nt">3</span>첫 문서 직후 초대</span><small>1번의 저장 화면 뒤</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 41.7%; width: 8.3%">1주</div><div class="g-bar exp" style="left: 50%; width: 33.3%"><span>1차 실험</span></div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">전체 적용</div></div>
               <div class="g-lab"><span><span class="nt">4</span>예시 문서 먼저 보기</span><small>예시 3종 제작 포함</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 50%; width: 20.8%">개발 2.5주</div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">2차 출시</div></div>
               <div class="g-lab"><span><span class="nt">5</span>단계 맞춤 7일 메일</span><small>메일 4통</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-bar dev" style="left: 58.3%; width: 8.3%">1주</div><div class="g-bar rel" style="left: 83.3%; width: 16.7%">2차 출시</div></div>
               <div class="g-lab"><span>착수와 판정<span class="fr">[1]</span></span><small>마일스톤</small></div><div class="g-cell" style="grid-column: span 12"><div class="g-ms" style="left: calc(0% + 10px)"></div><div class="g-mt" style="left: calc(0% + 24px)">12.14 개발 착수</div><div class="g-ms" style="left: calc(50% + 10px)"></div><div class="g-mt" style="left: calc(50% + 24px)">1.25 1차 실험 시작</div><div class="g-ms" style="left: calc(83.3% + 10px)"></div><div class="g-mt" style="left: calc(83.3% + 24px)">2.22 판정, 2차 출시</div></div>
             </div>
             <div class="gates">
-              <div><b>판정 · 2027년 2월 22일</b><p>48시간 핵심 행동 완료율 <em>30% 이상</em>이면 1~3 전체 적용과 4, 5 출시. 미만이면 1번부터 다시 고침</p></div>
+              <div><b>판정 · 2027년 2월 22일</b><p>48시간 핵심 행동 완료율 <em>30% 이상</em>이면 1~3 전체 적용과 4, 5 출시. 미만이면 1번부터 재설계함</p></div>
               <div><b>최종 판정 · 2027년 3분기 말(9월 30일)</b><p>2분기 가입자 90일 리텐션을 목표 <em>29~34%</em>와 비교함<span class="fr">[2]</span></p></div>
             </div>
           </div>
         </div>
         <div class="slide-foot">
-          <span class="fn"><i>[1] 먹 막대 개발, 빗금 막대 실험(4, 5는 실험 중 내보내지 않음), 테두리 막대 전체 적용과 2차 출시</i><i>[2] 6월 30일 가입자의 90일째가 9월 28일임</i><i>출처: 제품팀 개발 계획 초안, 2026.11.25</i></span>
+          <span class="fn"><i>[1] 먹 막대 개발, 빗금 막대 실험(4, 5는 실험 중 출시하지 않음), 테두리 막대 전체 적용과 2차 출시</i><i>[2] 6월 30일 가입자의 90일째가 9월 28일임</i><i>출처: 제품팀 개발 계획 초안, 2026.11.25</i></span>
           <span class="docno">플로노트 리서치팀 · 문서 <b>UR-2611</b></span>
         </div>
       </section>
@@ -1802,7 +1827,7 @@ PPTX 모드에서는 다음을 더 본다.
       })();
     </script>
   </div>
-<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<!-- 슬라이드 조작 바. 그대로 둔다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -1818,314 +1843,304 @@ PPTX 모드에서는 다음을 더 본다.
   </button>
 </div>
 <style>
-  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
-  @media screen {
-    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
-    html.sl-black body::before, html.sl-black body::after { display: none !important; }
-  }
-  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
-  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-  .sl-nav-btn:focus { outline: none; }
-  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
-  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
-  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
-  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
-  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
-  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
-  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
-  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
-     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
-  @media screen {
-    html.sl-pending .sl-frame { visibility: hidden; }
-    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
-    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
-    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
-    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
-    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
-    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
-    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
-    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
-  }
-  @media print { .sl-cell { display: contents !important; } }
+@media screen {
+html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+html.sl-black body::before, html.sl-black body::after { display: none !important; }
+}
+.sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+.sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+.sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+.sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.sl-nav-btn:focus { outline: none; }
+.sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+.sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+.sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+.sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+:fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+:root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+:root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+@media screen {
+html.sl-pending .sl-frame { visibility: hidden; }
+html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+}
+@media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var d = document, root = d.documentElement, W = window;
-  var bar = d.querySelector('.sl-nav');
-  var frame = d.querySelector('.sl-frame');
-  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
-  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
-
-  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
-  if (frame) {
-    var cs = getComputedStyle(d.body);
-    var bg = cs.backgroundColor;
-    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
-    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
-    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
-    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
-      frame.style.backgroundImage = cs.backgroundImage;
-      frame.style.backgroundSize = cs.backgroundSize;
-      frame.style.backgroundRepeat = cs.backgroundRepeat;
-      frame.style.backgroundPosition = cs.backgroundPosition;
-    }
-    root.classList.add('sl-black');
-  }
-
-  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
-  var C = W.SL_SCROLL || {};
-  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
-  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
-  if (canScroll) root.classList.add('sl-pending');
-
-  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
-  function slides() {
-    var scope = frame || d;
-    var all = scope.querySelectorAll(C.slides || '.slide');
-    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
-    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
-  }
-  function shown(el) {
-    var s = getComputedStyle(el);
-    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
-    var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
-  }
-  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
-  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
-
-  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
-  function presIndex() {
-    var l = slides(), i;
-    if (C.current) return clamp(C.current(), l.length);
-    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
-    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
-    return 0;
-  }
-  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
-  function presGo(i) {
-    if (C.go) return C.go(i);
-    if (typeof W.showSlide === 'function') return W.showSlide(i);
-    var n = slides().length, k;
-    for (k = 0; k < n; k++) key('ArrowLeft', 37);
-    for (k = 0; k < i; k++) key('ArrowRight', 39);
-  }
-
-  /* ===== 스크롤 모드 ===== */
-  function mark(s, on) {
-    if (act) s.classList.toggle(act, on);
-    s.classList.toggle('sl-seen', on);
-  }
-  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
-  function reveal(k) {
-    if (seen[k]) return;
-    seen[k] = true;
-    var s = list[k];
-    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
-    if (fn) {
-      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
-      var els = [];
-      list.forEach(function (el, j) {
-        els.push(el);
-        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
-      });
-      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
-      var y = W.scrollY, url = location.href;
-      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
-      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
-      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
-      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
-      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
-      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
-      els.forEach(function (el, j) {
-        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
-        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
-      });
-      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
-      if (W.scrollY !== y) W.scrollTo(0, y);
-    }
-    mark(s, true);
-  }
-  function onIO(entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
-    });
-  }
-  function scrollCur() {
-    var n = cells.length;
-    if (!n) return 0;
-    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
-    var h = cells[0].getBoundingClientRect().height;
-    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
-    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
-    return c;
-  }
-  function toCell(i, smooth) {
-    var c = cells[clamp(i, cells.length)];
-    if (!c) return;
-    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
-    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  }
-  function enterScroll(i) {
-    if (scrollOn || !canScroll) return;
-    list = slides();
-    if (!list.length) return;
-    scrollOn = true;
-    if (seen.length !== list.length) seen = list.map(function () { return false; });
-    i = clamp(i, list.length);
-    seen[i] = true;
-    cells = list.map(function (s) {
-      var c = d.createElement('div');
-      c.className = 'sl-cell';
-      if (cellBg) c.style.cssText = cellBg;
-      s.parentNode.insertBefore(c, s);
-      c.appendChild(s);
-      return c;
-    });
-    root.classList.add('sl-scroll');
-    list.forEach(function (s, k) { mark(s, seen[k]); });
-    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
-    cells.forEach(function (c) { io.observe(c); });
-    toCell(i, false);
-    cur = i;
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function leaveScroll() {
-    if (!scrollOn) return;
-    var i = scrollCur();
-    io.disconnect();
-    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
-    cells = [];
-    scrollOn = false;
-    root.classList.remove('sl-scroll');
-    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
-    W.scrollTo(0, 0);
-    presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function scrollStep(dir) {
-    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
-    aim = clamp(base + dir, cells.length);
-    aimAt = Date.now();
-    toCell(aim, true);
-  }
-  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
-
-  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
-  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
-  guard('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    var k = e.key;
-    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
-    e.stopImmediatePropagation();
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
-  });
-  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
-    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
-  });
-  guard('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
-    var go = t.closest('[data-go]');
-    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
-    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
-  });
-
-  function sync() {
-    var l = scrollOn ? list : slides(), c = 0;
-    if (scrollOn) c = cur;
-    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
-    curEl.textContent = l.length ? c + 1 : 0;
-    totalEl.textContent = l.length;
-    prevBtn.disabled = c <= 0;
-    nextBtn.disabled = c >= l.length - 1;
-  }
-  function step(dir) {
-    if (scrollOn) { scrollStep(dir); return; }
-    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
-    setTimeout(sync, 60); setTimeout(sync, 400);
-  }
-  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
-  function toggleFs() {
-    if (!hasFsApi) {
-      if (!canScroll) return;
-      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
-      root.classList.toggle('sl-fake', fake);
-      return;
-    }
-    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-  }
-  function onFs() {
-    if (isFs()) leaveScroll();
-    else if (!fake) enterScroll(presIndex());
-  }
-  d.addEventListener('fullscreenchange', onFs);
-  d.addEventListener('webkitfullscreenchange', onFs);
-  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
-  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
-
-  var timer = null;
-  function show() {
-    sync();
-    bar.setAttribute('data-visible', '');
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
-  }
-  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
-  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
-  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
-    bar.addEventListener(t, function (e) { e.stopPropagation(); });
-  });
-  bar.addEventListener('mouseleave', show);
-  d.addEventListener('mousemove', show, { passive: true });
-  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
-  d.addEventListener('keydown', function (e) {
-    setTimeout(sync, 60); setTimeout(sync, 400);
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    if (e.key === 'f' || e.key === 'F') toggleFs();
-    else if (e.key === 'Escape' && fake) toggleFs();
-  });
-  var ticking = 0;
-  W.addEventListener('scroll', function () {
-    if (!scrollOn || ticking) return;
-    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
-  }, { passive: true });
-  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
-  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
-  var pending = 0;
-  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
-  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
-  d.addEventListener('transitionend', later, true);
-  W.addEventListener('load', sync);
-
-  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
-  function start() {
-    list = slides();
-    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
-    if (canScroll && !isFs()) {
-      var fc = getComputedStyle(frame);
-      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
-      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
-      enterScroll(h ? h - 1 : presIndex());
-    }
-    root.classList.remove('sl-pending');
-    sync();
-  }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+var d = document, root = d.documentElement, W = window;
+var bar = d.querySelector('.sl-nav');
+var frame = d.querySelector('.sl-frame');
+var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+if (frame) {
+var cs = getComputedStyle(d.body);
+var bg = cs.backgroundColor;
+if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+frame.style.backgroundImage = cs.backgroundImage;
+frame.style.backgroundSize = cs.backgroundSize;
+frame.style.backgroundRepeat = cs.backgroundRepeat;
+frame.style.backgroundPosition = cs.backgroundPosition;
+}
+root.classList.add('sl-black');
+}
+var C = W.SL_SCROLL || {};
+var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+if (canScroll) root.classList.add('sl-pending');
+function slides() {
+var scope = frame || d;
+var all = scope.querySelectorAll(C.slides || '.slide');
+if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+}
+function shown(el) {
+var s = getComputedStyle(el);
+if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+var r = el.getBoundingClientRect();
+return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+}
+function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+function presIndex() {
+var l = slides(), i;
+if (C.current) return clamp(C.current(), l.length);
+if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+return 0;
+}
+function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+function presGo(i) {
+if (C.go) return C.go(i);
+if (typeof W.showSlide === 'function') return W.showSlide(i);
+var n = slides().length, k;
+for (k = 0; k < n; k++) key('ArrowLeft', 37);
+for (k = 0; k < i; k++) key('ArrowRight', 39);
+}
+function mark(s, on) {
+if (act) s.classList.toggle(act, on);
+s.classList.toggle('sl-seen', on);
+}
+function reveal(k) {
+if (seen[k]) return;
+seen[k] = true;
+var s = list[k];
+var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+if (fn) {
+var els = [];
+list.forEach(function (el, j) {
+els.push(el);
+if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+});
+var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+var y = W.scrollY, url = location.href;
+var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+els.forEach(function (el, j) {
+if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+});
+if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+if (W.scrollY !== y) W.scrollTo(0, y);
+}
+mark(s, true);
+}
+function onIO(entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+});
+}
+function scrollCur() {
+var n = cells.length;
+if (!n) return 0;
+if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+var h = cells[0].getBoundingClientRect().height;
+var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+return c;
+}
+function toCell(i, smooth) {
+var c = cells[clamp(i, cells.length)];
+if (!c) return;
+var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+function enterScroll(i) {
+if (scrollOn || !canScroll) return;
+list = slides();
+if (!list.length) return;
+scrollOn = true;
+if (seen.length !== list.length) seen = list.map(function () { return false; });
+i = clamp(i, list.length);
+seen[i] = true;
+cells = list.map(function (s) {
+var c = d.createElement('div');
+c.className = 'sl-cell';
+if (cellBg) c.style.cssText = cellBg;
+s.parentNode.insertBefore(c, s);
+c.appendChild(s);
+return c;
+});
+root.classList.add('sl-scroll');
+list.forEach(function (s, k) { mark(s, seen[k]); });
+io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+cells.forEach(function (c) { io.observe(c); });
+toCell(i, false);
+cur = i;
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function leaveScroll() {
+if (!scrollOn) return;
+var i = scrollCur();
+io.disconnect();
+cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+cells = [];
+scrollOn = false;
+root.classList.remove('sl-scroll');
+list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+W.scrollTo(0, 0);
+presGo(i);
+moved = false;
+setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function scrollStep(dir) {
+var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+aim = clamp(base + dir, cells.length);
+aimAt = Date.now();
+toCell(aim, true);
+}
+function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+guard('keydown', function (e) {
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key;
+if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+e.stopImmediatePropagation();
+if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+});
+guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+W.addEventListener('keydown', function (e) {
+if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key, n = slides().length, t = e.target;
+if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+else if (k === 'PageUp' || k === ' ') step(-1);
+else if (k === 'Home') presGo(0);
+else if (k === 'End') presGo(n - 1);
+else return;
+e.preventDefault(); e.stopImmediatePropagation();
+show(); setTimeout(sync, 400);
+}, true);
+['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+});
+guard('click', function (e) {
+var t = e.target;
+if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+var go = t.closest('[data-go]');
+if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+});
+function sync() {
+var l = scrollOn ? list : slides(), c = 0;
+if (scrollOn) c = cur;
+else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+curEl.textContent = l.length ? c + 1 : 0;
+totalEl.textContent = l.length;
+prevBtn.disabled = c <= 0;
+nextBtn.disabled = c >= l.length - 1;
+}
+function step(dir) {
+if (scrollOn) { scrollStep(dir); return; }
+if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+setTimeout(sync, 60); setTimeout(sync, 400);
+}
+function toggleFs() {
+if (!hasFsApi) {
+if (!canScroll) return;
+if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+root.classList.toggle('sl-fake', fake);
+return;
+}
+if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+}
+function onFs() {
+if (isFs()) leaveScroll();
+else if (!fake) enterScroll(presIndex());
+}
+d.addEventListener('fullscreenchange', onFs);
+d.addEventListener('webkitfullscreenchange', onFs);
+W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+var timer = null;
+function show() {
+sync();
+bar.setAttribute('data-visible', '');
+clearTimeout(timer);
+timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+}
+prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+bar.addEventListener(t, function (e) { e.stopPropagation(); });
+});
+bar.addEventListener('mouseleave', show);
+d.addEventListener('mousemove', show, { passive: true });
+d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+d.addEventListener('keydown', function (e) {
+setTimeout(sync, 60); setTimeout(sync, 400);
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+if (e.key === 'f' || e.key === 'F') toggleFs();
+else if (e.key === 'Escape' && fake) toggleFs();
+});
+var ticking = 0;
+W.addEventListener('scroll', function () {
+if (!scrollOn || ticking) return;
+ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+}, { passive: true });
+W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+var pending = 0;
+function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+d.addEventListener('transitionend', later, true);
+W.addEventListener('load', sync);
+function start() {
+list = slides();
+act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+if (canScroll && !isFs()) {
+var fc = getComputedStyle(frame);
+cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+enterScroll(h ? h - 1 : presIndex());
+}
+root.classList.remove('sl-pending');
+sync();
+}
+if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

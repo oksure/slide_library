@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `분기 영업 리뷰(Quarterly Sales Review)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `분기 영업 리뷰(Quarterly Sales Review)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -11,10 +11,15 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -30,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -68,10 +73,10 @@
 이 템플릿의 쓰임은 CRO나 영업본부장이 CEO와 경영위원에게 하는 분기 영업 리뷰(QBR)다. 청중은 회의실 화면을 보며 "목표 대비 어디쯤인가, 왜 모자랐나, 다음 분기는 되는가, 오늘 무엇을 정해야 하는가"를 묻는다. 그래서 모든 본문 장 맨 위에 핵심 지표 7개를 시세판처럼 흘리는 시세 띠를 고정하고, 장마다 목표나 상한과의 거리를 숫자로 보인다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
 1. 파일 하나를 돌려준다. 외부 파일 분리, 새 폰트 도입, 새 색 도입은 금지다.
-2. 모든 본문 장은 "시세 띠 + 헤더 블록(헤드라인, 명사형 서브타이틀) + 본문 영역 + 꼬리말(주·출처, `AI ROASTING` 표기)" 네 줄 구조를 지키고, 숫자는 스크립트 `DATA` 블록에서 계산해 넣는다.
+2. 모든 본문 장은 "시세 띠 + 헤더 블록(헤드라인, 명사형 서브타이틀) + 본문 영역 + 꼬리말(주·출처, `{회사 이름}` 표기)" 네 줄 구조를 지키고, 숫자는 스크립트 `DATA` 블록에서 계산해 넣는다.
 3. 요청 범위만 정확히 고치고 나머지는 손대지 않는다.
 
-고르지 않을 때: 매출, 이익, 원가 같은 전사 분기 실적 리뷰라면 `quarter-trace`, 여러 워크스트림의 전환 과제 현황이라면 `pmo-status`, 회의 전에 혼자 읽는 이사회 사전 배포 자료라면 `board-preread`, 투자 유치 피치라면 `roadshow-yellow`를 고른다. 목표 수치가 없는 발표에도 이 템플릿을 고르지 않는다.
+고르지 않을 때: 매출, 이익, 원가 같은 전사 분기 실적 리뷰라면 `quarter-trace`, 여러 워크스트림의 전환 과제 현황이라면 `pmo-status`, 회의 전에 혼자 읽는 이사회 사전 배포 자료라면 `board-preread`, 투자 유치 피치라면 `roadshow-tape`를 고른다. 목표 수치가 없는 발표에도 이 템플릿을 고르지 않는다.
 
 ## 2. 디자인 시스템 (불변)
 
@@ -108,7 +113,7 @@
 - 표지 제목 `.cv-title`: 780, `5.4cqw`, 명사구 2줄.
 - 본문 헤드라인 `h2.hl`: 740, `2.8cqw`(1600px 창에서 44.8px), 줄 간격 1.2, 한 줄만 쓴다(`white-space: nowrap; overflow: hidden`). 1600×900에서 한 줄 폭은 1472px다. 실측 글자 폭은 한글 약 37px, 숫자 약 26px, 공백 약 9px이므로, 한글만이면 공백 제외 약 36자, 숫자가 8자쯤 섞이면 약 39자가 한계다. 길면 줄여 쓴다.
 - 서브타이틀 `p.sub`: 700, `1.5cqw`(1600px 창에서 24px), `--ink`(헤드라인과 같은 검정). 헤드라인보다 작게 두어 위계를 지키고, 두 줄이 되면 글자를 줄이지 않고 문구를 줄인다.
-- 주석과 출처만 12px다. 꼬리말 `.ft`(주, 출처, `AI ROASTING`)는 `var(--note)` = `.75cqw`(1600px 창에서 12px), 굵기 400, `--muted`다. 라이브러리 15px 하한의 승인된 예외이고 주석과 출처에만 쓴다. 뜻을 담은 보조 문장은 주석이 아니므로 15px 본문 크기(`clamp(15px, .94cqw, 22px)`, `--ink-2`)로 쓴다. 02장 판정 범례(`.vlg`, 판정 칩 세 개와 짧은 뜻), 04장 대사 패널의 설명 줄(`.rec .note`), 07장 수수료 설명 줄(`.lab.m`), 08장 시사점 줄, 10장 카드 설명(`.ask p.d`, 16px)과 기대 효과 줄(`.ask p.bl`, A4 카드의 기준별 격차 포함), 02장 결정 요청 목록의 기대 효과 줄(`em.ef`), 다음 리뷰 줄(`#s-fc .nextline`)이 여기에 든다. 커밋 단계 기준, 가중 기준 격차처럼 결정에 쓰는 숫자는 꼬리말 주석에 두지 않는다. 꼬리말 오른쪽은 발표 조작 바(화면 오른쪽 아래) 자리를 비워 두므로(`.ft`의 `padding-right: max(8.6cqw, 150px)`) `AI ROASTING` 표기가 조작 바에 가리지 않는다.
+- 주석과 출처만 12px다. 꼬리말 `.ft`(주, 출처, `{회사 이름}`)는 `var(--note)` = `.75cqw`(1600px 창에서 12px), 굵기 400, `--muted`다. 라이브러리 15px 하한의 승인된 예외이고 주석과 출처에만 쓴다. 뜻을 담은 보조 문장은 주석이 아니므로 15px 본문 크기(`clamp(15px, .94cqw, 22px)`, `--ink-2`)로 쓴다. 02장 판정 범례(`.vlg`, 판정 칩 세 개와 짧은 뜻), 04장 대사 패널의 설명 줄(`.rec .note`), 07장 수수료 설명 줄(`.lab.m`), 08장 시사점 줄, 10장 카드 설명(`.ask p.d`, 16px)과 기대 효과 줄(`.ask p.bl`, A4 카드의 기준별 격차 포함), 02장 결정 요청 목록의 기대 효과 줄(`em.ef`), 다음 리뷰 줄(`#s-fc .nextline`)이 여기에 든다. 커밋 단계 기준, 가중 기준 격차처럼 결정에 쓰는 숫자는 꼬리말 주석에 두지 않는다. 꼬리말 오른쪽은 발표 조작 바(화면 오른쪽 아래) 자리를 비워 두므로(`.ft`의 `padding-right: max(8.6cqw, 150px)`) `{회사 이름}` 표기가 조작 바에 가리지 않는다.
 - 큰 수치(`.stat .v`, `.cv-board .v`, `.ask .bv b`): 600, `tabular-nums`, 단위는 `small`로 0.36~0.5em.
 - 투사·인쇄 가독성 하한: 1600×900 창에서 주석과 출처(12px)를 뺀 모든 글자는 15px 이상이다. 라벨, 표, 축 눈금은 `clamp(15px, 0.9cqw, 20px)` 이상이다. SVG는 `mount()`가 viewBox 1단위를 1600px 창의 1px로 맞추므로 SVG 글자 크기는 15 이상으로 쓴다.
 - 기울임체는 쓰지 않는다. `word-break: keep-all`을 유지한다.
@@ -132,7 +137,7 @@
 
 그 밖의 장치는 다음과 같다.
 
-- 헤드라인 위 키커는 두지 않는다. 장 이름은 숨은 `.chn`에만 있다. 슬라이드 안에는 쪽 번호도 장 번호도 두지 않는다. 장 번호는 순서와 같은 값이라 청중에게 쪽 번호로 읽히기 때문이다. 쪽수는 조작 바에만 보인다. 꼬리말 오른쪽에는 `<p class="lk">AI ROASTING</p>`만 둔다.
+- 헤드라인 위 키커는 두지 않는다. 장 이름은 숨은 `.chn`에만 있다. 슬라이드 안에는 쪽 번호도 장 번호도 두지 않는다. 장 번호는 순서와 같은 값이라 청중에게 쪽 번호로 읽히기 때문이다. 쪽수는 조작 바에만 보인다. 꼬리말 오른쪽에는 `<p class="lk">{회사 이름}</p>`만 둔다.
 - 슬라이드 위치를 알려 주는 장치(진행 점, 진행 막대, "3 of 10", 장 번호 칩)는 두지 않는다. 시세 띠의 켜진 칸은 그 장이 다루는 지표를 뜻하므로 위치 표시가 아니다.
 - 근거는 시세 띠 라벨로 가리키고 손으로 쓰지 않는다. 콘텐츠 장에는 장 이름이 보이지 않으므로, 청중이 화면에서 찾을 수 있는 이름(그 장에서 켜지는 띠 칸의 라벨)을 쓴다. 근거가 되는 장에 `id="s-pipe"`처럼 id를 달고, 02장 결정 요청 목록과 10장 카드 근거 줄에는 `<span class="ref" data-ref="s-pipe"></span>`을 쓴다. 스크립트가 그 장의 `data-tick` 칸 라벨("커버리지")로 바꾸므로 장 순서를 바꿔도 맞는다(`refName()`). 띠 칸이 없는 장(`data-tick=""`)이면 숨은 장 이름(`.chn`)을 쓴다. 02장 스코어카드의 마지막 열 이름은 "자세히 보는 장"이고, 첫 열 지표명을 되풀이하지 않도록 띠 라벨이 아니라 표지 아젠다와 같은 장 이름("수주 리듬", "1분기 파이프라인 위험")을 쓴다(`<span class="ref" data-ch="s-week"></span>`, 스크립트가 그 장의 `.chn`으로 채운다). 05장 이름은 `pipeCh` 키라서 커버리지가 기준에 못 미치면 "1분기 파이프라인 위험", 충족하면 "1분기 파이프라인 커버리지"로 바뀐다. 위험이 없는 분기에 아젠다가 "위험"이라고 쓰지 않게 하기 위해서다. "05쪽" 같은 번호 참조는 쓰지 않는다. 표지의 아젠다 목록(`#cv-toc`, 라벨 "아젠다")도 각 장의 숨은 장 이름으로 만들고 번호를 붙이지 않는다.
 - 계산 숫자 자리: 헤드라인, 서브타이틀, 표, 주석의 숫자는 `<span data-k="bkAct"></span>`처럼 쓰고 스크립트의 `K`가 채운다. 결정 요청 문안은 `{smbPct}`처럼 중괄호 자리로 쓴다. 주요 키는 수주 `target`, `bkAct`, `bkPct`, `bkMiss`, `bkGap`(실적 − 목표, 부호 포함), `bkGapTxt`(수주 리듬 통계 캡션, 명사형 "목표 140.0억 원 대비 11.4억 원 부족" 또는 "초과"), `weekNote`(수주 리듬 주의 주 구분 문장), `lastN`, `lastSum`, `lastPct`, `chkWeek`, `chkCum`, `chkPace`, `chkPct`, 세그먼트 `underNames`, `underSum`, `overSum`, 기간 `qNow`(이번 분기 이름, 4분기), `qNext`(다음 분기), `qAfter`(그다음 분기), `qLabel`(2026년 4분기), `qPrevYear`(전년 동기), `periodRange`(2026년 10월 1일~12월 31일), `qStartW`, `cycRange`, `chanPair`, `targetDoc`, `segDef`, `org`, `reporter`, `audience`, 파이프라인 `nqTarget`, `nqBooked`, `open`, `remain`, `cov`, `covExDisc`(전망에서 뺀 단계를 제외한 커버리지), `exStageTxt`(05장 근거 패널 문구, "발굴 단계를 빼면 커버리지는"), `exIncl`(05장 주의 "(발굴 포함)"), `winN`(승률 분기 수), `pipeCh`(05장 이름), `covSurplus`(기준 초과분), `covBarLab`(05장 막대 라벨, "부족 N억 원", "기준 초과 N억 원", "기준과 같음"), `covOk`, `covEq`(화면 자릿수로 비교한 커버리지 판정, 충족과 같음), `winAvg`, `benchRaw`, `bench`, `need`, `covShort`, `commitN`, `commitNames`, `commitAmt`, `commitFc`(커밋 단계 합계), `commitPct`, `wFc`, `wFcPct`, `wRates`(가중 전망에 쓰는 1분기 내 체결률 목록), `upC`, `upAmt`, `upTop3`, `upTop3Pct`(업사이드 중 상위 3건 비중, 08장 시사점), `upPartner`(업사이드 밖 제안 단계 파트너 거래, A2 대상), `upNote`(05장 주의 제안 단계 구성 문장, "제안 단계 104.0에는 업사이드 7건 28.0(상위 3건 15.2)와 업사이드 밖 파트너 거래 20.0이 있음."), `best`, `bestPct`, `bestGap`(부호 없는 차이), `bestGapTxt`(표지 큰 수치 캡션, "목표 150.0억 원 대비 17.8억 원 부족", "초과", 차이가 0.05 미만이면 "목표 150.0억 원과 같음"), `bestGapLab`(막대 라벨의 "부족", "초과", "목표와 같음"), `cutoffKind`(체결 마감이 분기 말인지 고객 결재 마감인지), `qEnd`(분기 말일), `cutoff`, `cutoffW`(체결 마감, `nextQ.cutoff`), `daysLeft`(스냅숏일부터 체결 마감까지 남은 일수), `exName`, `exW`, `exLeft`, `exFull`(그 단계를 포함한 평균 일수), `exNote`(05장 주의 근거 문장. 전망에서 뺀 단계의 이름, 그 단계부터 체결까지의 평균 일수와 이후 단계 소요일, 남은 일수. 가중 시 금액은 단계 표 구분 칸과 10장 주에 둔다), 영업 주기 `cycCur`, `cycQoQ`, `cycStreak`(연속 증가 분기 수), `cycBr`(영업 주기 차트 괄호 라벨, 연속 증가와 감소, 전 분기 대비 증가와 감소, 변화 없음 가운데 고름), `cycLimit`, `cycOver`, `stgMaxN`, `cycPairQ`, 채널 `keyCh`(결론 채널 이름. 07장 헤드라인, 스코어카드 행, 시세 띠 칸, 07장 통계와 수수료 줄, 05장 단계 표, A2 제목과 설명이 모두 이 키를 쓰므로 "파트너"를 손으로 쓰지 않는다), `partCy`, `partPy`, `partDelta`(부호 포함), `partInc`, `totInc`(부호 포함), `partGrowth`, `partShareOfGrowth`, `chanHl`(07장 헤드라인), `chanStatK`, `chanStatV`, `chanStatU`, `chanStatC`(07장 큰 수치의 라벨, 값, 단위, 캡션. 증가분 중 몫으로 말할 수 있으면 몫(%), 아니면 비중 변화(%p)), `chanRound`(07장 주에 붙는 반올림 문장, 비중 합이 100.0%일 때는 빈 값), 집중도 `topImpl`(08장 시사점 문장), `topN`, `topSum`, `topPct`, `topLimit`, `topOver`, `topOverAbs`(부호 없는 차이), `topEq`(상위 N건 비중이 상한과 같은지), `topBand`(100% 띠의 상한 라벨, "5.0%p 초과", "상한까지 3.4%p 여유", "상한과 같음"), `dealN`, `restAvg`, ARR `smbName`(해지가 가장 큰 세그먼트 이름. 스크립트가 `arr.churnSeg`의 해지 금액 최댓값으로 고르고, 09장 헤드라인, 해지 막대의 강조, A1 제목과 설명, 10장 헤드라인의 "중소"를 모두 이 키로 쓴다. `key`는 달지 않는다. 달려 있는데 최댓값이 아니면 콘솔 경고가 뜨고 최댓값이 쓰인다), `smbCust`(A1 제목과 설명의 "중소 고객". 이름이 이미 "고객"으로 끝나면 "고객"을 겹쳐 붙이지 않는다), `arrStart`, `arrEnd`, `arrGrowth`, `arrTarget`(계산한 기말 목표), `arrPct`, `churn`, `smbPct`, `smbRate`, `lossRate`, `lossLimit`, `grr`, `nrr`(분기 총유지율과 순유지율), 결정 요청 `askN`(전체), `askDec`(결정 요청), `askShare`(공유), `a1Eff`, `a1Cost`, `a1From`(효과가 나는 분기, `a1.lag`에서 계산), `a1DeployW`, `a1Due`, `a2Eff`, `a2EffW`(가중 기준 효과), `a2Amt`, `a2Conv`, `a2Cost`, `a2Due`, `a3Eff`, `a3EffW`, `a3Conv`, `a4RecheckW`, `a4Topic`(A4 제목의 재판단 대상, 최대 전망이 목표에 못 미치면 "목표 유지", 넘으면 "목표 상향". 제목이 "{a4RecheckW}에 {a4Topic} 여부 재판단"), `a2PPair`(A2 가중 기준 근거의 단계 쌍, "협상과 제안"), 체결 시점 `a2Enter`, `a2EnterW`, `a2Stage`, `a2Close`, `a2CloseW`, `a3Enter`, `a3EnterW`, `a3Stage`, `a3Close`, `a3CloseW`, `a2Slack`, `a3Slack`(대상 거래가 단계에 들어가는 날, 그 단계, 체결 예상일, 체결 예상일부터 체결 마감까지 남은 날. `W`가 붙은 키는 "2월 4일"처럼 말로 쓴 날짜), 요청 반영 뒤 `bestAfter`, `bestRemainGap`, `bestIds`, `bestIdsEul`(최대 전망 기준, 업사이드 밖 대상의 효과만 더함), `upIds`(대상이 이미 업사이드에 든 요청), `bkEff`(수주 효과 합), `after`(커밋 단계 합계 + 수주 효과), `remainGap`(남은 격차, 커밋 단계 기준), `wAfter`, `wRemainGap`(가중 기준), `remainGapTxt`, `wRemainGapTxt`(목표와의 차이를 방향과 함께 쓴 문구, "격차 30.7억 원", "5.7억 원 초과", "목표와 같음"), `a4Bl`(A4 카드 큰 수치 아래 15px 줄, "최대 전망 기준 격차임. A2와 A3 반영 시 커밋 단계 기준 격차 30.7억 원, 가중 기준 격차 50.4억 원임"), `gapPre`(A4 큰 수치 앞 꼬리표, "A2 반영 뒤 격차" 또는 목표를 분명히 넘을 때만 "A2 반영 뒤 초과". 최대 전망을 올리는 요청이 없으면 "남은 격차", "목표 초과"), `arrEff`, `bkDecN`, `arrDecN`(수주 효과와 ARR 효과가 있는 결정 요청 수), `bkIds`, `bkIdsEul`, `bkIdsWa`, `bkIdsWaEul`, `arrIds`(그 요청 번호, "A2, A3"과 조사 붙인 형태, "A2와 A3를"), 스코어카드 `scN`(지표 수), `scStd`(관리 기준, 곧 목표, 커버리지 기준, 상한이 있는 지표 수), `scBad`(미달과 상한 초과 수), 방향을 고른 헤드라인 `scHl`(02장), `segHl`(04장), `covHl`(05장), `cycHl`(06장), `chanHl`(07장), `topHl`(08장), `fcHl`(10장)과 그 한 줄 후보 목록(`segHlC`, `chanHlC`, `fcHlC`), 그 밖에 `company`, 날짜 키다. 개수("4개 분기 연속", "결정 요청 3건, 공유 1건", "상위 5건")도 이 키로 쓴다. 없는 키를 쓰면 `??`가 보이므로 바로 드러난다.
@@ -204,7 +209,7 @@
 - 결정 요청과 공유를 나눈다. 승인과 참석은 결정 요청이고, 공유는 보고 사항이다. 건수는 "결정 요청 3건, 공유 1건"처럼 따로 센다(`askDec`, `askShare`).
 - 결정 요청 카드에는 비용과 기대 효과를 숫자로 적는다. 큰 수치는 문제의 크기가 아니라 기대 효과이고, 문제의 크기는 설명문에 둔다. 기대 효과는 1분기 수주(`effBk`)와 ARR(`effArr`)로 나눠 섞지 않는다. 기대 효과에는 전환 가정을 숫자로 적고 계산식을 남긴다(A2는 제안 단계 파트너 거래 `a2.amt` × 전환 가정 `a2.conv`, A3는 업사이드 상위 3건 `nextQ.upside.top3` × 전환 가정 `a3.conv`). 전환 가정은 체결률이 아니라 대상 거래가 협상 단계에 들어가는 비율이고, 카드에 "30% 협상 진입 가정"처럼 그 뜻을 쓴다. 대상 금액 전부를 효과로 세지 않는다. 두 효과를 더하므로 대상 거래가 겹치지 않음을 화면에 적는다. 설명문도 기대 효과와 같은 가정으로 쓴다(A2의 "업사이드에 넣지 않은 파트너 거래 20.0억 원 중 30%가 2월 4일까지 협상에 들어가면", 전액이 들어가는 것처럼 쓰지 않는다). 금액과 조사 사이에서 줄이 바뀌지 않게 "억"과 "원" 사이는 줄바꿈 없는 공백(U+00A0)으로 둔다. 두 입력 금액(A2 대상 20.0억 원, A3 대상 15.2억 원)은 05장 주의 `upNote`에도 보여 효과를 거슬러 확인할 수 있게 한다. 큰 수치는 협상에 들어간 거래가 모두 체결된다고 본 커밋 단계 기준이다. 세 큰 수치(+4.6, +6.0, +9.1)는 크기와 모양이 같지만 효과의 종류가 달라 더할 수 없으므로, 바로 옆 기준 꼬리표(`tag`)는 효과 종류를 밝히는 한 형식으로 쓴다. A1은 "분기당 ARR, 2027년 2분기부터"(비용 줄과 같은 기간), A2는 커밋 단계에 새 금액이 들어오므로 "1분기 커밋 단계 추가", 대상이 이미 업사이드에 든 A3(`inUp: true`)는 최대 전망을 올리지 않고 업사이드를 커밋 단계로 옮기므로 "1분기 커밋 단계로 재분류"다. 기대 효과 줄 첫머리에는 최대 전망이 어떻게 되는지를 적는다(A2 "최대 전망도 같이 늘어남", A3 "업사이드에서 옮겨 최대 전망은 그대로임", A1 "1분기 수주 전망에는 넣지 않음"). 그래야 큰 수치가 헤드라인의 최대 전망 격차에서 빠지는 이유가 카드에서 바로 읽힌다. 설명은 요청 자체("상위 3건 고객사 미팅에 CEO 동행을 요청함")로 시작한다. 큰 수치 아래 기대 효과 줄에는 "기대 효과" 라벨을 따로 떼고(쉼표로 라벨을 잇지 않는다), 같은 효과의 가중 기준 값(`a2EffW` = 효과 × (협상 체결률 − 제안 체결률), 이 덱은 +1.8억 원과 +2.7억 원)과 그 근거를 괄호로 적는다("가중 기준 +1.8억 원(협상과 제안 체결률 차이)"(`a2PPair`), "가중 기준 +2.7억 원(60% 협상 진입 가정)"). 협상 체결률 55%는 분기 초 스냅숏 기준 값이라 분기 중에 들어가는 거래에는 다소 낙관적이다. 10장 주에 "분기 초 기준 체결률"로 이 가정을 남긴다. A1은 "분기당 중소 해지가 30% 준다고 가정함. 1분기 수주 전망에는 넣지 않음"처럼 가정과 수주 전망과의 관계만 쓰고, 무엇의 상한인지 밝히지 않은 "(첫 분기는 상한값)" 같은 괄호를 붙이지 않는다.
 - 기대 효과와 비용은 같은 기간으로 적고 효과가 나는 분기를 쓴다. A1은 비용을 분기당 인건비로, 효과를 분기당 ARR로 적고(사내 전환 인력을 배치하면 제목은 "배치", 비용은 "대체 인력 인건비"로 맞춘다. 제목에 "충원"을 쓰고 본문에 "전환"을 쓰지 않는다) "2027년 2분기부터"(`a1.from`)를 붙인다. 비용의 기준 금액도 라벨에 적는다(A2 비용 = 4분기 파트너 수주 × 2%p).
-- 마지막 장 아래에는 요청 효과 줄을 따로 두지 않는다. 헤드라인이 최대 전망 기준의 결과를 이미 말하고, 같은 숫자가 A4 카드와 막대 아래 강조 라벨에 있으므로 한 장에 같은 문장을 세 번 쓰지 않는다. 대상이 이미 업사이드에 든 요청(`inUp: true`, A3)은 최대 전망을 올리지 않으므로 더하지 않는다. 커밋 단계 기준(커밋 단계 합계 + 수주 효과 전부)과 가중 기준(가중 전망 + 수주 효과 × (들어가는 단계 체결률 − 제안 단계 체결률))의 격차는 A4 카드 큰 수치 아래 15px 줄(`a4Bl`, "최대 전망 기준 격차임. A2와 A3 반영 시 커밋 단계 기준 격차 30.7억 원, 가중 기준 격차 50.4억 원임")에 세 값을 나란히 적는다. CEO가 먼저 물을 현실 격차이므로 12px 주석에 두지 않는다. 세 격차는 화면에 보이는 구성값(한 자리 반올림)을 더해 계산한다(`after`, `wAfter`, `bestAfter`). 마지막 장 아래 본문 줄은 다음 리뷰 한 줄이다. 전망 막대의 반영 표시는 최대 전망 기준이다. 부족분 빗금 안에 "A2 반영 138.2"(`bestIds`, `bestAfter`)처럼 긋고, 그 선과 목표선 사이 틸 괄호 아래에 헤드라인 숫자 "A2 반영 뒤 격차 11.8"을 틸 이중선 라벨로 단다. 그래서 헤드라인, 차트, A4 카드의 큰 수치가 같은 11.8로 이어진다. ARR 효과 요청까지 센 결정 요청 전체 건수(`askDec`)를 이 숫자 옆에 쓰지 않는다. 최대 전망이 목표 이상인 분기의 10장 헤드라인 건수("달성을 굳힐 결정 요청 2건")도 수주 효과가 있는 요청 수(`bkDecN`)다.
+- 마지막 장 아래에는 요청 효과 줄을 따로 두지 않는다. 헤드라인이 최대 전망 기준의 결과를 이미 말하고, 같은 숫자가 A4 카드와 막대 아래 강조 라벨에 있으므로 한 장에 같은 문장을 세 번 쓰지 않는다. 대상이 이미 업사이드에 든 요청(`inUp: true`, A3)은 최대 전망을 올리지 않으므로 더하지 않는다. 커밋 단계 기준(커밋 단계 합계 + 수주 효과 전부)과 가중 기준(가중 전망 + 수주 효과 × (들어가는 단계 체결률 − 제안 단계 체결률))의 격차는 A4 카드 큰 수치 아래 15px 줄(`a4Bl`, "최대 전망 기준 격차임. A2와 A3 반영 시 커밋 단계 기준 격차 30.7억 원, 가중 기준 격차 50.4억 원임")에 세 값을 나란히 적는다. CEO가 먼저 물을 현실 격차이므로 12px 주석에 두지 않는다. 세 격차는 화면에 보이는 구성값(한 자리 반올림)을 더해 계산한다(`after`, `wAfter`, `bestAfter`). 마지막 장 아래 본문 줄은 다음 리뷰 한 줄이다. 전망 막대의 반영 표시는 최대 전망 기준이다. 부족분 빗금 안에 "A2 반영 138.2"(`bestIds`, `bestAfter`)처럼 긋고, 그 선과 목표선 사이 틸 괄호 아래에 헤드라인 숫자 "A2 반영 뒤 격차 11.8"을 틸 이중선 라벨로 단다. 그래서 헤드라인, 차트, A4 카드의 큰 수치가 같은 11.8로 이어진다. ARR 효과 요청까지 센 결정 요청 전체 건수(`askDec`)를 이 숫자 옆에 쓰지 않는다. 최대 전망이 목표 이상인 분기의 10장 헤드라인 건수("달성을 확정할 결정 요청 2건")도 수주 효과가 있는 요청 수(`bkDecN`)다.
 - 요청 반영 뒤 남은 격차(`bestRemainGap`)가 0보다 크면 그 격차를 어떻게 다룰지(목표 유지나 조정, 추가 방안, 재판단 시점)를 결정 요청이나 공유 한 건으로 적고, 그 카드의 큰 수치를 헤드라인과 같은 기준인 `{bestRemainGap}`으로 묶는다. 큰 수치 앞에는 "A2 반영 뒤 격차"(`gapPre`, 10장 막대 아래 라벨과 같은 말. 최대 전망을 올리는 요청이 없으면 "남은 격차")를 붙이고, 그 아래 줄(`a4Bl`)에 "최대 전망 기준 격차임"과 커밋 단계 기준(`remainGapTxt`), 가중 기준(`wRemainGapTxt`) 격차를 함께 적어 낙관 기준과 현실 기준을 한 카드에서 보인다. 이 카드에 숫자를 하나 더 쓸 때는 기준이 같은 값만 쓴다(1분기 필요 파이프라인 부족분을 다음 분기 생성 목표로 옮겨 적지 않는다). 공유 카드의 큰 수치는 효과가 아니므로 한 단계 작게 쓰고, 비용 줄은 비워 둔다(카드 높이는 서브그리드가 맞춘다). 기준마다 무엇을 반영했는지는 꼬리표 "A2 반영 뒤 격차"와 줄의 "A2와 A3 반영 시"로 나눠 쓴다(`bestIds`, `bkIdsWa`). 11.8억 원은 A2만, 30.7억 원과 50.4억 원은 A2와 A3를 반영한 값이기 때문이다. 최대 전망이 목표를 넘으면 꼬리표가 "A2 반영 뒤 초과"(요청이 없으면 "목표 초과", `gapPre`)로, 격차 줄이 "N억 원 초과"로 바뀌고, 차이가 0.05 미만이면 "목표와 같음"으로 쓴다. 공유 카드 제목은 유형 칩 "공유"와 낱말이 겹치지 않고 명사가 쌓이지 않게 "2월 15일에 목표 유지 여부 재판단"처럼 쓰고, 최대 전망이 목표를 넘는 분기에는 스크립트가 "목표 상향 여부 재판단"으로 바꾼다(`a4Topic`). 카드 한 줄(한글 약 15자)을 넘기지 않게 분기 이름은 넣지 않는다(10장은 다음 분기만 다룬다). 가중 기준 격차가 커서 목표 유지 자체를 오늘 정해야 하면 이 카드를 공유가 아니라 결정 요청으로 바꾸고, `askDec`, `askShare`를 쓰는 02장 패널, 10장 서브타이틀, 다음 리뷰 줄의 건수가 함께 바뀌는지 본다.
 - 큰 수치와 근거 장이 같은 장을 가리켜야 한다. 근거가 둘이면 `ref: ['s-pipe', 's-cycle']`처럼 목록으로 쓰고 "근거: 커버리지, 영업 주기"로 보인다(시세 띠 라벨). 파이프라인 부족분(필요 파이프라인 금액)과 수주 목표를 한 문장에 섞지 않는다.
 
@@ -224,7 +229,7 @@
 ### 4.5 한국어 표기
 
 - em dash(U+2014), en dash(U+2013)는 0개다. 범위는 `~`, 끊어 읽기는 쉼표와 괄호로 한다. 화살표 기호 대신 "79일에서 97일"처럼 말로 쓴다.
-- 슬라이드 본문은 `~함`/`~임`으로 끝내고 `~습니다`/`~입니다`를 쓰지 않는다.
+- 슬라이드 본문은 `~함`/`~임`으로 끝내고 `~습니다`/`~입니다`를 쓰지 않는다. 직접 인용, 편지, 사과, 감사만 예외로 `~습니다`로 쓴다.
 - 번역투, 과장어("혁신적", "획기적"), 이모지를 쓰지 않는다. 고객사는 업종과 이니셜("유통 A사")로, 담당은 직책으로 쓴다.
 
 ## 5. 보존 / 교체 / 추가
@@ -327,7 +332,7 @@
 | 06장 헤드라인(`cycHl`)과 괄호(`cycBr`) | 늘면: 2개 분기 이상 연속이면 "평균 영업 주기가 {N}개 분기 연속 늘어 {cycCur}일에 달함", 아니면 "전 분기보다 N일 늘어 {cycCur}일에 달함" | 줄면: 상한을 넘으면 "평균 영업 주기가 전 분기보다 N일 줄었으나 상한 {cycLimit}일을 M일 초과함"(연속이면 "N개 분기 연속 줄었으나"), 상한 이내면 "… 줄어 {cycCur}일로 상한 이내임". 같으면 "전 분기와 같은 {cycCur}일로 상한 … 초과함" 또는 "이내임". 괄호는 "4개 분기 연속 증가, 79일에서 97일", "전 분기 대비 3일 감소, 97일에서 94일", "전 분기와 같음, 94일" |
 | 07장 헤드라인(`chanHl`)과 큰 수치 | 전체가 줄고 결론 채널이 늘면: "전체 수주는 8.7% 줄었으나 파트너 수주는 25.0% 늘어 비중이 6.4%p 상승함"(길면 "전체 수주 감소에도 …"). 결론 채널이 줄면: "파트너 수주가 전년 동기보다 N% 줄어 비중이 M%p 하락함"(비중이 오르면 "줄었으나 … 상승함"). 이때 큰 수치는 "{keyCh} 비중 변화(전년 동기 대비)" {partDelta}%p와 "2026년 2분기 17.4%에서 2027년 2분기 23.8%" 캡션 | 둘 다 늘고 결론 채널 증가가 전체 증가 이하면: "{keyCh} 채널이 전년 동기 대비 수주 증가분의 {partShareOfGrowth}%를 차지함", 큰 수치는 "전년 동기 대비 수주 증가분 중 {keyCh} 몫"과 "{keyCh} +13.4억 원 ÷ 전체 +19.6억 원". 결론 채널 증가가 전체 증가보다 크면 "{keyCh} 수주 증가 N억 원이 다른 채널의 감소 M억 원을 모두 상쇄함"과 비중 변화 통계 |
 | 08장 헤드라인(`topHl`)과 띠(`topBand`) | 상한 초과: "상위 {topN}건 비중이 {topPct}%로 상한 {topLimit}%를 {topOverAbs}%p 초과함", 띠 "5.0%p 초과" | 상한 이내: "상위 {topN}건 비중이 {topPct}%로 상한 {topLimit}% 이내임", 띠 "상한까지 3.4%p 여유". 상한과 같으면(화면 자릿수로 반올림해 같음, `topEq`, 예: 상한 35이면 34.99%) "… {topPct}%로 상한 {topLimit}%와 같음", 띠 "상한과 같음", 스코어카드 차이 "0.0%p"와 칩 "상한과 같음", 시세 띠 "상한과 같음" |
-| 10장 헤드라인(`fcHl`) | 반영 뒤에도 못 미침: "{bestIds}를 반영한 최대 전망도 {qNext} 목표보다 {bestRemainGap}억 원 부족함", 넘치면 "{bestIds}를 반영해도 {qNext} 목표보다 N억 원 부족함", "{bestIds}를 반영해도 목표보다 N억 원 부족함" 순으로 짧아진다. 반영 뒤 목표를 넘으면 "{bestIds}를 반영한 최대 전망이 {qNext} 목표보다 {bestRemainGap}억 원 많음". 반영 뒤 목표와 같으면 "{bestIds}를 반영한 최대 전망이 {qNext} 목표와 같음". 최대 전망을 올리는 요청이 없으면 "결정 요청을 반영해도 최대 전망이 {qNext} 목표보다 {bestGap}억 원 부족함". 방향마다 같은 문형("…최대 전망도(이) … 목표보다 N억 원 부족함(많음)")이다 | 최대 전망 > 목표: "최대 전망이 {qNext} 목표보다 {bestGap}억 원 많아, 달성을 굳힐 결정 요청 {bkDecN}건을 상정함". 최대 전망 = 목표(차이 0.05 미만): "최대 전망이 {qNext} 목표와 같아, 달성을 굳힐 결정 요청 {bkDecN}건을 상정함". 건수는 수주 효과가 있는 요청 수(`bkDecN`)이고, 1분기 수주와 관계없는 ARR 효과 요청(A1)은 세지 않는다 |
+| 10장 헤드라인(`fcHl`) | 반영 뒤에도 못 미침: "{bestIds}를 반영한 최대 전망도 {qNext} 목표보다 {bestRemainGap}억 원 부족함", 넘치면 "{bestIds}를 반영해도 {qNext} 목표보다 N억 원 부족함", "{bestIds}를 반영해도 목표보다 N억 원 부족함" 순으로 짧아진다. 반영 뒤 목표를 넘으면 "{bestIds}를 반영한 최대 전망이 {qNext} 목표보다 {bestRemainGap}억 원 많음". 반영 뒤 목표와 같으면 "{bestIds}를 반영한 최대 전망이 {qNext} 목표와 같음". 최대 전망을 올리는 요청이 없으면 "결정 요청을 반영해도 최대 전망이 {qNext} 목표보다 {bestGap}억 원 부족함". 방향마다 같은 문형("…최대 전망도(이) … 목표보다 N억 원 부족함(많음)")이다 | 최대 전망 > 목표: "최대 전망이 {qNext} 목표보다 {bestGap}억 원 많아, 달성을 확정할 결정 요청 {bkDecN}건을 상정함". 최대 전망 = 목표(차이 0.05 미만): "최대 전망이 {qNext} 목표와 같아, 달성을 확정할 결정 요청 {bkDecN}건을 상정함". 건수는 수주 효과가 있는 요청 수(`bkDecN`)이고, 1분기 수주와 관계없는 ARR 효과 요청(A1)은 세지 않는다 |
 | A4 카드 제목(`a4Topic`) | "2월 15일에 목표 유지 여부 재판단" | 최대 전망 ≥ 목표: "5월 17일에 목표 상향 여부 재판단" |
 | 표지 큰 수치 캡션(`bestGapTxt`) | "목표 {nqTarget}억 원 대비 {bestGap}억 원 부족" | "목표 {nqTarget}억 원 대비 {bestGap}억 원 초과", 같으면 "목표 {nqTarget}억 원과 같음" |
 | 전망 막대 아래 강조 라벨(틸 이중선, 헤드라인 숫자) | 최대 전망을 올리는 요청이 있으면 반영 선과 목표선 사이 틸 괄호와 "A2 반영 뒤 격차 11.8"(반영 뒤 목표를 넘으면 "A2 반영 뒤 초과 N"), 최대 전망은 회색 보조 라벨 "최대 132.2(88.1%)". 그런 요청이 없으면 "최대 132.2(88.1%), 부족 17.8"(`bestGapLab`)이 강조 라벨. 부족분 빗금과 범례 "최대 전망 대비 부족분" | "최대 174.0(116.0%), 초과 24.0", 빗금과 그 범례 없음, 축은 최대 전망까지 늘어남. 목표선이 업사이드 막대 안을 지나면 막대 안 라벨을 선 오른쪽으로 옮긴다 |
@@ -366,7 +371,7 @@
 7. 본문 HTML과 스크립트 라벨에 손으로 쓴 분기 이름과 날짜가 없고(기간 키만 씀), 10장 헤드라인에 요청 수가 나오면 그 수가 수주 효과가 있는 요청 수(`bkDecN`)이고, 수주 효과와 ARR 효과가 있는 요청 수의 합(`bkDecN` + `arrDecN`)이 `askDec`와 같은가. 장 사이 숫자(합계, 비중, 연속 횟수, 커밋 단계 건수)가 맞고 `??`가 보이지 않으며 콘솔 경고가 없는가. 콘솔을 볼 수 없는 채팅 환경이면 같은 관계를 직접 계산해 답변 끝 검산 표에 적었는가. 1분기 효과의 체결 예상일이 체결 마감 안인가. 검산 표에 필수 행 "02, 04, 05, 06, 07, 08, 10장 헤드라인과 표지 큰 수치 캡션이 방향과 맞음"이 있고, 목표를 넘긴 분기나 지표가 나아진 분기라면 수주 리듬 통계, 세그먼트 대사 패널, 표지 캡션, 05장 막대, 06장 괄호, 08장 띠의 방향이 바뀌었는가. 본문 HTML은 `DATA` 블록 밖을 한 글자도 고치지 않았는가.
 8. 각 장의 `data-tick`이 그 장의 지표와 맞고, 시세 띠 칸마다 비교 기준 이름과 단위가 있는가.
 9. 모든 도표 장에 `주:`와 `출처:`가 있고 단위가 있는가.
-10. 1600×900에서 12px 글자는 꼬리말 주석과 출처뿐이고(굵기 400, `--muted`), 02장 판정 범례, 04장 대사 패널 설명, 07장 수수료 줄, 08장 시사점, 10장 카드 설명, A4 카드의 기준별 격차 줄, 02장 결정 요청 목록의 기대 효과 줄, 다음 리뷰 줄을 포함한 그 밖의 글자가 모두 15px 이상이며, 넘치거나 잘리거나 서로 겹치는 글자(기울기 차트 라벨, 04장 세그먼트 라벨과 막대, 05장 기준선 라벨과 다른 세로선, 막대 안 라벨과 세로선, 상한 라벨과 줄기, 발표 모드 조작 바와 꼬리말 `AI ROASTING`, 10장 카드 글자와 다음 리뷰 줄, 길어진 결론 채널 이름의 시세 띠)가 없고 `checkFit()` 경고가 없는가.
+10. 1600×900에서 12px 글자는 꼬리말 주석과 출처뿐이고(굵기 400, `--muted`), 02장 판정 범례, 04장 대사 패널 설명, 07장 수수료 줄, 08장 시사점, 10장 카드 설명, A4 카드의 기준별 격차 줄, 02장 결정 요청 목록의 기대 효과 줄, 다음 리뷰 줄을 포함한 그 밖의 글자가 모두 15px 이상이며, 넘치거나 잘리거나 서로 겹치는 글자(기울기 차트 라벨, 04장 세그먼트 라벨과 막대, 05장 기준선 라벨과 다른 세로선, 막대 안 라벨과 세로선, 상한 라벨과 줄기, 발표 모드 조작 바와 꼬리말 `{회사 이름}`, 10장 카드 글자와 다음 리뷰 줄, 길어진 결론 채널 이름의 시세 띠)가 없고 `checkFit()` 경고가 없는가.
 11. em dash, en dash가 0개이고 `~습니다`/`~입니다`가 슬라이드에 없는가.
 12. 새 색이 없고, 모든 글꼴이 Pretendard 스택이고, 슬라이드 안에 쪽 번호와 장 번호가 없고(쪽수는 조작 바에만 보인다), 마지막 장이 결정 요청(비용, 기대 효과, 근거)과 다음 리뷰로 닫혔는가.
 
@@ -389,7 +394,7 @@ PPTX 모드에서는 추가로 점검한다.
 
 - 색은 §2.1 hex를 `RGBColor`로 그대로 쓴다. 슬라이드 배경은 `--canvas`, 표지 배경은 `--tape`, 패널은 흰 사각형 + 0.75pt `--line` 테두리다.
 - 폰트는 본문, 헤드라인, 시세 띠 수치, 큰 수치 모두 `Pretendard` 하나이고(헤드라인 Bold, 큰 수치 SemiBold, 본문 Regular) Latin과 East Asian을 모두 지정한다(`<a:latin>`, `<a:ea>`). 쪽 번호는 넣지 않는다.
-- 크기: 헤드라인 26pt, 서브타이틀 14pt 굵게(잉크), 본문 10.5~11pt, 라벨 10pt 이상, 주석과 출처 9pt(회색, 보통 굵기), 큰 수치 28~32pt.
+- 크기: 헤드라인 27pt, 서브타이틀 14pt 굵게(잉크), 본문 10.5~11pt, 라벨 9pt 이상, 주석과 출처 7pt(화면 12px, 회색, 보통 굵기), 큰 수치 28~32pt.
 
 ### 10.3 데코레이션 매핑
 
@@ -401,7 +406,7 @@ PPTX 모드에서는 추가로 점검한다.
 
 | HTML | PPTX 구현 |
 |---|---|
-| 표지 `.cover` | `--tape` 바탕, 제목 44pt, 오른쪽 아젠다 상자 목록(항목마다 0.75pt `--tape-acc` 테두리 상자, 앞 표시 없음), 아래 큰 수치 3칸, 메타 줄. 시세 띠는 두지 않는다 |
+| 표지 `.cover` | `--tape` 바탕, 제목 52pt, 오른쪽 아젠다 상자 목록(항목마다 0.75pt `--tape-acc` 테두리 상자, 앞 표시 없음), 아래 큰 수치 3칸, 메타 줄. 시세 띠는 두지 않는다 |
 | 스코어카드 `#tb-sc` | 네이티브 표 7행, 판정 칩은 작은 사각형 도형(미달 검정 채움, 상한 초과 빗금) |
 | 누적 수주 `#ch-week` | 네이티브 꺾은선(누적, 진도선) + 마지막 N주 틸 사각형 음영 |
 | 불릿 `#ch-seg` | 행마다 목표 틀 사각형, 실적 사각형, 빗금 사각형 + 대사 표 |
@@ -673,29 +678,49 @@ PPTX 모드에서는 추가로 점검한다.
   .slide svg text, .slide table { font-variant-numeric: tabular-nums; }
 </style>
 <style id="sl-169">
-  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
-     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
-  html, body { height: 100%; }
-  .sl-frame {
-    position: fixed; inset: 0; margin: auto;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    container-type: size;
-    contain: layout;
-    overflow: hidden;
-  }
-  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
-  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
-  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
-  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
-  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
-  @page { size: 1600px 900px; margin: 0; }
-  @media print {
-    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
-  }
+html, body { height: 100%; }
+.sl-frame {
+position: fixed; inset: 0; margin: auto;
+width: min(100vw, calc(100vh * 16 / 9));
+height: min(100vh, calc(100vw * 9 / 16));
+container-type: size;
+contain: layout;
+overflow: hidden;
+}
+html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+@media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+.sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+}
 </style>
+<style id="sl-fit">
+@media screen {
+html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+}
+</style>
+<script id="sl-fit-js">
+(function () {
+var root = document.documentElement;
+function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+function fit() {
+var w = root.clientWidth || innerWidth, h = innerHeight;
+var k = Math.min(w / 1600, h / 900);
+var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+}
+fit();
+addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
@@ -753,7 +778,7 @@ PPTX 모드에서는 추가로 점검한다.
   <div class="tape"></div>
   <div class="hd">
     <p class="chn" hidden>수주 리듬</p>
-    <h2 class="hl" data-hd="title">분기 수주의 <span data-k="lastPct"></span>%가 마지막 <span data-k="lastN"></span>주에 몰림</h2>
+    <h2 class="hl" data-hd="title">분기 수주의 <span data-k="lastPct"></span>%가 마지막 <span data-k="lastN"></span>주에 집중됨</h2>
     <p class="sub" data-hd="sub">주별 누적 수주와 목표 진도선(억 원, <span data-k="periodRange"></span>, <span data-k="weekN"></span>주)</p>
   </div>
   <div class="bd" data-hd="body">
@@ -923,11 +948,11 @@ PPTX 모드에서는 추가로 점검한다.
     <p class="nextline"><b>다음 리뷰</b><span><span class="mono" data-k="nextDate"></span> <span data-k="qNext"></span> 커머셜 리뷰에서 결정 요청 <span data-k="askDec"></span>건의 이행 결과와 <span data-k="qNext"></span> 실적을 보고함</span></p>
     </div>
   </div>
-  <footer class="ft"><p class="src"><b>주:</b>커밋 단계 = <span data-k="commitNames"></span> <span data-k="commitN"></span>건 전부를 체결로 본 값(담당자 커밋 아님). 가중 전망 = 누계 + 단계 금액 × 분기 초 <span data-k="qNext"></span> 내 체결률(<span data-k="wRates"></span>), <span data-k="exName"></span> 제외(가중 시 <span data-k="exW"></span>억 원). <span class="nw"><b>출처:</b>영업기획팀 <span data-k="qNext"></span> 전망(<span data-k="snapDate"></span> 기준)</span></p><p class="lk">AI ROASTING</p></footer>
+  <footer class="ft"><p class="src"><b>주:</b>커밋 단계 = <span data-k="commitNames"></span> <span data-k="commitN"></span>건 전부 체결을 가정한 값(담당자 커밋 아님). 가중 전망 = 누계 + 단계 금액 × 분기 초 <span data-k="qNext"></span> 내 체결률(<span data-k="wRates"></span>), <span data-k="exName"></span> 제외(가중 시 <span data-k="exW"></span>억 원). <span class="nw"><b>출처:</b>영업기획팀 <span data-k="qNext"></span> 전망(<span data-k="snapDate"></span> 기준)</span></p><p class="lk">AI ROASTING</p></footer>
 </section>
 
 </div>
-<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<!-- 슬라이드 조작 바. 그대로 둔다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -943,314 +968,304 @@ PPTX 모드에서는 추가로 점검한다.
   </button>
 </div>
 <style>
-  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
-  @media screen {
-    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
-    html.sl-black body::before, html.sl-black body::after { display: none !important; }
-  }
-  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
-  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-  .sl-nav-btn:focus { outline: none; }
-  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
-  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
-  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
-  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
-  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
-  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
-  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
-  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
-     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
-  @media screen {
-    html.sl-pending .sl-frame { visibility: hidden; }
-    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
-    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
-    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
-    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
-    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
-    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
-    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
-    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
-  }
-  @media print { .sl-cell { display: contents !important; } }
+@media screen {
+html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+html.sl-black body::before, html.sl-black body::after { display: none !important; }
+}
+.sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+.sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+.sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+.sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.sl-nav-btn:focus { outline: none; }
+.sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+.sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+.sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+.sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+:fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+:root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+:root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+@media screen {
+html.sl-pending .sl-frame { visibility: hidden; }
+html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+}
+@media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var d = document, root = d.documentElement, W = window;
-  var bar = d.querySelector('.sl-nav');
-  var frame = d.querySelector('.sl-frame');
-  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
-  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
-
-  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
-  if (frame) {
-    var cs = getComputedStyle(d.body);
-    var bg = cs.backgroundColor;
-    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
-    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
-    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
-    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
-      frame.style.backgroundImage = cs.backgroundImage;
-      frame.style.backgroundSize = cs.backgroundSize;
-      frame.style.backgroundRepeat = cs.backgroundRepeat;
-      frame.style.backgroundPosition = cs.backgroundPosition;
-    }
-    root.classList.add('sl-black');
-  }
-
-  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
-  var C = W.SL_SCROLL || {};
-  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
-  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
-  if (canScroll) root.classList.add('sl-pending');
-
-  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
-  function slides() {
-    var scope = frame || d;
-    var all = scope.querySelectorAll(C.slides || '.slide');
-    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
-    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
-  }
-  function shown(el) {
-    var s = getComputedStyle(el);
-    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
-    var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
-  }
-  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
-  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
-
-  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
-  function presIndex() {
-    var l = slides(), i;
-    if (C.current) return clamp(C.current(), l.length);
-    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
-    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
-    return 0;
-  }
-  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
-  function presGo(i) {
-    if (C.go) return C.go(i);
-    if (typeof W.showSlide === 'function') return W.showSlide(i);
-    var n = slides().length, k;
-    for (k = 0; k < n; k++) key('ArrowLeft', 37);
-    for (k = 0; k < i; k++) key('ArrowRight', 39);
-  }
-
-  /* ===== 스크롤 모드 ===== */
-  function mark(s, on) {
-    if (act) s.classList.toggle(act, on);
-    s.classList.toggle('sl-seen', on);
-  }
-  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
-  function reveal(k) {
-    if (seen[k]) return;
-    seen[k] = true;
-    var s = list[k];
-    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
-    if (fn) {
-      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
-      var els = [];
-      list.forEach(function (el, j) {
-        els.push(el);
-        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
-      });
-      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
-      var y = W.scrollY, url = location.href;
-      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
-      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
-      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
-      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
-      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
-      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
-      els.forEach(function (el, j) {
-        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
-        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
-      });
-      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
-      if (W.scrollY !== y) W.scrollTo(0, y);
-    }
-    mark(s, true);
-  }
-  function onIO(entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
-    });
-  }
-  function scrollCur() {
-    var n = cells.length;
-    if (!n) return 0;
-    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
-    var h = cells[0].getBoundingClientRect().height;
-    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
-    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
-    return c;
-  }
-  function toCell(i, smooth) {
-    var c = cells[clamp(i, cells.length)];
-    if (!c) return;
-    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
-    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  }
-  function enterScroll(i) {
-    if (scrollOn || !canScroll) return;
-    list = slides();
-    if (!list.length) return;
-    scrollOn = true;
-    if (seen.length !== list.length) seen = list.map(function () { return false; });
-    i = clamp(i, list.length);
-    seen[i] = true;
-    cells = list.map(function (s) {
-      var c = d.createElement('div');
-      c.className = 'sl-cell';
-      if (cellBg) c.style.cssText = cellBg;
-      s.parentNode.insertBefore(c, s);
-      c.appendChild(s);
-      return c;
-    });
-    root.classList.add('sl-scroll');
-    list.forEach(function (s, k) { mark(s, seen[k]); });
-    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
-    cells.forEach(function (c) { io.observe(c); });
-    toCell(i, false);
-    cur = i;
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function leaveScroll() {
-    if (!scrollOn) return;
-    var i = scrollCur();
-    io.disconnect();
-    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
-    cells = [];
-    scrollOn = false;
-    root.classList.remove('sl-scroll');
-    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
-    W.scrollTo(0, 0);
-    presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function scrollStep(dir) {
-    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
-    aim = clamp(base + dir, cells.length);
-    aimAt = Date.now();
-    toCell(aim, true);
-  }
-  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
-
-  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
-  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
-  guard('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    var k = e.key;
-    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
-    e.stopImmediatePropagation();
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
-  });
-  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
-    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
-  });
-  guard('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
-    var go = t.closest('[data-go]');
-    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
-    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
-  });
-
-  function sync() {
-    var l = scrollOn ? list : slides(), c = 0;
-    if (scrollOn) c = cur;
-    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
-    curEl.textContent = l.length ? c + 1 : 0;
-    totalEl.textContent = l.length;
-    prevBtn.disabled = c <= 0;
-    nextBtn.disabled = c >= l.length - 1;
-  }
-  function step(dir) {
-    if (scrollOn) { scrollStep(dir); return; }
-    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
-    setTimeout(sync, 60); setTimeout(sync, 400);
-  }
-  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
-  function toggleFs() {
-    if (!hasFsApi) {
-      if (!canScroll) return;
-      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
-      root.classList.toggle('sl-fake', fake);
-      return;
-    }
-    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-  }
-  function onFs() {
-    if (isFs()) leaveScroll();
-    else if (!fake) enterScroll(presIndex());
-  }
-  d.addEventListener('fullscreenchange', onFs);
-  d.addEventListener('webkitfullscreenchange', onFs);
-  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
-  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
-
-  var timer = null;
-  function show() {
-    sync();
-    bar.setAttribute('data-visible', '');
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
-  }
-  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
-  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
-  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
-    bar.addEventListener(t, function (e) { e.stopPropagation(); });
-  });
-  bar.addEventListener('mouseleave', show);
-  d.addEventListener('mousemove', show, { passive: true });
-  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
-  d.addEventListener('keydown', function (e) {
-    setTimeout(sync, 60); setTimeout(sync, 400);
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    if (e.key === 'f' || e.key === 'F') toggleFs();
-    else if (e.key === 'Escape' && fake) toggleFs();
-  });
-  var ticking = 0;
-  W.addEventListener('scroll', function () {
-    if (!scrollOn || ticking) return;
-    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
-  }, { passive: true });
-  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
-  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
-  var pending = 0;
-  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
-  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
-  d.addEventListener('transitionend', later, true);
-  W.addEventListener('load', sync);
-
-  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
-  function start() {
-    list = slides();
-    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
-    if (canScroll && !isFs()) {
-      var fc = getComputedStyle(frame);
-      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
-      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
-      enterScroll(h ? h - 1 : presIndex());
-    }
-    root.classList.remove('sl-pending');
-    sync();
-  }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+var d = document, root = d.documentElement, W = window;
+var bar = d.querySelector('.sl-nav');
+var frame = d.querySelector('.sl-frame');
+var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+if (frame) {
+var cs = getComputedStyle(d.body);
+var bg = cs.backgroundColor;
+if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+frame.style.backgroundImage = cs.backgroundImage;
+frame.style.backgroundSize = cs.backgroundSize;
+frame.style.backgroundRepeat = cs.backgroundRepeat;
+frame.style.backgroundPosition = cs.backgroundPosition;
+}
+root.classList.add('sl-black');
+}
+var C = W.SL_SCROLL || {};
+var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+if (canScroll) root.classList.add('sl-pending');
+function slides() {
+var scope = frame || d;
+var all = scope.querySelectorAll(C.slides || '.slide');
+if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+}
+function shown(el) {
+var s = getComputedStyle(el);
+if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+var r = el.getBoundingClientRect();
+return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+}
+function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+function presIndex() {
+var l = slides(), i;
+if (C.current) return clamp(C.current(), l.length);
+if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+return 0;
+}
+function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+function presGo(i) {
+if (C.go) return C.go(i);
+if (typeof W.showSlide === 'function') return W.showSlide(i);
+var n = slides().length, k;
+for (k = 0; k < n; k++) key('ArrowLeft', 37);
+for (k = 0; k < i; k++) key('ArrowRight', 39);
+}
+function mark(s, on) {
+if (act) s.classList.toggle(act, on);
+s.classList.toggle('sl-seen', on);
+}
+function reveal(k) {
+if (seen[k]) return;
+seen[k] = true;
+var s = list[k];
+var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+if (fn) {
+var els = [];
+list.forEach(function (el, j) {
+els.push(el);
+if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+});
+var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+var y = W.scrollY, url = location.href;
+var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+els.forEach(function (el, j) {
+if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+});
+if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+if (W.scrollY !== y) W.scrollTo(0, y);
+}
+mark(s, true);
+}
+function onIO(entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+});
+}
+function scrollCur() {
+var n = cells.length;
+if (!n) return 0;
+if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+var h = cells[0].getBoundingClientRect().height;
+var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+return c;
+}
+function toCell(i, smooth) {
+var c = cells[clamp(i, cells.length)];
+if (!c) return;
+var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+function enterScroll(i) {
+if (scrollOn || !canScroll) return;
+list = slides();
+if (!list.length) return;
+scrollOn = true;
+if (seen.length !== list.length) seen = list.map(function () { return false; });
+i = clamp(i, list.length);
+seen[i] = true;
+cells = list.map(function (s) {
+var c = d.createElement('div');
+c.className = 'sl-cell';
+if (cellBg) c.style.cssText = cellBg;
+s.parentNode.insertBefore(c, s);
+c.appendChild(s);
+return c;
+});
+root.classList.add('sl-scroll');
+list.forEach(function (s, k) { mark(s, seen[k]); });
+io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+cells.forEach(function (c) { io.observe(c); });
+toCell(i, false);
+cur = i;
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function leaveScroll() {
+if (!scrollOn) return;
+var i = scrollCur();
+io.disconnect();
+cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+cells = [];
+scrollOn = false;
+root.classList.remove('sl-scroll');
+list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+W.scrollTo(0, 0);
+presGo(i);
+moved = false;
+setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function scrollStep(dir) {
+var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+aim = clamp(base + dir, cells.length);
+aimAt = Date.now();
+toCell(aim, true);
+}
+function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+guard('keydown', function (e) {
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key;
+if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+e.stopImmediatePropagation();
+if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+});
+guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+W.addEventListener('keydown', function (e) {
+if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key, n = slides().length, t = e.target;
+if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+else if (k === 'PageUp' || k === ' ') step(-1);
+else if (k === 'Home') presGo(0);
+else if (k === 'End') presGo(n - 1);
+else return;
+e.preventDefault(); e.stopImmediatePropagation();
+show(); setTimeout(sync, 400);
+}, true);
+['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+});
+guard('click', function (e) {
+var t = e.target;
+if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+var go = t.closest('[data-go]');
+if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+});
+function sync() {
+var l = scrollOn ? list : slides(), c = 0;
+if (scrollOn) c = cur;
+else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+curEl.textContent = l.length ? c + 1 : 0;
+totalEl.textContent = l.length;
+prevBtn.disabled = c <= 0;
+nextBtn.disabled = c >= l.length - 1;
+}
+function step(dir) {
+if (scrollOn) { scrollStep(dir); return; }
+if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+setTimeout(sync, 60); setTimeout(sync, 400);
+}
+function toggleFs() {
+if (!hasFsApi) {
+if (!canScroll) return;
+if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+root.classList.toggle('sl-fake', fake);
+return;
+}
+if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+}
+function onFs() {
+if (isFs()) leaveScroll();
+else if (!fake) enterScroll(presIndex());
+}
+d.addEventListener('fullscreenchange', onFs);
+d.addEventListener('webkitfullscreenchange', onFs);
+W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+var timer = null;
+function show() {
+sync();
+bar.setAttribute('data-visible', '');
+clearTimeout(timer);
+timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+}
+prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+bar.addEventListener(t, function (e) { e.stopPropagation(); });
+});
+bar.addEventListener('mouseleave', show);
+d.addEventListener('mousemove', show, { passive: true });
+d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+d.addEventListener('keydown', function (e) {
+setTimeout(sync, 60); setTimeout(sync, 400);
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+if (e.key === 'f' || e.key === 'F') toggleFs();
+else if (e.key === 'Escape' && fake) toggleFs();
+});
+var ticking = 0;
+W.addEventListener('scroll', function () {
+if (!scrollOn || ticking) return;
+ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+}, { passive: true });
+W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+var pending = 0;
+function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+d.addEventListener('transitionend', later, true);
+W.addEventListener('load', sync);
+function start() {
+list = slides();
+act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+if (canScroll && !isFs()) {
+var fc = getComputedStyle(frame);
+cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+enterScroll(h ? h - 1 : presIndex());
+}
+root.classList.remove('sl-pending');
+sync();
+}
+if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 <script>
@@ -1275,9 +1290,9 @@ const DATA = {
   targetDoc: '2026-09',                 // 세그먼트 목표 배분표 확정 월
   segDef: '고객 연 매출 기준(대기업 5,000억 원 이상, 중견 500억~5,000억 원, 중소 500억 원 미만)',
   // 주말이 아닌 공휴일. 결정 기한, 배치일, 체결 예상일이 주말이나 이 날짜에 떨어지면 콘솔 경고
-  // 2027년 1분기: 신정 1월 1일, 설 연휴 2월 5일(금)~7일(일), 일요일과 겹친 설 연휴의 대체공휴일 2월 8일(월), 삼일절 3월 1일.
-  // 가정: 2027년 설날은 2월 6일(토)이고, 토요일과 겹친 설 연휴는 대체공휴일을 두지 않는다. 주말은 따로 검사하므로 평일만 적는다
-  holidays: ['2027-01-01', '2027-02-05', '2027-02-08', '2027-03-01'],
+  // 2027년 1분기: 신정 1월 1일, 설 연휴 2월 6일(토)~8일(월), 일요일과 겹친 설날의 대체공휴일 2월 9일(화), 삼일절 3월 1일.
+  // 2027년 설날은 2월 7일(일)이고, 토요일과 겹친 설 연휴는 대체공휴일을 두지 않는다. 주말은 따로 검사하므로 평일만 적는다
+  holidays: ['2027-01-01', '2027-02-08', '2027-02-09', '2027-03-01'],
   target: 140.0,               // 이번 분기 수주 목표(억 원)
   // 주별 수주(억 원). 합계가 분기 수주다
   weeks: [4.1, 5.3, 6.0, 7.2, 5.8, 6.4, 7.5, 6.9, 8.2, 9.0, 18.6, 20.4, 23.2],
@@ -1349,12 +1364,12 @@ const DATA = {
   // tm = 체결 시점을 검사할 DATA 키(a2, a3). 그 키의 enter(대상 거래가 stage 단계에 들어가는 날) + 남은 단계 소요일(cycle.cur)이 nextQ.cutoff를 넘으면 콘솔 경고
   asks: [
     { t: '승인', h: '{smbCust} 갱신 전담 3명 배치', d: '해지 금액의 {smbPct}%가 {smbCust}에서 발생함. {a1DeployW}부터 사내 전환 인력을 배치해 갱신 90일 전부터 접촉함',
-      big: '+{a1Eff}억 원', tag: '분기당 ARR, {a1From}부터', bl: '분기당 {smbName} 해지가 {a1Cut}% 준다고 가정함. {qNext} 수주 전망에는 넣지 않음', cost: '{a1Cost}억 원(분기당 대체 인력 인건비)', effArr: 'a1EffV', ref: ['s-arr'], due: '{a1Due}' },
+      big: '+{a1Eff}억 원', tag: '분기당 ARR, {a1From}부터', bl: '분기당 {smbName} 해지가 {a1Cut}% 감소한다고 가정함. {qNext} 수주 전망에는 넣지 않음', cost: '{a1Cost}억 원(분기당 대체 인력 인건비)', effArr: 'a1EffV', ref: ['s-arr'], due: '{a1Due}' },
     { t: '승인', h: '{keyCh} 수수료 {qNext} 한정 2%p 인상', d: '수수료율을 {partFee}%에서 {partFeeNew}%로 올림. 업사이드에 넣지 않은 {keyCh} 거래 {a2Amt}억 원 중 {a2Conv}%가 {a2EnterW}까지 {a2Stage}에 들어가면 {a2CloseW} 체결을 예상함',
-      big: '+{a2Eff}억 원', tag: '{qNext} 커밋 단계 추가', bl: '최대 전망도 같이 늘어남. 가중 기준 +{a2EffW}억 원({a2PPair} 체결률 차이)', cost: '{a2Cost}억 원({qNow} 실적 기준 추정)', effBk: 'a2EffV', tm: 'a2', ref: ['s-pipe', 's-chan'], due: '{a2Due}' },
+      big: '+{a2Eff}억 원', tag: '{qNext} 커밋 단계 추가', bl: '최대 전망도 함께 증가함. 가중 기준 +{a2EffW}억 원({a2PPair} 체결률 차이)', cost: '{a2Cost}억 원({qNow} 실적 기준 추정)', effBk: 'a2EffV', tm: 'a2', ref: ['s-pipe', 's-chan'], due: '{a2Due}' },
     { t: '참석', h: '업사이드 상위 3건 경영진 미팅', d: '상위 3건 고객사 미팅에 CEO 동행을 요청함. {a3EnterW}까지 {a3Stage}에 들어가면 {a3CloseW} 체결을 예상함(마감 {a3Slack}일 전)',
       big: '+{a3Eff}억 원', tag: '{qNext} 커밋 단계로 재분류', bl: '업사이드에서 옮겨 최대 전망은 그대로임. 가중 기준 +{a3EffW}억 원({a3Conv}% {a3Stage} 진입 가정)', cost: '없음(CEO 일정 3회)', effBk: 'a3EffV', inUp: true, tm: 'a3', ref: ['s-pipe', 's-deal'], due: '{a3Enter}' },
-    { t: '공유', h: '{a4RecheckW}에 {a4Topic} 여부 재판단', d: '영업 주기가 {cycCur}일이라 체결 마감까지 남은 {daysLeft}일 안에 새 기회가 체결까지 가기 어려움. 새로 만드는 기회는 {qAfter} 파이프라인 목표로 넘김',
+    { t: '공유', h: '{a4RecheckW}에 {a4Topic} 여부 재판단', d: '영업 주기가 {cycCur}일이라 체결 마감까지 남은 {daysLeft}일 안에 새 기회는 기한 안에 체결하기 어려움. 신규 기회는 {qAfter} 파이프라인 목표로 이월함',
       pre: '{gapPre}', big: '{bestRemainGap}억 원', bl: '{a4Bl}', ref: ['s-pipe', 's-cycle'], due: '-' }
   ],
   // A1: 분기당 비용(억 원), 중소 해지 감소 가정(%), 효과가 나는 분기(이번 분기 뒤 lag번째 분기), 배치일, 결정 기한. 기대 효과 = 이번 분기 중소 해지 × cut(분기당 ARR)
@@ -1675,9 +1690,9 @@ K.a4Bl = bkA.length ? `최대 전망 기준 격차임. ${K.bkIdsWa} 반영 시 �
 const decN = decs.length, bkN = bkA.length || decN, bestIdsJ = joinWa(bestA.map(askNo)), eqT = v => Math.abs(v - q.target) < 0.05;
 // 문형은 "{요청}을 반영한 최대 전망도(이) {분기} 목표보다 N억 원 부족함(많음)"으로 방향마다 같게 둔다. 건수는 수주 효과가 있는 요청 수(bkDecN)다
 K.fcHlC = eqT(best)
-  ? [`최대 전망이 ${K.qNext} 목표와 같아, 달성을 굳힐 결정 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표와 같아, 달성을 굳힐 요청 ${bkN}건을 상정함`]
+  ? [`최대 전망이 ${K.qNext} 목표와 같아, 달성을 확정할 결정 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표와 같아, 달성을 확정할 요청 ${bkN}건을 상정함`]
   : best > q.target
-  ? [`최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 많아, 달성을 굳힐 결정 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 많아, 달성을 굳힐 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표보다 많아, 달성을 굳힐 요청 ${bkN}건을 상정함`]
+  ? [`최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 많아, 달성을 확정할 결정 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 많아, 달성을 확정할 요청 ${bkN}건을 상정함`, `최대 전망이 ${K.qNext} 목표보다 많아, 달성을 확정할 요청 ${bkN}건을 상정함`]
   : !bestA.length
   ? [`결정 요청을 반영해도 최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 부족함`, `최대 전망이 ${K.qNext} 목표보다 ${K.bestGap}억 원 부족함`]
   : eqT(bestAfter)
@@ -1691,7 +1706,7 @@ const topSegCnt = {}; dl.slice(0, D.top).forEach(d => { topSegCnt[d.seg] = (topS
 const [topSeg, topSegN] = Object.entries(topSegCnt).sort((a, b) => b[1] - a[1])[0];
 const dealAsks = D.asks.filter(a => [].concat(a.ref).includes('s-deal')).map(askNo).join(', ');
 // 숫자 뒤 조사는 읽는 소리로 고른다(eul: "54.3%(15.2억 원)를"). 관리하는 대상(이 3건)을 밝혀 인과를 분명히 쓴다
-K.topImpl = `상위 ${D.top}건 중 ${topSegN}건이 ${topSeg} 거래임. 최대 거래 한 건이 분기 수주의 ${f(dl[0].v / bk * 100)}%를 차지해 실적을 좌우함.` + (dealAsks ? ` ${K.qNext} 업사이드도 상위 3건이 ${eul(`${K.upTop3Pct}%(${K.upTop3}억 원)`)} 차지하므로 이 3건을 ${dealAsks} 경영진 미팅으로 관리함` : '');
+K.topImpl = `상위 ${D.top}건 중 ${topSegN}건이 ${topSeg} 거래임. 최대 거래 한 건이 분기 수주의 ${f(dl[0].v / bk * 100)}%를 차지해 실적 변동 위험이 큼.` + (dealAsks ? ` ${K.qNext} 업사이드도 상위 3건이 ${eul(`${K.upTop3Pct}%(${K.upTop3}억 원)`)} 차지하므로 이 3건을 ${dealAsks} 경영진 미팅으로 관리함` : '');
 // 05장 주: 업사이드가 있는 단계의 구성(업사이드, 그 상위 3건, 업사이드 밖 A2 대상 거래)
 K.upNote = upStage ? `${q.upside.from} 단계 ${f(upStage.amt)}에는 업사이드 ${q.upside.c}건 ${f(q.upside.amt)}(상위 3건 ${K.upTop3})` + (D.a2 ? `${hasJong(K.upTop3) ? '과' : '와'} 업사이드 밖 ${K.keyCh} 거래 ${K.upPartner}${hasJong(K.upPartner) ? '이' : '가'} 있음.` : `${hasJong(K.upTop3) ? '이' : '가'} 있음.`) : '';
 // 입력 검산: A2 대상(업사이드 밖 제안 단계 거래)과 업사이드의 합은 제안 단계 금액 이내여야 한다
@@ -1925,11 +1940,11 @@ function placeLabels(items, maxW, rows, pad = 12, off = 8, obst = []) {
   // 대사 표
   let h = `<div class="ctitle"><span>세그먼트 차이의 합계</span><span class="u">실적 − 목표</span></div>`;
   segs.forEach(g => { h += `<div class="row"><span>${g.n}</span><span>${sg(g.a - g.t)}</span></div>`; });
-  // 방향을 데이터로 고른다: 미달 분기는 순 미달과 "일부를 상쇄함", 초과 분기는 순 초과와 "모두 메움"
+  // 방향을 데이터로 고른다: 미달 분기는 순 미달과 "일부를 상쇄함", 초과 분기는 순 초과와 "모두 상쇄함"
   // 모든 세그먼트가 목표에 못 미치면 미달 합계와 분기 순 미달이 같은 값이므로 합계 행을 빼고 순 미달 행에 이중선을 긋는다
   const allUnder = under.length === segs.length;
   if (under.length && !allUnder) h += `<div class="row sub"><span>${K.underNames} 합계</span><span class="dbl">${MINUS}${K.underSum}</span></div>`;
-  if (under.length && over.length) h += `<p class="note">${over.map(s => s.n).join(', ')} 초과 +${K.overSum}억 원이 ${bk < D.target ? '부족분 일부를 상쇄함' : '부족분을 모두 메움'}</p>`;
+  if (under.length && over.length) h += `<p class="note">${over.map(s => s.n).join(', ')} 초과 +${K.overSum}억 원이 ${bk < D.target ? '부족분 일부를 상쇄함' : '부족분을 모두 상쇄함'}</p>`;
   // 순차이가 0.05억 원 미만이면 "분기 순 초과 0.0" 대신 "목표와 같음"
   const netEq = Math.abs(bk - D.target) < 0.05;
   h += `<div class="row tot"><span>분기 순 ${netEq ? '차이' : bk < D.target ? '미달' : '초과'}</span><span${under.length && !allUnder ? '' : ' class="dbl"'}>${netEq ? '목표와 같음' : K.bkGap}</span></div>`;

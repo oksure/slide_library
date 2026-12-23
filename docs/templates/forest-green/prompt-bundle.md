@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `브랜드 전략 제안(Grove)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `브랜드 전략 제안(Grove)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -11,10 +11,15 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -30,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -130,7 +135,7 @@
 
 1. 나이테 진행 표시. 두 크기가 있다.
    - 문서 머리 가운데 `.prog`: 장 이름 셋 앞에 15px 고리 `<i></i>`를 단다. 지금 장 `span.on`은 빨강 고리 안에 빨강 점이 찬다. 지난 장 `span.done`은 고리가 녹회색으로 찬다. 아직 안 온 장은 빈 고리다. 요약 장은 셋 다 빈 고리다.
-   - 장 구분 장 오른쪽 `.rings`: 지름 272px SVG 나이테다. 고리는 안쪽부터 I(반지름 56), II(92), III(128)이다. 나무가 안에서 밖으로 자라듯 장이 진행될수록 바깥 고리로 옮겨 간다. 현재 장 고리는 빨강 9px, 지난 장은 크림(`#a8a796`) 6px, 남은 장은 `#4a5f4b` 3px이다. 각 고리 위쪽에 로마 숫자 라벨을 달고, 지금 장 라벨만 18px 빨강(`#e07a6f`, 굵기 800)으로 고리 위에 얹는다. 가운데에는 15px 범례 두 줄 "빨간 고리 / = 지금 장"을 둔다. 숫자 지표를 넣지 않는다. 같은 숫자가 표지, 요약, 장 구분에 되풀이되면 덱이 숫자 반복으로 읽힌다. 옆 목록 `.ring-list`는 장 셋의 이름과 다루는 내용이다.
+   - 장 구분 장 오른쪽 `.rings`: 지름 272px SVG 나이테다. 고리는 안쪽부터 I(반지름 56), II(92), III(128)이다. 나무가 안에서 밖으로 자라듯 장이 진행될수록 바깥 고리로 옮겨 간다. 현재 장 고리는 빨강 9px, 지난 장은 크림(`#a8a796`) 6px, 남은 장은 `#4a5f4b` 3px이다. 각 고리 위쪽에 로마 숫자 라벨을 달고, 지금 장 라벨만 18px 빨강(`#e07a6f`, 굵기 800)으로 고리 위에 얹는다. 가운데에는 15px 범례 두 줄 "빨간 고리 / = 현재 장"을 둔다. 숫자 지표를 넣지 않는다. 같은 숫자가 표지, 요약, 장 구분에 되풀이되면 덱이 숫자 반복으로 읽힌다. 옆 목록 `.ring-list`는 장 셋의 이름과 다루는 내용이다.
 2. 빨간 줄기 괘선. 콘텐츠 장 왼쪽 여백, 헤드라인 높이에 폭 4px, 높이 6cqh의 빨강 세로 괘선이 선다(`.slide.has-hd::after`). 표지 제목, 장 구분 제목, 인용문, 마무리 제목에는 같은 줄기를 6px 왼쪽 괘선으로 두른다(`.cover-title`, `.chap-main`, `.quote-wrap`, `.end-main .h1`).
 3. 현장 노트 꼬리말 `.slide-foot`: 왼쪽 `.fn`(12px)에 출처와 주를 `<i>` 단위로 나란히 적고, 오른쪽 `.docno`(15px)에 "자문사 · <b>노트 번호</b>"를 적는다. 노트 번호(견본 `GP-2612`)는 표지 문서 정보, 장 구분 띠, 인용 장, 마무리에 똑같이 나온다.
 4. 표지의 결정 요청 상자 `.ask`와 숫자 띠 `.cover-strip`: 표지에서 요청 숫자 셋과 진단 숫자 넷을 먼저 보인다. 장 구분 장 아래에는 한 칸짜리 띠 `.chap-strip`이 붙는다. 큰 수치 하나와 "이 장의 질문: ..." 한 줄, 오른쪽 노트 번호다. 수치는 다른 장의 헤드라인 숫자를 되풀이하지 않는다.
@@ -151,7 +156,7 @@
 |---|---|---|---|---|
 | 1 | 표지 | `.slide--cover` | 녹색 | 줄기 괘선 제목 `.cover-title`, 대외비 도장 `.stamp`, 결정 요청 상자 `.ask`(숫자 3개), 진단 숫자 띠 `.cover-strip`(4칸), 문서 정보 4칸 `.cover-meta` |
 | 2 | 요약 | `.two.sum` `.concl` `.scqa` | 크림 | 왼쪽 녹색 결론 상자(결론 문장, 재구매율 경로 막대 `.rpath` 4행, 예산 배분 띠 `.split` 2행, 근거 숫자 3개 `.sum-kpi`. 목표 막대는 빨강 반투명과 점선) + 오른쪽 상황, 문제, 원인, 제안, 요청 5행 `.scqa`(요청 행만 보조 면) |
-| 3 | 장 구분 | `.slide--chapter` | 녹색 | 큰 장 번호 `.chap-no`, 장 제목, 나이테 `.rings`(지금 장 고리와 그 라벨만 빨강, 가운데 범례 "빨간 고리 = 지금 장")와 장 목록, 한 칸 띠 `.chap-strip`(수치 하나와 이 장의 질문) |
+| 3 | 장 구분 | `.slide--chapter` | 녹색 | 큰 장 번호 `.chap-no`, 장 제목, 나이테 `.rings`(지금 장 고리와 그 라벨만 빨강, 가운데 범례 "빨간 고리 = 현재 장")와 장 목록, 한 칸 띠 `.chap-strip`(수치 하나와 이 장의 질문) |
 | 4 | 이중 축 막대와 선 | `.two` `.chart` `.side` | 녹색 | 왼쪽 축 막대(광고비), 오른쪽 축 선(광고비 1원당 매출), x축 아래 매출 한 줄 + 오른쪽 곁 패널 3항목 |
 | 5 | 표 안 막대 | `.tbl.chan` `.inbar` `.callouts` | 크림 | 경로 5개 × 지표 4개 표, 신규 고객과 재구매율 두 열에 셀 안 막대, 강조 행 `tr.hi`(빨강 왼쪽 줄기), 평균 행 `tr.tot` + 아래 요점 3칸 |
 | 6 | 나비 막대 | `.bf` | 녹색 | 가운데 지표 이름과 배수, 왼쪽 비교 대상(녹색), 오른쪽 제안 대상(빨강) 6행. 마지막 행(결론 지표, `.bf-row.peak`)은 보조 면, 빨강 윗선, 큰 배수(38px)로 진단의 절정을 만든다 |
@@ -224,7 +229,7 @@
 - 나쁜 예: "광고 효율 분석"(명사구), "매출은 24% 느는 데 그침"(종결 위반), "중심을 크루로 옮김"(종결 위반).
 - 강조는 `<em>` 하나다. 결론의 핵심 숫자나 단어를 감싼다.
 - 실측 폭: 견본 헤드라인 11개는 공백 뺀 17~24자이고 폭은 740~975px이다. 글자당 약 42px이다. 쓸 수 있는 폭은 1,360px이므로 공백 뺀 28자를 상한으로 잡는다. 넘으면 기간, 단위, 수식어를 서브타이틀로 옮긴다. 글자 크기를 줄여 맞추지 않는다.
-- 장 구분 제목과 마무리 제목도 같은 종결 규칙을 따른다. 표지 제목 `.display`만 주제를 담은 명사구(예: "광고에서 크루 중심으로")로 쓸 수 있다.
+- 장 구분 제목과 마무리 제목도 같은 종결 규칙을 따른다. 표지 제목 `.display`만 주제를 담은 명사구(예: "크루 중심 운영 전환")로 쓸 수 있다.
 
 ### 4.2 서브타이틀
 
@@ -258,8 +263,8 @@
 
 - 표지: 위에 자문사와 보고처, 오른쪽 도장. 가운데에 kicker(안건과 요청 종류), `.display` 제목 두 줄(바꿀 방향 한 단어만 `<em>`), 리드 두 문장(문제와 요청). 오른쪽에 결정 요청 상자(요청 금액, 목표, 효과). 리드 안에서 핵심어(견본의 "크루")의 뜻을 괄호로 한 번 풀어 쓴다. 아래에 진단 숫자 띠 4칸과 문서 정보 4칸(노트 번호, 보고 대상과 날짜, 보고자, 기준 시점).
 - 장 구분: 위 머리 줄, 왼쪽 줄기 괘선 안에 큰 장 번호(`01`), `h1` 제목 두 줄, 리드 한 문장(이 장에서 무엇을 보는지). 오른쪽 나이테와 장 목록. 아래 한 칸 띠(수치 하나와 "이 장의 질문")와 노트 번호.
-- 인용: 실제 인터뷰나 조사 답변을 들은 말 그대로 적는다("계절마다 와요."). 인용문은 `~함`, `~임` 종결 규칙의 예외다. 화자와 시점, 같은 조사의 응답 분포, 근거 수치 2칸, 출처를 싣는다. 근거 수치는 다른 장의 핵심 숫자와 같은 값이 겹쳐 보이지 않게 쓴다.
-- 마무리: kicker(두 회사), `h1` 결정 요청 한 문장(견본 "12월 19일, 크루 운영 예산 40억 원 승인을 요청함". 승인 전 일을 확정처럼 쓰지 않는다), 그 아래 `.end-sub`에 "승인 시" 조건을 붙인 착수 일정 한 줄, 결정 카드 3장(번호와 분야, 큰 수치나 짧은 명사, 설명, 근거 한 줄), 다음 단계 4개(날짜와 행동), 담당자와 버전. 연락처는 사용자가 준 것만 쓴다.
+- 인용: 실제 인터뷰나 조사 답변을 뜻을 바꾸지 않고 `~습니다` 높임말로 정리해 적는다("크루 고객은 계절마다 옵니다."). `~해요`체와 구어는 쓰지 않는다. 인용문은 `~함`, `~임` 종결 규칙의 예외다. 화자와 시점, 같은 조사의 응답 분포, 근거 수치 2칸, 출처를 싣는다. 근거 수치는 다른 장의 핵심 숫자와 같은 값이 겹쳐 보이지 않게 쓴다.
+- 마무리: kicker(두 회사), `h1` 결정 요청 한 문장(견본 "12월 18일, 크루 운영 예산 40억 원 승인을 요청함". 승인 전 일을 확정처럼 쓰지 않는다), 그 아래 `.end-sub`에 "승인 시" 조건을 붙인 착수 일정 한 줄, 결정 카드 3장(번호와 분야, 큰 수치나 짧은 명사, 설명, 근거 한 줄), 다음 단계 4개(날짜와 행동), 담당자와 버전. 연락처는 사용자가 준 것만 쓴다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -280,13 +285,13 @@
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 한 문장 안에서 주어가 바뀌면 문장을 둘로 나눈다. 주어와 술어 사이가 너무 멀면 끊는다.
   - 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람 또는 행위 주어로 다시 쓴다 ("이 데이터를 보면 ~다").
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현(예: "기존의 종전 방식") 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 템플릿의 본문(헤드라인 밖)은 명사형 `~ㅁ` 종결(머묾, 맡음, 받음, 있음)도 허용한다. 단 §4.1 나쁜 예 단어(`~그침`, `~옮김`, `~됨`)는 본문에서도 쓰지 않는다. 인용문은 들은 말 그대로 적으므로 이 규칙의 예외다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 템플릿의 본문(헤드라인 밖)은 명사형 `~ㅁ` 종결(머묾, 맡음, 받음, 있음)도 허용한다. 단 §4.1 나쁜 예 단어(`~그침`, `~옮김`, `~됨`)는 본문에서도 쓰지 않는다. 직접 인용, 편지, 사과, 감사 인사는 `~습니다` 높임말로 쓰며 이 규칙의 예외다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
 
 #### 4.7.1 반복 결함 차단 규칙
 
 아래 아홉 가지는 이 라이브러리의 슬라이드 카피에서 실제로 반복해서 나온 자리다. 출력 전에 하나씩 확인한다.
 
-1. 라벨에 종결어미를 붙이지 않는다. (이 템플릿 보충: 인용 장의 인용문은 들은 말 그대로 적으며 종결 규칙의 예외다.) 종결 체 통일은 본문 문장에만 적용한다. 라벨, 캡션, 스펙 항목, 목차·인덱스의 항목 제목, 축 이름, 범례, 출처 라인은 명사구로 끝낸다. "연락처임", "4개 부문 재무 성과, 정규화 지수임"는 라벨이 문장 흉내를 낸 자리다. 반대로 다음 세 자리는 라벨이 아니므로 종결어미를 그대로 쓴다. 첫째, 헤드라인과 디스플레이, 표지·챕터·마무리 타이틀, 카드·컬럼 제목이다(종결 형식은 각 템플릿 §4.1을 따른다). 둘째, 여백에 적는 손글씨·메모 한 줄(pin-note, scribble, handwritten 계열)과 안내·체크리스트 문장이다. 셋째, 각 템플릿 §4가 본문 문장으로 규정한 슬롯이다(통계 카드 설명, 부제, 코멘트, 로그 설명 등). 클래스 이름이 label이나 caption이어도 §4가 문장으로 규정했으면 본문이고, 모노 대문자로 조판돼도 §4가 라벨로 규정했으면 명사구다. 판단은 슬롯 규정을 먼저 보고, 규정이 없을 때만 발표자가 소리 내어 읽는 자리인지로 가른다.
+1. 라벨에 종결어미를 붙이지 않는다. (이 템플릿 보충: 인용 장의 인용문은 `~습니다` 높임말로 적으며 종결 규칙의 예외다.) 종결 체 통일은 본문 문장에만 적용한다. 라벨, 캡션, 스펙 항목, 목차·인덱스의 항목 제목, 축 이름, 범례, 출처 라인은 명사구로 끝낸다. "연락처임", "4개 부문 재무 성과, 정규화 지수임"는 라벨이 문장 흉내를 낸 자리다. 반대로 다음 세 자리는 라벨이 아니므로 종결어미를 그대로 쓴다. 첫째, 헤드라인과 디스플레이, 표지·챕터·마무리 타이틀, 카드·컬럼 제목이다(종결 형식은 각 템플릿 §4.1을 따른다). 둘째, 여백에 적는 손글씨·메모 한 줄(pin-note, scribble, handwritten 계열)과 안내·체크리스트 문장이다. 셋째, 각 템플릿 §4가 본문 문장으로 규정한 슬롯이다(통계 카드 설명, 부제, 코멘트, 로그 설명 등). 클래스 이름이 label이나 caption이어도 §4가 문장으로 규정했으면 본문이고, 모노 대문자로 조판돼도 §4가 라벨로 규정했으면 명사구다. 판단은 슬롯 규정을 먼저 보고, 규정이 없을 때만 발표자가 소리 내어 읽는 자리인지로 가른다.
 2. 조사 없이 이어지는 명사는 3개까지. 이 규칙은 본문 문장에 적용한다. 넘으면 절로 풀어 쓰거나 문장을 둘로 나눈다. "파트너와 채널, 사용자 10배 성장을 품질 저하 없이 감당할 운영 역량"처럼 명사를 쌓으면 주술 호응이 무너지고 한 호흡에 읽히지 않는다. 디스플레이 헤드라인, 표지 타이틀, 라벨·스펙 항목·축 이름은 명사 조립이 정상 형식이므로 절로 풀지 않는다. 길어지면 가운뎃점, 괄호, 줄바꿈으로 끊는다.
 3. 사람이 하는 동사에는 사람이나 조직이 주어로 온다. 찾다, 만들다, 이끌다, 키우다, 예측하다, 잡아내다 앞에 지표, 시스템, 분석, 데이터, 플랫폼 같은 도구 명사를 주어로 세우지 않는다. "고급 분석이 패턴을 찾아내고 이상 징후를 잡아냄"가 아니라 "고급 분석으로 패턴과 이상 징후를 찾음". 적용 대상은 도구 명사가 주어로 온 자리다. 수치나 사실이 무엇을 드러냈다는 관찰 서술, 그리고 `template.json`의 tone이 literary인 템플릿에서 계절·시간·빛을 주어로 세우는 의인화는 대상이 아니다.
 4. 덱을 닫기 전에 고유명사, 호수, 분기, 개수, 날짜를 전 슬라이드에서 뽑아 한 표로 대조한다. 같은 대상은 한 이름, 같은 숫자는 한 표기만 쓴다. 표 라벨은 "전체 10개"인데 본문이 8행이거나, 한 호를 Vol과 이슈와 제1장으로 함께 부르거나, 스펙란은 월간인데 본문은 연 4회인 자리가 실제로 나왔다. 이건 문장 교정으로 잡히지 않고 전수 대조가 필요하다.
@@ -302,7 +307,7 @@
 - 숫자와 단위는 한 줄에 둔다. `억 원`, `만 원`, `만 명`은 `억&nbsp;원`, `만&nbsp;원`, `만&nbsp;명`처럼 nbsp로 묶는다. 줄 끝에서 "40억"과 "원"이 갈라지면 실패다. SVG 글자는 줄바꿈이 없으므로 일반 공백을 써도 된다.
 - `%`, `%p`, `배`, `개`, `명`, `회`는 숫자에 붙여 쓴다. 증감에는 `+`, `-` 부호를 붙인다(`+24%`, `-41%`, `-0.9만`).
 - 금액은 "억 원", "만 원", "만 명"까지 적는다(`60억 원에서 126억 원`, `광고 86억 원`). 머리에 단위를 밝힌 표와 차트(`(억 원)`)만 숫자만 쓴다.
-- 같은 지표는 덱 전체에서 같은 단위와 같은 값으로 쓴다. 견본에서 여러 장에 나오는 값은 광고비 126억 원(2023년 60억 원), 매출 1,488억 원(2023년 1,200억 원), 1년 재구매율 24%와 목표 26.7%(2027년), 27.6%(2028년), 크루 소개 재구매율 41%와 광고 유입 18%, 3년 공헌이익 26.5만 원과 3.0만 원(8.8배, 시범 단가 기준. 계획 단가 11.9만 원으로는 5.9배), 확보 비용 3.1만 원(2026년 시범 단가)과 9.4만 원, 2027년 계획 단가 11.9만 원, 재배치 40억 원과 광고 86억 원, 크루 30개와 120개, 리더 360명(직원 120명, 고객 240명), 집결지 18곳, 집결 연 1,404회, 크루 소개 신규 1.2만 명과 3.4만 명, 신규 고객 20.0만 명과 17.7만 명, 2028년 순효과 44억 원(늘어난 재구매 고객 2.162만 명 × 24만 원 - 7.4억 원 = 44.5, 공헌이익 18억 원), 2027년 순효과 30억 원(1.559만 명 × 24만 원 - 7.4억 원 = 30.0, 공헌이익 12억 원), 1%p당 약 14억 원, 2028년 운영비 약 45억 원, 집결지 설치비 곳당 2,000만 원과 운영비 곳당 연 4,000만 원, 크루 예산 누적 집행 5.9, 14.1, 24.8, 36.0억 원과 6월 말 효과 판정 하방 28.2억 원(환원 7.8억 원)과 R6일 때 2027년 매출 약 -31억 원, 공헌이익 약 -12억 원, 시범 단가 약 229만 원과 계획 단가 750만 원(3.3배), 모형 안 위험 합계 48억 원, R6 52억 원, 기대 손실 25억 원과 기대 순효과 19억 원, 12월 19일과 1월 13일이다. 덱을 닫기 전에 전수 대조한다(§4.7.1-4).
+- 같은 지표는 덱 전체에서 같은 단위와 같은 값으로 쓴다. 견본에서 여러 장에 나오는 값은 광고비 126억 원(2023년 60억 원), 매출 1,488억 원(2023년 1,200억 원), 1년 재구매율 24%와 목표 26.7%(2027년), 27.6%(2028년), 크루 소개 재구매율 41%와 광고 유입 18%, 3년 공헌이익 26.5만 원과 3.0만 원(8.8배, 시범 단가 기준. 계획 단가 11.9만 원으로는 5.9배), 확보 비용 3.1만 원(2026년 시범 단가)과 9.4만 원, 2027년 계획 단가 11.9만 원, 재배치 40억 원과 광고 86억 원, 크루 30개와 120개, 리더 360명(직원 120명, 고객 240명), 집결지 18곳, 집결 연 1,404회, 크루 소개 신규 1.2만 명과 3.4만 명, 신규 고객 20.0만 명과 17.7만 명, 2028년 순효과 44억 원(늘어난 재구매 고객 2.162만 명 × 24만 원 - 7.4억 원 = 44.5, 공헌이익 18억 원), 2027년 순효과 30억 원(1.559만 명 × 24만 원 - 7.4억 원 = 30.0, 공헌이익 12억 원), 1%p당 약 14억 원, 2028년 운영비 약 45억 원, 집결지 설치비 곳당 2,000만 원과 운영비 곳당 연 4,000만 원, 크루 예산 누적 집행 5.9, 14.1, 24.8, 36.0억 원과 6월 말 효과 판정 하방 28.2억 원(환원 7.8억 원)과 R6일 때 2027년 매출 약 -31억 원, 공헌이익 약 -12억 원, 시범 단가 약 229만 원과 계획 단가 750만 원(3.3배), 모형 안 위험 합계 48억 원, R6 52억 원, 기대 손실 25억 원과 기대 순효과 19억 원, 12월 18일과 1월 13일이다. 덱을 닫기 전에 전수 대조한다(§4.7.1-4).
 - 지표의 정의는 처음 나오는 장의 주에 못 박는다. 견본은 1년 재구매율(그해 구매 고객 중 12개월 안에 다시 산 비율, 경로별 값은 첫 구매 고객 기준), 90일 재구매율(분기 관문용, 첫 구매 고객 기준, 1년 값은 90일 값의 약 1.5배)을 정의한다. 관문 하나에는 한 기준만 쓴다. 첫 구매 고객 기준 관문(90일 17%, 1년 25% 상당)을 전체 고객 목표(26.7%)에 바로 잇지 않고, 전체 고객 값은 따로 집계한다고 주에 적는다. 관문은 그 분기 말에 실제로 잴 수 있는 값이어야 한다. 90일 재구매율은 첫 구매 뒤 90일 창이 닫혀야 재므로 앞 분기 첫 구매 고객으로 잰다(1월 착수분은 6월 말이 첫 판정). 하방은 효과를 처음 판정할 수 있는 시점 기준으로 적는다. 이미 끝난 시범 결과를 관문으로 두지 않는다.
 - 효과를 적을 때는 하방을 같은 덱에 함께 둔다. 견본은 1장 결정 요청 상자와 2장 요청 행에 "2028년 약 45억 원은 2027년 4분기 관문 뒤 별도 승인", 14장에 분기별 누적 집행과 관문 미달 시 환원 규칙, 16장에 모형 안 위험과 모형이 틀릴 때(선택 효과)를 나눈 합계와 가능성 가중 기대값, 17장에 목표와 기대값을 함께 쓴 손익 줄과 현행 대비 손익을 쓴 하방 줄을 둔다. 하방은 집행액만 쓰지 않고 현행 대비 매출과 공헌이익으로도 적으며, "멈춰"는 "확대를 멈춰"로 쓴다. 새 가정에는 "가정"이라고 밝히고 산정 근거를 단다. 다음 해 효과에는 "재배치 시"를 붙인다. 매출 효과 옆에는 공헌이익 환산(매출 × 40%)을 괄호로 붙이고, 광고 총액을 유지한 재배치라 현행 대비 순증이라는 점을 15px 이상으로 밝힌다.
 - 배수나 증가의 원인을 적을 때는 계산의 출처를 쓴다. 견본의 크루 소개 신규 2.8배는 크루 가동량 336 ÷ 120에서 나왔으므로 화면에는 "운영 크루가 늘어 2026년의 2.8배가 됨"으로 풀어 적고 336은 주석에 둔다. 집단 이름은 덱 전체에서 같게 쓴다(광고 유입은 SNS와 검색, 할인 행사까지 묶을 때는 "광고와 할인 유입").
@@ -383,7 +388,7 @@
 - 고객사, 자문사, 노트 번호, 회의명, 날짜, 보고자
 - 장 이름과 장 수(문서 머리의 진행 표시, 나이테, 장 목록을 함께 고친다)
 - 차트의 값과 좌표(주석의 공식을 함께 고친다)
-- 찾아 바꿀 문자열: `솔길`(고객 브랜드), `그로브 파트너스`(자문사), `브랜드전략팀`(부서), `윤서진`(보고자), `GP-2612`(노트 번호), `솔길 경영회의 · 2026.12 · 대외비`(문서 머리 오른쪽), `12월 19일`(결정 회의), `1월 13일`(착수일), `I 진단`, `II 제안`, `III 실행`(진행 표시와 장 목록), `성수`, `판교`, `광안`(시범 매장), `크루`(제안의 핵심 단어)
+- 찾아 바꿀 문자열: `솔길`(고객 브랜드), `그로브 파트너스`(자문사), `브랜드전략팀`(부서), `윤서진`(보고자), `GP-2612`(노트 번호), `솔길 경영회의 · 2026.12 · 대외비`(문서 머리 오른쪽), `12월 18일`(결정 회의), `1월 13일`(착수일), `I 진단`, `II 제안`, `III 실행`(진행 표시와 장 목록), `성수`, `판교`, `광안`(시범 매장), `크루`(제안의 핵심 단어)
 
 ### 5.3 추가 가능
 
@@ -496,7 +501,7 @@ PPTX 모드에서는 다음을 더 본다.
 - 색은 §2.1의 hex를 `RGBColor`로 그대로 옮긴다. 녹색 `192B1B`, 보조 `213824`, 깊은 면 `122014`, 크림 `E8E4D6`, 크림 보조 `DCD7C6`, 글자 `D4CFBF`, 보조 글자 `A8A796`, 크림 위 글자 `192B1B`, 크림 위 보조 글자 `4D584A`, 빨강 `C8524A`, 밝은 빨강 `E07A6F`, 빨강 잉크 `A83A31`, 구분선 `355038`, `C4BFAC`, 차트 녹색 `2C4A30`, `44684A`, `7A9A78`, `B3C4A6`이다.
 - 글꼴은 모두 `Pretendard`다. 굵기는 표지 ExtraBold, 제목 Bold, 라벨 SemiBold, 본문 Regular로 옮긴다.
 - `run.font.name`만으로는 한국어 글꼴이 잡히지 않을 수 있다. `<a:latin typeface="Pretendard"/>`와 `<a:ea typeface="Pretendard"/>`를 함께 적는 도우미 함수를 쓴다.
-- 크기는 §2.2 표의 px에 0.6을 곱한 pt로 옮긴다. 표지 61pt, 헤드라인 29pt, 서브타이틀 14pt, 본문 11pt, 라벨 9pt, 출처 7pt이다.
+- 크기는 §2.2 표의 px(1600px 화면 기준)에 0.6을 곱한 pt로 옮긴다. 표지 61pt, 헤드라인 29pt, 서브타이틀 14pt, 본문 11pt, 라벨 9pt, 출처 7pt이다.
 
 ### 10.3 장식 매핑
 
@@ -1078,29 +1083,49 @@ PPTX 모드에서는 다음을 더 본다.
       }
     </style>
   <style id="sl-169">
-  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
-     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
-  html, body { height: 100%; }
-  .sl-frame {
-    position: fixed; inset: 0; margin: auto;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    container-type: size;
-    contain: layout;
-    overflow: hidden;
-  }
-  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
-  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
-  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
-  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
-  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
-  @page { size: 1600px 900px; margin: 0; }
-  @media print {
-    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
-  }
+html, body { height: 100%; }
+.sl-frame {
+position: fixed; inset: 0; margin: auto;
+width: min(100vw, calc(100vh * 16 / 9));
+height: min(100vh, calc(100vw * 9 / 16));
+container-type: size;
+contain: layout;
+overflow: hidden;
+}
+html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+@media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+.sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+}
 </style>
+<style id="sl-fit">
+@media screen {
+html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+}
+</style>
+<script id="sl-fit-js">
+(function () {
+var root = document.documentElement;
+function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+function fit() {
+var w = root.clientWidth || innerWidth, h = innerHeight;
+var k = Math.min(w / 1600, h / 900);
+var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+}
+fit();
+addEventListener('resize', fit);
+})();
+</script>
 </head>
 
   <body>
@@ -1114,8 +1139,8 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <div class="cover-main">
           <div class="cover-title">
-            <span class="kicker" data-anim="fade-in" data-delay="1">2027 브랜드 운영 전환안 · 예산 승인 요청</span>
-            <h1 class="display" data-anim="fade-up" data-delay="2">광고에서<br /><em>크루</em> 중심으로</h1>
+            <span class="kicker" data-anim="fade-in" data-delay="1">2027 브랜드 전략 제안 · 예산 승인 요청</span>
+            <h1 class="display" data-anim="fade-up" data-delay="2"><em>크루</em> 중심<br />운영 전환</h1>
             <p class="lead" data-anim="fade-up" data-delay="3">광고비가 3년 새 2.1배로 늘었지만 1년 재구매율은 24%에 머묾. 광고비 126억&nbsp;원 가운데 40억&nbsp;원을 크루(매장을 거점으로 함께 걷고 달리는 고객 모임) 운영으로 옮기는 안의 승인을 요청함.</p>
           </div>
           <div class="ask" data-anim="fade-up" data-delay="4">
@@ -1128,13 +1153,13 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <div class="cover-strip" data-anim="fade-in" data-delay="4">
           <div><b>2.1배</b><span>광고비 증가(2023~2026년)</span></div>
-          <div><b>24%</b><span>1년 재구매율, 3년째 제자리</span></div>
+          <div><b>24%</b><span>1년 재구매율, 3년째 정체</span></div>
           <div><b><em>41</em>%</b><span>크루 소개 고객의 1년 재구매율(광고 유입 18%)</span></div>
           <div><b><em>8.8</em>배</b><span>크루 고객 1명의 3년 공헌이익(시범 단가 기준)</span></div>
         </div>
         <dl class="cover-meta" data-anim="fade-in" data-delay="5">
           <div><dt>노트 번호</dt><dd>GP-2612</dd></div>
-          <div><dt>보고 대상</dt><dd>솔길 경영회의(12월 19일)</dd></div>
+          <div><dt>보고 대상</dt><dd>솔길 경영회의(12월 18일)</dd></div>
           <div><dt>보고자</dt><dd>그로브 파트너스 윤서진</dd></div>
           <div><dt>기준 시점</dt><dd>2026년 10월 CRM 집계</dd></div>
         </dl>
@@ -1155,7 +1180,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="two sum">
             <div class="concl" data-anim="fade-up" data-delay="2">
               <span class="kicker">결론</span>
-              <p class="h3">광고는 고객을 데려오지만 붙잡지 못함. <em>40억&nbsp;원</em>을 크루로 옮기고 2028년에도 재배치하면 재구매율 27.6%, 연 매출 44억&nbsp;원 순증이 가능함.</p>
+              <p class="h3">광고 유입 고객의 재구매율은 18%에 머묾. <em>40억&nbsp;원</em>을 크루로 옮기고 2028년에도 재배치하면 재구매율 27.6%, 연 매출 44억&nbsp;원 순증이 가능함.</p>
               <!-- 재구매율 경로 막대. 폭(cqw) = 재구매율(%) × 0.6. 23 = 13.8, 24 = 14.4, 26.7 = 16.02, 27.6 = 16.56. 목표(아직 일어나지 않은 값)는 빨강 반투명과 점선 -->
               <div class="rpath">
                 <div><span>2023년</span><p><i style="width: 13.8cqw"></i><b>23%</b></p></div>
@@ -1178,11 +1203,11 @@ PPTX 모드에서는 다음을 더 본다.
               </div>
             </div>
             <div class="scqa" data-anim="fade-up" data-delay="3">
-              <div class="scqa-row"><b>상황</b><div><h4>광고비 3년 새 60억&nbsp;원에서 126억&nbsp;원으로 2.1배</h4><p>같은 기간 매출은 1,200억&nbsp;원에서 1,488억&nbsp;원으로 24% 늘어난 데 머묾</p></div></div>
+              <div class="scqa-row"><b>상황</b><div><h4>광고비 3년 새 60억&nbsp;원에서 126억&nbsp;원으로 2.1배</h4><p>같은 기간 매출은 1,200억&nbsp;원에서 1,488억&nbsp;원으로 24% 증가하는 데 머묾</p></div></div>
               <div class="scqa-row"><b>문제</b><div><h4>광고비 1원당 매출 20.0원에서 11.8원으로 41% 감소</h4><p>1년 재구매율은 2023년 23% 이후 3년째 24% 안팎에 머묾</p></div></div>
               <div class="scqa-row"><b>원인</b><div><h4>신규 20만&nbsp;명 중 10.9만&nbsp;명이 광고 유입, 재구매율 18%</h4><p>크루 소개 고객은 재구매율 41%, 3년 공헌이익은 광고 고객의 8.8배(시범 단가 기준)</p></div></div>
-              <div class="scqa-row"><b>제안</b><div><h4>2027년 광고 86억&nbsp;원, 크루 운영 40억&nbsp;원으로 나눔</h4><p>크루 30개에서 120개로, 매장 18곳을 주말 오전 집결지로, 핵심 지표를 재구매율로</p></div></div>
-              <div class="scqa-row req"><b>요청</b><div><h4>12월 19일 크루 운영 예산 40억&nbsp;원 승인</h4><p>1월 13일 착수, 6월 말 효과 판정. 2028년 약 45억&nbsp;원은 4분기 관문 뒤 별도 승인</p></div></div>
+              <div class="scqa-row"><b>제안</b><div><h4>2027년 광고 86억&nbsp;원, 크루 운영 40억&nbsp;원으로 배분</h4><p>크루를 120개로 확대, 매장 18곳을 주말 집결지로 지정, 핵심 지표를 재구매율로 변경</p></div></div>
+              <div class="scqa-row req"><b>요청</b><div><h4>12월 18일 크루 운영 예산 40억&nbsp;원 승인</h4><p>1월 13일 착수, 6월 말 효과 판정. 2028년 약 45억&nbsp;원은 4분기 관문 뒤 별도 승인</p></div></div>
             </div>
           </div>
         </div>
@@ -1200,8 +1225,8 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <div class="chap-main">
           <div class="chap-no" data-anim="fade-up" data-delay="1">01</div>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">광고비는 2.1배,<br />재구매율은 <em>제자리</em>임</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">3년 동안 늘린 광고비가 어디로 갔는지, 어떤 고객이 다시 오는지를 유입 경로와 고객 1명의 가치로 나눠 봄.</p>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">광고비가 2.1배로 늘어도<br />재구매율은 <em>24%</em>임</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">늘어난 광고비의 사용처와 재구매 고객의 특성을 유입 경로와 고객 1명의 가치로 나누어 분석함.</p>
         </div>
         <div class="rings" data-anim="fade-in" data-delay="3">
           <!-- 나이테 진행 표시. 중심 (136, 136), 반지름 I 56, II 92, III 128. 현재 장 고리만 빨강 굵은 선 9px, 나머지는 3px -->
@@ -1210,7 +1235,7 @@ PPTX 모드에서는 다음을 더 본다.
             <circle cx="136" cy="136" r="92" fill="none" stroke="#4a5f4b" stroke-width="3" />
             <circle cx="136" cy="136" r="56" fill="none" stroke="#c8524a" stroke-width="9" />
             <text x="136" y="134" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">빨간 고리</text>
-            <text x="136" y="154" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">= 지금 장</text>
+            <text x="136" y="154" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">= 현재 장</text>
             <text x="136" y="86" text-anchor="middle" font-size="18" font-weight="800" fill="#e07a6f" stroke="#192b1b" stroke-width="8" paint-order="stroke">I</text>
             <text x="136" y="49" text-anchor="middle" font-size="15" font-weight="700" fill="#a8a796" stroke="#192b1b" stroke-width="6" paint-order="stroke">II</text>
             <text x="136" y="13" text-anchor="middle" font-size="15" font-weight="700" fill="#a8a796" stroke="#192b1b" stroke-width="6" paint-order="stroke">III</text>
@@ -1222,7 +1247,7 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="chap-strip" data-anim="fade-in" data-delay="4">
-          <div><b><em>66</em>억&nbsp;원</b><span>이 장의 질문: 3년 동안 늘린 광고비 66억&nbsp;원은 다시 오는 고객을 데려왔는가</span></div>
+          <div><b><em>66</em>억&nbsp;원</b><span>이 장의 질문: 3년 동안 늘린 광고비 66억&nbsp;원이 재구매 고객 확보로 이어졌는가</span></div>
           <span class="docno">그로브 파트너스 · <b>GP-2612</b></span>
         </div>
       </section>
@@ -1362,25 +1387,25 @@ PPTX 모드에서는 다음을 더 본다.
       <!-- 7 · 인용(dark). 현장 인터뷰 한 문장과 조사 근거 수치 4개 -->
       <section class="slide dark slide--quote" data-hd-skip>
         <div class="chap-top" data-anim="fade-in" data-delay="0">
-          <span class="label muted">제1장 · 진단 결론 · 현장 목소리</span>
+          <span class="label muted">제1장 · 진단 결론 · 점장 인터뷰</span>
           <span class="label muted">솔길 경영회의 · 2026.12 · 대외비</span>
         </div>
         <div class="q-grid">
         <div class="quote-wrap">
-          <p class="quote-text" data-anim="fade-up" data-delay="1">광고 보고 온 손님은 세일 때 와요.<br />크루에서 온 손님은 <em>계절마다</em> 와요.</p>
+          <p class="quote-text" data-anim="fade-up" data-delay="1">광고 고객은 세일 때 옵니다.<br />크루 고객은 <em>계절마다</em> 옵니다.</p>
           <div class="quote-attr" data-anim="fade-in" data-delay="2"><b>솔길 성수점 점장</b><span>고객 조사 현장 인터뷰 · 2026년 9월</span></div>
         </div>
         <div class="iv" data-anim="fade-up" data-delay="2">
           <span class="kicker">점장 18명이 꼽은 크루 고객의 차이(복수 응답)</span>
           <!-- 막대 폭(%) = 응답 수 ÷ 18 × 100. 15 = 83.3, 12 = 66.7, 9 = 50, 7 = 38.9 -->
-          <div class="iv-row hi"><span>세일이 아닐 때도 옴</span><p><i style="width: 83.3%"></i><b>15명</b></p></div>
-          <div class="iv-row"><span>정가 제품을 삼</span><p><i style="width: 66.7%"></i><b>12명</b></p></div>
-          <div class="iv-row"><span>동행인을 데려옴</span><p><i style="width: 50%"></i><b>9명</b></p></div>
-          <div class="iv-row"><span>제품 의견을 먼저 줌</span><p><i style="width: 38.9%"></i><b>7명</b></p></div>
+          <div class="iv-row hi"><span>할인 기간 외에도 방문함</span><p><i style="width: 83.3%"></i><b>15명</b></p></div>
+          <div class="iv-row"><span>정가 제품을 구매함</span><p><i style="width: 66.7%"></i><b>12명</b></p></div>
+          <div class="iv-row"><span>동행인과 함께 방문함</span><p><i style="width: 50%"></i><b>9명</b></p></div>
+          <div class="iv-row"><span>제품 의견을 먼저 제시함</span><p><i style="width: 38.9%"></i><b>7명</b></p></div>
         </div>
         </div>
         <div class="evid" data-anim="fade-up" data-delay="3">
-          <div><b><em>15</em><small>/18명</small></b><span>인터뷰한 점장 18명 중 같은 취지로 답한 사람</span></div>
+          <div><b><em>15</em><small>/18명</small></b><span>인터뷰한 점장 18명 중 같은 취지로 답한 점장 수</span></div>
           <div><b><em>74</em><small>%</small></b><span>크루 소개 고객의 정가 구매 비중, 광고 유입 고객의 1.8배</span></div>
         </div>
         <div class="q-foot">
@@ -1397,8 +1422,8 @@ PPTX 모드에서는 다음을 더 본다.
         </div>
         <div class="chap-main">
           <div class="chap-no" data-anim="fade-up" data-delay="1">02</div>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">광고비 총액은 그대로,<br /><em>40억&nbsp;원</em>을 크루로 재배치함</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">운영 방식을 무엇에서 무엇으로 바꾸는지, 예산을 어디서 빼서 어디에 쓰는지, 시범 매장에서 무엇을 확인했는지를 차례로 봄.</p>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">광고비 총액을 유지하고<br /><em>40억&nbsp;원</em>을 크루로 재배치함</h1>
+          <p class="lead" data-anim="fade-up" data-delay="3">운영 방식의 변경 내용, 예산 재배치 내역, 시범 매장에서 확인한 재구매 효과를 차례로 설명함.</p>
         </div>
         <div class="rings" data-anim="fade-in" data-delay="3">
           <!-- 나이테 진행 표시. 중심 (136, 136), 반지름 I 56, II 92, III 128. 지난 장 고리 I은 크림 6px, 현재 장 고리 II는 빨강 9px -->
@@ -1407,7 +1432,7 @@ PPTX 모드에서는 다음을 더 본다.
             <circle cx="136" cy="136" r="92" fill="none" stroke="#c8524a" stroke-width="9" />
             <circle cx="136" cy="136" r="56" fill="none" stroke="#a8a796" stroke-width="6" />
             <text x="136" y="134" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">빨간 고리</text>
-            <text x="136" y="154" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">= 지금 장</text>
+            <text x="136" y="154" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">= 현재 장</text>
             <text x="136" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#a8a796" stroke="#192b1b" stroke-width="6" paint-order="stroke">I</text>
             <text x="136" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="#e07a6f" stroke="#192b1b" stroke-width="8" paint-order="stroke">II</text>
             <text x="136" y="13" text-anchor="middle" font-size="15" font-weight="700" fill="#a8a796" stroke="#192b1b" stroke-width="6" paint-order="stroke">III</text>
@@ -1439,12 +1464,12 @@ PPTX 모드에서는 다음을 더 본다.
           <table class="tbl cmp" data-anim="fade-up" data-delay="2">
             <thead><tr><th>항목</th><th class="now">현재(2026년)</th><th class="new">2027년</th><th>바뀌는 숫자</th></tr></thead>
             <tbody>
-              <tr><td class="k">예산</td><td class="now">광고비 126억&nbsp;원 전액을 캠페인에 씀</td><td class="new">광고 86억&nbsp;원, 크루 운영 40억&nbsp;원</td><td class="chg"><div class="chg-v"><s>크루 비중 0%</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>32%</b></div></td></tr>
+              <tr><td class="k">예산</td><td class="now">광고비 126억&nbsp;원 전액을 캠페인에 집행</td><td class="new">광고 86억&nbsp;원, 크루 운영 40억&nbsp;원</td><td class="chg"><div class="chg-v"><s>크루 비중 0%</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>32%</b></div></td></tr>
               <tr><td class="k">핵심 지표</td><td class="now">도달, 광고비 대비 매출</td><td class="new">1년 재구매율, 분기마다 공개</td><td class="chg"><div class="chg-v"><s>24%</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>2028년 27.6%</b></div></td></tr>
               <tr><td class="k">매장 역할</td><td class="now">판매 채널</td><td class="new">주말 오전 크루 집결지</td><td class="chg"><div class="chg-v"><s>집결지 0곳</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>18곳</b></div></td></tr>
               <tr><td class="k">운영 주체</td><td class="now">본사 마케팅팀, 크루는 고객 자발 운영</td><td class="new">매장 직원과 고객 리더가 함께 운영</td><td class="chg"><div class="chg-v"><s>리더 90명</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>360명</b></div></td></tr>
               <tr><td class="k">고객 의견</td><td class="now">연 1회 설문</td><td class="new">크루 현장 의견을 매주 상품팀에 전달</td><td class="chg"><div class="chg-v"><s>연 1회</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>연 52회</b></div></td></tr>
-              <tr><td class="k">신제품 검증</td><td class="now">출시 뒤 판매 데이터로 판단</td><td class="new">출시 8주 전 리더가 먼저 써 봄</td><td class="chg"><div class="chg-v"><s>사전 검증 0주</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>8주</b></div></td></tr>
+              <tr><td class="k">신제품 검증</td><td class="now">출시 뒤 판매 데이터로 판단</td><td class="new">출시 8주 전 리더가 사전 사용</td><td class="chg"><div class="chg-v"><s>사전 검증 0주</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>8주</b></div></td></tr>
               <tr><td class="k">소개 보상</td><td class="now">없음</td><td class="new">소개 할인을 회원 등급과 연결</td><td class="chg"><div class="chg-v"><s>크루 소개 신규 1.2만&nbsp;명</s><svg viewBox="0 0 26 10"><path d="M0 5h22M17 1l5 4-5 4" fill="none" stroke="#a83a31" stroke-width="2" /></svg><b>3.4만&nbsp;명</b></div></td></tr>
             </tbody>
           </table>
@@ -1455,7 +1480,7 @@ PPTX 모드에서는 다음을 더 본다.
               <div><b>현장 의견</b><span>매주 상품팀 전달</span></div>
               <div><b>신제품 검증</b><span>출시 8주 전 리더 360명</span></div>
               <div><b>재구매</b><span>1년 재구매율 26.7% 목표</span></div>
-              <div class="hi"><b>소개</b><span>신규 3.4만&nbsp;명, 다시 크루로</span></div>
+              <div class="hi"><b>소개</b><span>신규 3.4만&nbsp;명, 크루 참여로 연결</span></div>
             </div>
           </div>
         </div>
@@ -1547,7 +1572,7 @@ PPTX 모드에서는 다음을 더 본다.
           <div class="tasks" data-anim="fade-up" data-delay="2">
             <div class="task hi"><span class="no">과제 1</span><h4>크루 30개에서<br />120개로 확대</h4><p>매장 직원 1명과 고객 리더 2명이 크루 1개를 맡음</p><dl><dt>예산</dt><dd class="amt">12.6억&nbsp;원</dd><dt>2027년 말 목표</dt><dd>리더 360명</dd><dt>담당</dt><dd>영업본부</dd></dl></div>
             <div class="task"><span class="no">과제 2</span><h4>매장 18곳<br />주말 집결지 지정</h4><p>토, 일 오전 8시 집결, 보관함과 탈의 공간을 갖춤</p><dl><dt>예산</dt><dd class="amt">9.0억&nbsp;원</dd><dt>2027년 목표</dt><dd>집결 연 1,404회</dd><dt>담당</dt><dd>매장운영팀</dd></dl></div>
-            <div class="task"><span class="no">과제 3</span><h4>신제품 8주 먼저<br />리더 지급</h4><p>계절 신제품을 출시 8주 전에 지급하고 의견을 받음</p><dl><dt>예산</dt><dd class="amt">4.2억&nbsp;원</dd><dt>2027년 목표</dt><dd>사전 검증 4회</dd><dt>담당</dt><dd>상품기획팀</dd></dl></div>
+            <div class="task"><span class="no">과제 3</span><h4>신제품 8주 전<br />리더 지급</h4><p>계절 신제품을 출시 8주 전에 지급하고 의견을 받음</p><dl><dt>예산</dt><dd class="amt">4.2억&nbsp;원</dd><dt>2027년 목표</dt><dd>사전 검증 4회</dd><dt>담당</dt><dd>상품기획팀</dd></dl></div>
             <div class="task"><span class="no">과제 4</span><h4>소개 할인과<br />회원 등급 연결</h4><p>소개 1건마다 등급 점수를 주고 할인은 1인 연 5건까지</p><dl><dt>예산</dt><dd class="amt">8.4억&nbsp;원</dd><dt>2027년 목표</dt><dd>소개 신규 3.4만&nbsp;명</dd><dt>담당</dt><dd>CRM팀</dd></dl></div>
             <div class="task"><span class="no">과제 5</span><h4>핵심 지표<br />재구매율로 교체</h4><p>매장, 크루별 90일, 1년 재구매율을 분기마다 공개함</p><dl><dt>예산</dt><dd class="amt">1.8억&nbsp;원</dd><dt>2027년 목표</dt><dd>재구매율 26.7%</dd><dt>담당</dt><dd>경영기획팀</dd></dl></div>
           </div>
@@ -1558,7 +1583,7 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="slide-foot">
-          <p class="fn"><i>주: 과제 5의 4.5%는 측정과 CRM 1.8억&nbsp;원. 예비비는 관문 미달이나 위험 대응에만 씀</i><i>출처: 그로브 파트너스 예산안(2026년 12월)</i></p>
+          <p class="fn"><i>주: 과제 5의 4.5%는 측정과 CRM 1.8억&nbsp;원. 예비비는 관문 미달이나 위험 대응에만 사용함</i><i>출처: 그로브 파트너스 예산안(2026년 12월)</i></p>
           <span class="docno">그로브 파트너스 · <b>GP-2612</b></span>
         </div>
       </section>
@@ -1599,8 +1624,8 @@ PPTX 모드에서는 다음을 더 본다.
             <div class="side" data-anim="fade-up" data-delay="3">
               <div class="side-item"><span class="kicker">시범 규모 · 2026년 3~10월</span><div class="side-val">6<small>개 크루</small> 412<small>명</small></div><p class="side-txt">매장 3곳에 크루 2개씩, 참가자 412명</p></div>
               <div class="side-item"><span class="kicker">크루 소개 신규 고객</span><div class="side-val"><em>1,180</em><small>명</small></div><p class="side-txt">시범 운영비 3,660만&nbsp;원, 1명 확보 비용 3.1만&nbsp;원</p></div>
-              <div class="side-item"><span class="kicker">8월 첫 구매 고객 · 90일</span><div class="side-val"><em>28</em><small>% 대</small> 14<small>%</small></div><p class="side-txt">3월 격차 2%p가 다섯 달 만에 14%p로 벌어짐</p></div>
-              <div class="side-item"><span class="kicker">시범 매장 비참여 고객 · 8월</span><div class="side-val">19<small>%</small></div><p class="side-txt">비교 매장보다 5%p 높음. 참여자가 원래 충성 고객이라서 생긴 차이만은 아님</p></div>
+              <div class="side-item"><span class="kicker">8월 첫 구매 고객 · 90일</span><div class="side-val"><em>28</em><small>% 대</small> 14<small>%</small></div><p class="side-txt">3월 2%p였던 격차가 다섯 달 만에 14%p에 이름</p></div>
+              <div class="side-item"><span class="kicker">시범 매장 비참여 고객 · 8월</span><div class="side-val">19<small>%</small></div><p class="side-txt">비교 매장보다 5%p 높음. 기존 충성 고객의 참여만으로는 설명되지 않는 차이임</p></div>
             </div>
           </div>
         </div>
@@ -1619,7 +1644,7 @@ PPTX 모드에서는 다음을 더 본다.
         <div class="chap-main">
           <div class="chap-no" data-anim="fade-up" data-delay="1">03</div>
           <h1 class="h1" data-anim="fade-up" data-delay="2">2028년 재구매율 <em>27.6%</em>,<br />매출 44억&nbsp;원 순증이 목표임</h1>
-          <p class="lead" data-anim="fade-up" data-delay="3">크루를 분기마다 얼마씩 늘리는지, 효과를 어떤 숫자로 확인하는지, 무엇이 틀어지면 어떻게 멈추는지를 봄.</p>
+          <p class="lead" data-anim="fade-up" data-delay="3">분기별 크루 확대 규모, 효과를 판정하는 지표, 확대를 중단하는 기준과 대응 방안을 차례로 설명함.</p>
         </div>
         <div class="rings" data-anim="fade-in" data-delay="3">
           <!-- 나이테 진행 표시. 지난 장 고리 I, II는 크림 6px, 현재 장 고리 III은 빨강 9px -->
@@ -1628,7 +1653,7 @@ PPTX 모드에서는 다음을 더 본다.
             <circle cx="136" cy="136" r="92" fill="none" stroke="#a8a796" stroke-width="6" />
             <circle cx="136" cy="136" r="56" fill="none" stroke="#a8a796" stroke-width="6" />
             <text x="136" y="134" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">빨간 고리</text>
-            <text x="136" y="154" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">= 지금 장</text>
+            <text x="136" y="154" text-anchor="middle" font-size="15" font-weight="600" fill="#a8a796">= 현재 장</text>
             <text x="136" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#a8a796" stroke="#192b1b" stroke-width="6" paint-order="stroke">I</text>
             <text x="136" y="49" text-anchor="middle" font-size="15" font-weight="700" fill="#a8a796" stroke="#192b1b" stroke-width="6" paint-order="stroke">II</text>
             <text x="136" y="14" text-anchor="middle" font-size="18" font-weight="800" fill="#e07a6f" stroke="#192b1b" stroke-width="8" paint-order="stroke">III</text>
@@ -1640,7 +1665,7 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="chap-strip" data-anim="fade-in" data-delay="4">
-          <div><b><em>4</em>개</b><span>이 장의 질문: 분기 관문 4개로 확대 속도를 어떻게 조절하고, 무엇이 틀어지면 멈추는가</span></div>
+          <div><b><em>4</em>개</b><span>이 장의 질문: 분기 관문 4개로 확대 속도를 어떻게 조절하고, 어떤 조건에서 중단하는가</span></div>
           <span class="docno">그로브 파트너스 · <b>GP-2612</b></span>
         </div>
       </section>
@@ -1690,7 +1715,7 @@ PPTX 모드에서는 다음을 더 본다.
               <tr><td class="rl">크루 예산 누적 집행(억&nbsp;원)<small>예비비 4.0억&nbsp;원 별도</small></td><td>0</td><td><b>5.9</b></td><td><b>14.1</b></td><td><b>24.8</b></td><td><b>36.0</b></td></tr>
             </tbody>
           </table>
-          <p class="roll-note">효과는 6월 말에 처음 판정함. 미달이면 확대를 멈추고 72개를 유지해도 연 집행은 최대 <em>28.2억&nbsp;원</em>, 남은 7.8억&nbsp;원은 광고로 환원(예비비 별도)</p>
+          <p class="roll-note">효과는 6월 말에 처음 판정함. 미달이면 확대를 중단하고 72개를 유지해도 연 집행은 최대 <em>28.2억&nbsp;원</em>, 남은 7.8억&nbsp;원은 광고로 환원(예비비 별도)</p>
         </div>
         <div class="slide-foot">
           <p class="fn"><i>주: 90일 관문은 앞 분기 첫 구매 고객 기준, 창이 닫히는 분기 말에 판정. 1년 값은 90일의 약 1.5배(2025년 14%, 21%)라 17%는 1년 25%. 전체 26.7%는 연말 별도 집계</i><i>출처: 그로브 파트너스</i></p>
@@ -1756,7 +1781,7 @@ PPTX 모드에서는 다음을 더 본다.
                 <div class="kpi hi"><span class="kicker">1년 재구매율</span><div class="kpi-v">26.7<small>%</small></div><p class="kpi-txt">2027년 목표. 광고 총액 유지, 현행 대비 순증. 1%p마다 연 매출 약 14억&nbsp;원</p><div class="kpi-cmp"><span>2026년 <b>24%</b></span><span>2028년 <b>27.6%</b></span></div><div class="kpi-prog"><i style="width: 90%"></i></div></div>
                 <div class="kpi hi"><span class="kicker">크루 소개 신규</span><div class="kpi-v">3.4<small>만&nbsp;명</small></div><p class="kpi-txt">운영 크루가 늘어 2026년의 2.8배가 됨</p><div class="kpi-cmp"><span>2026년 <b>1.2만&nbsp;명</b></span><span><b>2.8배</b></span></div><div class="kpi-prog"><i style="width: 35%"></i></div></div>
                 <div class="kpi"><span class="kicker">운영 크루</span><div class="kpi-v">120<small>개</small></div><p class="kpi-txt">2027년 말. 관문 통과 시에만 분기마다 추가</p><div class="kpi-cmp"><span>2026년 <b>30개</b></span><span>리더 <b>360명</b></span></div><div class="kpi-prog"><i style="width: 25%"></i></div></div>
-                <div class="kpi"><span class="kicker">전체 신규 고객</span><div class="kpi-v">17.7<small>만&nbsp;명</small></div><p class="kpi-txt">광고와 할인 유입 4.5만&nbsp;명 감소를 크루 소개 2.2만&nbsp;명이 일부 메움</p><div class="kpi-cmp"><span>2026년 <b>20.0만&nbsp;명</b></span><span><b>-2.3만&nbsp;명</b></span></div><div class="kpi-prog"><i style="width: 88%"></i></div></div>
+                <div class="kpi"><span class="kicker">전체 신규 고객</span><div class="kpi-v">17.7<small>만&nbsp;명</small></div><p class="kpi-txt">광고와 할인 유입 4.5만&nbsp;명 감소를 크루 소개 2.2만&nbsp;명이 일부 보완함</p><div class="kpi-cmp"><span>2026년 <b>20.0만&nbsp;명</b></span><span><b>-2.3만&nbsp;명</b></span></div><div class="kpi-prog"><i style="width: 88%"></i></div></div>
               </div>
             </div>
           </div>
@@ -1795,11 +1820,11 @@ PPTX 모드에서는 다음을 더 본다.
               <tr><td class="rk">R4 야외 활동 안전사고<small>보상과 평판 손실</small></td><td class="dots"><b>●</b><s>●●</s></td><td><div class="inbar"><i style="width: 3.6cqw"></i>-9</div></td><td class="warn">사고 신고 분기 3건 이상</td><td>단체 보험, 코스 난이도 등급</td><td>매장운영팀</td></tr>
               <tr><td class="rk">R5 소개 할인 남용<small>가족, 지인 간 반복 소개</small></td><td class="dots"><b>●</b><s>●●</s></td><td><div class="inbar"><i style="width: 1.6cqw"></i>-4</div></td><td class="warn">소개 1건당 할인 3.0만&nbsp;원 초과<small>계획 단가 2.5만&nbsp;원</small></td><td>1인 연 소개 5건 한도</td><td>CRM팀</td></tr>
               <tr><td class="rk">R6 크루 효과 미실현<small>전액 미실현, 유입 경로와 시범 결과 참조</small></td><td class="dots"><b>●</b><s>●●</s></td><td><div class="inbar"><i class="cut" style="width: 8cqw"></i>-52</div></td><td class="warn">6월 말 집결지 90일 20% 미만<small>비교 매장 14%, 그때까지 집행 14.1억&nbsp;원</small></td><td>3분기 확대 중단, 남은 예산 광고 환원</td><td>경영기획팀</td></tr>
-              <tr class="tot"><td>R1~R5 합계</td><td></td><td>-48</td><td colspan="3">모두 일어나면 2028년 순효과 약 -4억&nbsp;원. R6 포함 기대 손실 약 25억&nbsp;원, 기대 순효과 약 19억&nbsp;원<br />R6은 관문에서 끊어 합계 밖. 매출 약 -31억&nbsp;원, 공헌이익 -12억&nbsp;원(2027년, 현행 대비), 집행 최대 28.2억&nbsp;원</td></tr>
+              <tr class="tot"><td>R1~R5 합계</td><td></td><td>-48</td><td colspan="3">모두 발생하면 2028년 순효과 약 -4억&nbsp;원. R6 포함 기대 손실 약 25억&nbsp;원, 기대 순효과 약 19억&nbsp;원<br />R6은 합계 제외. 매출 약 -31억&nbsp;원, 공헌이익 -12억&nbsp;원(2027년, 현행 대비), 집행 최대 28.2억&nbsp;원</td></tr>
             </tbody>
           </table>
-          <div class="rk-legend"><span>가능성 <span class="dots"><b>●●●</b></span> 50% 이상</span><span><span class="dots"><b>●●</b><s>●</s></span> 20~50%</span><span><span class="dots"><b>●</b><s>●●</s></span> 20% 미만</span><span><i class="lg"></i>매월 먼저 점검</span><span><i class="lg cut"></i>회색 = 합계 밖 위험(R6), 막대는 잘림</span></div>
-          <p class="rk-note">매출 영향은 대응 없이 1년 갈 때의 2028년 감소분(R6 손실만 2027년). R2, R3은 원인이 겹쳐 합산이 보수적</p>
+          <div class="rk-legend"><span>가능성 <span class="dots"><b>●●●</b></span> 50% 이상</span><span><span class="dots"><b>●●</b><s>●</s></span> 20~50%</span><span><span class="dots"><b>●</b><s>●●</s></span> 20% 미만</span><span><i class="lg"></i>매월 우선 점검</span><span><i class="lg cut"></i>회색 = 합계 제외 위험(R6), 막대는 일부만 표시</span></div>
+          <p class="rk-note">매출 영향은 대응 없이 1년 지속될 때의 2028년 감소분(R6 손실만 2027년). R2, R3은 원인이 겹쳐 합산이 보수적</p>
         </div>
         <div class="slide-foot">
           <p class="fn"><i>주: R6 가능성 <span class="dots"><b>●</b><s>●●</s></span>은 비참여 고객도 비교 매장보다 5%p 높아서(매장 효과일 수 있음). 부분 미실현은 집결지 효과에만 반영, 신규 구성은 41% 그대로. 가중치 75, 35, 10%</i></p>
@@ -1810,13 +1835,13 @@ PPTX 모드에서는 다음을 더 본다.
       <!-- 17 · 마무리(dark). 결정 요청 3건, 다음 단계 4개, 담당과 노트 번호 -->
       <section class="slide dark slide--end" data-hd-skip>
         <div class="chap-top" data-anim="fade-in" data-delay="0">
-          <span class="label muted">결정 요청 · 12월 19일 솔길 경영회의</span>
+          <span class="label muted">결정 요청 · 12월 18일 솔길 경영회의</span>
           <span class="label muted">솔길 경영회의 · 2026.12 · 대외비</span>
         </div>
         <div class="end-main">
           <span class="kicker" data-anim="fade-in" data-delay="1">솔길 × 그로브 파트너스</span>
-          <h1 class="h1" data-anim="fade-up" data-delay="2">12월 19일, 크루 운영 예산 <em>40억&nbsp;원</em> 승인을 요청함</h1>
-          <p class="end-sub" data-anim="fade-up" data-delay="2">승인 시 1월 13일 1단계(크루 48개) 착수, 분기 관문을 통과할 때만 다음 단계로 키움</p>
+          <h1 class="h1" data-anim="fade-up" data-delay="2">12월 18일, 크루 운영 예산 <em>40억&nbsp;원</em> 승인을 요청함</h1>
+          <p class="end-sub" data-anim="fade-up" data-delay="2">승인 시 1월 13일 1단계(크루 48개) 착수, 분기 관문을 통과할 때만 다음 단계로 확대함</p>
           <div class="decide" data-anim="fade-up" data-delay="3">
             <div><span class="d-no">결정 1 · 예산</span><div class="d-amt">40억&nbsp;원</div><p>2027년 크루 운영 예산. 광고비 126억&nbsp;원 안에서 재배치하며 총액은 늘지 않음</p><span class="d-ev">근거: 3년 공헌이익 8.8배(계획 단가 11.9만&nbsp;원으로도 5.9배)</span></div>
             <div><span class="d-no">결정 2 · 지표</span><div class="d-amt">1년 재구매율</div><p>마케팅 핵심 지표를 도달에서 재구매율로 바꾸고 분기마다 공개함</p><span class="d-ev">근거: 크루 소개 재구매율 41%</span></div>
@@ -1824,10 +1849,10 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
           <!-- 손익과 하방. 목표 44.5 × 40% = 17.8, 약 18억. 위험 가중 기대 19.2 × 40% = 7.7, 약 8억(16장). 하방 28.2억과 환원 7.8억은 14장 주석, R6 손익 -31억과 -12억은 16장 주석 -->
           <p class="pl" data-anim="fade-in" data-delay="4"><span>손익</span>2028년 순증 목표 44억&nbsp;원, 위험 가중 기대 19억&nbsp;원(공헌이익 각각 18억&nbsp;원, 8억&nbsp;원)</p>
-          <p class="pl pl2" data-anim="fade-in" data-delay="4"><span>하방</span>효과가 없으면 6월 말에 확대를 멈춰 연 집행 최대 28.2억&nbsp;원, 2027년 공헌이익 약 -12억&nbsp;원. 남은 7.8억&nbsp;원은 광고로 환원</p>
+          <p class="pl pl2" data-anim="fade-in" data-delay="4"><span>하방</span>효과가 없으면 6월 말에 확대를 중단해 연 집행 최대 28.2억&nbsp;원, 2027년 공헌이익 약 -12억&nbsp;원. 남은 7.8억&nbsp;원은 광고로 환원</p>
           <div class="next" data-anim="fade-in" data-delay="4">
             <span>다음 단계</span>
-            <div><b>2026년 12월 19일</b>경영회의 예산 승인</div>
+            <div><b>2026년 12월 18일</b>경영회의 예산 승인</div>
             <div><b>2027년 1월 13일</b>승인 시 1단계 착수</div>
             <div><b>2027년 6월 30일</b>첫 효과 판정(관문)</div>
             <div><b>2027년 12월, 4분기 관문 뒤</b>2028년 45억&nbsp;원 별도 승인</div>
@@ -1835,7 +1860,7 @@ PPTX 모드에서는 다음을 더 본다.
           </div>
         </div>
         <div class="end-meta" data-anim="fade-in" data-delay="5">
-          <span class="label muted">담당: 그로브 파트너스 브랜드전략팀 윤서진 · v1.0 · 2026년 12월 12일</span>
+          <span class="label muted">담당: 그로브 파트너스 브랜드전략팀 윤서진 · v1.0 · 2026년 12월 11일</span>
           <span class="docno">그로브 파트너스 · <b>GP-2612</b></span>
         </div>
       </section>
@@ -1994,7 +2019,7 @@ PPTX 모드에서는 다음을 더 본다.
       })();
     </script>
   </div>
-<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<!-- 슬라이드 조작 바. 그대로 둔다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -2010,314 +2035,304 @@ PPTX 모드에서는 다음을 더 본다.
   </button>
 </div>
 <style>
-  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
-  @media screen {
-    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
-    html.sl-black body::before, html.sl-black body::after { display: none !important; }
-  }
-  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
-  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-  .sl-nav-btn:focus { outline: none; }
-  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
-  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
-  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
-  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
-  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
-  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
-  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
-  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
-     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
-  @media screen {
-    html.sl-pending .sl-frame { visibility: hidden; }
-    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
-    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
-    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
-    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
-    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
-    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
-    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
-    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
-  }
-  @media print { .sl-cell { display: contents !important; } }
+@media screen {
+html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+html.sl-black body::before, html.sl-black body::after { display: none !important; }
+}
+.sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+.sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+.sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+.sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.sl-nav-btn:focus { outline: none; }
+.sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+.sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+.sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+.sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+:fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+:root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+:root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+@media screen {
+html.sl-pending .sl-frame { visibility: hidden; }
+html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+}
+@media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var d = document, root = d.documentElement, W = window;
-  var bar = d.querySelector('.sl-nav');
-  var frame = d.querySelector('.sl-frame');
-  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
-  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
-
-  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
-  if (frame) {
-    var cs = getComputedStyle(d.body);
-    var bg = cs.backgroundColor;
-    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
-    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
-    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
-    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
-      frame.style.backgroundImage = cs.backgroundImage;
-      frame.style.backgroundSize = cs.backgroundSize;
-      frame.style.backgroundRepeat = cs.backgroundRepeat;
-      frame.style.backgroundPosition = cs.backgroundPosition;
-    }
-    root.classList.add('sl-black');
-  }
-
-  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
-  var C = W.SL_SCROLL || {};
-  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
-  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
-  if (canScroll) root.classList.add('sl-pending');
-
-  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
-  function slides() {
-    var scope = frame || d;
-    var all = scope.querySelectorAll(C.slides || '.slide');
-    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
-    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
-  }
-  function shown(el) {
-    var s = getComputedStyle(el);
-    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
-    var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
-  }
-  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
-  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
-
-  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
-  function presIndex() {
-    var l = slides(), i;
-    if (C.current) return clamp(C.current(), l.length);
-    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
-    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
-    return 0;
-  }
-  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
-  function presGo(i) {
-    if (C.go) return C.go(i);
-    if (typeof W.showSlide === 'function') return W.showSlide(i);
-    var n = slides().length, k;
-    for (k = 0; k < n; k++) key('ArrowLeft', 37);
-    for (k = 0; k < i; k++) key('ArrowRight', 39);
-  }
-
-  /* ===== 스크롤 모드 ===== */
-  function mark(s, on) {
-    if (act) s.classList.toggle(act, on);
-    s.classList.toggle('sl-seen', on);
-  }
-  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
-  function reveal(k) {
-    if (seen[k]) return;
-    seen[k] = true;
-    var s = list[k];
-    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
-    if (fn) {
-      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
-      var els = [];
-      list.forEach(function (el, j) {
-        els.push(el);
-        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
-      });
-      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
-      var y = W.scrollY, url = location.href;
-      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
-      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
-      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
-      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
-      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
-      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
-      els.forEach(function (el, j) {
-        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
-        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
-      });
-      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
-      if (W.scrollY !== y) W.scrollTo(0, y);
-    }
-    mark(s, true);
-  }
-  function onIO(entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
-    });
-  }
-  function scrollCur() {
-    var n = cells.length;
-    if (!n) return 0;
-    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
-    var h = cells[0].getBoundingClientRect().height;
-    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
-    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
-    return c;
-  }
-  function toCell(i, smooth) {
-    var c = cells[clamp(i, cells.length)];
-    if (!c) return;
-    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
-    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  }
-  function enterScroll(i) {
-    if (scrollOn || !canScroll) return;
-    list = slides();
-    if (!list.length) return;
-    scrollOn = true;
-    if (seen.length !== list.length) seen = list.map(function () { return false; });
-    i = clamp(i, list.length);
-    seen[i] = true;
-    cells = list.map(function (s) {
-      var c = d.createElement('div');
-      c.className = 'sl-cell';
-      if (cellBg) c.style.cssText = cellBg;
-      s.parentNode.insertBefore(c, s);
-      c.appendChild(s);
-      return c;
-    });
-    root.classList.add('sl-scroll');
-    list.forEach(function (s, k) { mark(s, seen[k]); });
-    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
-    cells.forEach(function (c) { io.observe(c); });
-    toCell(i, false);
-    cur = i;
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function leaveScroll() {
-    if (!scrollOn) return;
-    var i = scrollCur();
-    io.disconnect();
-    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
-    cells = [];
-    scrollOn = false;
-    root.classList.remove('sl-scroll');
-    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
-    W.scrollTo(0, 0);
-    presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function scrollStep(dir) {
-    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
-    aim = clamp(base + dir, cells.length);
-    aimAt = Date.now();
-    toCell(aim, true);
-  }
-  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
-
-  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
-  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
-  guard('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    var k = e.key;
-    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
-    e.stopImmediatePropagation();
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
-  });
-  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
-    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
-  });
-  guard('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
-    var go = t.closest('[data-go]');
-    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
-    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
-  });
-
-  function sync() {
-    var l = scrollOn ? list : slides(), c = 0;
-    if (scrollOn) c = cur;
-    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
-    curEl.textContent = l.length ? c + 1 : 0;
-    totalEl.textContent = l.length;
-    prevBtn.disabled = c <= 0;
-    nextBtn.disabled = c >= l.length - 1;
-  }
-  function step(dir) {
-    if (scrollOn) { scrollStep(dir); return; }
-    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
-    setTimeout(sync, 60); setTimeout(sync, 400);
-  }
-  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
-  function toggleFs() {
-    if (!hasFsApi) {
-      if (!canScroll) return;
-      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
-      root.classList.toggle('sl-fake', fake);
-      return;
-    }
-    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-  }
-  function onFs() {
-    if (isFs()) leaveScroll();
-    else if (!fake) enterScroll(presIndex());
-  }
-  d.addEventListener('fullscreenchange', onFs);
-  d.addEventListener('webkitfullscreenchange', onFs);
-  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
-  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
-
-  var timer = null;
-  function show() {
-    sync();
-    bar.setAttribute('data-visible', '');
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
-  }
-  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
-  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
-  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
-    bar.addEventListener(t, function (e) { e.stopPropagation(); });
-  });
-  bar.addEventListener('mouseleave', show);
-  d.addEventListener('mousemove', show, { passive: true });
-  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
-  d.addEventListener('keydown', function (e) {
-    setTimeout(sync, 60); setTimeout(sync, 400);
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    if (e.key === 'f' || e.key === 'F') toggleFs();
-    else if (e.key === 'Escape' && fake) toggleFs();
-  });
-  var ticking = 0;
-  W.addEventListener('scroll', function () {
-    if (!scrollOn || ticking) return;
-    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
-  }, { passive: true });
-  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
-  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
-  var pending = 0;
-  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
-  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
-  d.addEventListener('transitionend', later, true);
-  W.addEventListener('load', sync);
-
-  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
-  function start() {
-    list = slides();
-    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
-    if (canScroll && !isFs()) {
-      var fc = getComputedStyle(frame);
-      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
-      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
-      enterScroll(h ? h - 1 : presIndex());
-    }
-    root.classList.remove('sl-pending');
-    sync();
-  }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+var d = document, root = d.documentElement, W = window;
+var bar = d.querySelector('.sl-nav');
+var frame = d.querySelector('.sl-frame');
+var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+if (frame) {
+var cs = getComputedStyle(d.body);
+var bg = cs.backgroundColor;
+if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+frame.style.backgroundImage = cs.backgroundImage;
+frame.style.backgroundSize = cs.backgroundSize;
+frame.style.backgroundRepeat = cs.backgroundRepeat;
+frame.style.backgroundPosition = cs.backgroundPosition;
+}
+root.classList.add('sl-black');
+}
+var C = W.SL_SCROLL || {};
+var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+if (canScroll) root.classList.add('sl-pending');
+function slides() {
+var scope = frame || d;
+var all = scope.querySelectorAll(C.slides || '.slide');
+if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+}
+function shown(el) {
+var s = getComputedStyle(el);
+if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+var r = el.getBoundingClientRect();
+return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+}
+function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+function presIndex() {
+var l = slides(), i;
+if (C.current) return clamp(C.current(), l.length);
+if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+return 0;
+}
+function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+function presGo(i) {
+if (C.go) return C.go(i);
+if (typeof W.showSlide === 'function') return W.showSlide(i);
+var n = slides().length, k;
+for (k = 0; k < n; k++) key('ArrowLeft', 37);
+for (k = 0; k < i; k++) key('ArrowRight', 39);
+}
+function mark(s, on) {
+if (act) s.classList.toggle(act, on);
+s.classList.toggle('sl-seen', on);
+}
+function reveal(k) {
+if (seen[k]) return;
+seen[k] = true;
+var s = list[k];
+var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+if (fn) {
+var els = [];
+list.forEach(function (el, j) {
+els.push(el);
+if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+});
+var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+var y = W.scrollY, url = location.href;
+var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+els.forEach(function (el, j) {
+if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+});
+if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+if (W.scrollY !== y) W.scrollTo(0, y);
+}
+mark(s, true);
+}
+function onIO(entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+});
+}
+function scrollCur() {
+var n = cells.length;
+if (!n) return 0;
+if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+var h = cells[0].getBoundingClientRect().height;
+var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+return c;
+}
+function toCell(i, smooth) {
+var c = cells[clamp(i, cells.length)];
+if (!c) return;
+var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+function enterScroll(i) {
+if (scrollOn || !canScroll) return;
+list = slides();
+if (!list.length) return;
+scrollOn = true;
+if (seen.length !== list.length) seen = list.map(function () { return false; });
+i = clamp(i, list.length);
+seen[i] = true;
+cells = list.map(function (s) {
+var c = d.createElement('div');
+c.className = 'sl-cell';
+if (cellBg) c.style.cssText = cellBg;
+s.parentNode.insertBefore(c, s);
+c.appendChild(s);
+return c;
+});
+root.classList.add('sl-scroll');
+list.forEach(function (s, k) { mark(s, seen[k]); });
+io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+cells.forEach(function (c) { io.observe(c); });
+toCell(i, false);
+cur = i;
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function leaveScroll() {
+if (!scrollOn) return;
+var i = scrollCur();
+io.disconnect();
+cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+cells = [];
+scrollOn = false;
+root.classList.remove('sl-scroll');
+list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+W.scrollTo(0, 0);
+presGo(i);
+moved = false;
+setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function scrollStep(dir) {
+var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+aim = clamp(base + dir, cells.length);
+aimAt = Date.now();
+toCell(aim, true);
+}
+function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+guard('keydown', function (e) {
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key;
+if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+e.stopImmediatePropagation();
+if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+});
+guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+W.addEventListener('keydown', function (e) {
+if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key, n = slides().length, t = e.target;
+if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+else if (k === 'PageUp' || k === ' ') step(-1);
+else if (k === 'Home') presGo(0);
+else if (k === 'End') presGo(n - 1);
+else return;
+e.preventDefault(); e.stopImmediatePropagation();
+show(); setTimeout(sync, 400);
+}, true);
+['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+});
+guard('click', function (e) {
+var t = e.target;
+if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+var go = t.closest('[data-go]');
+if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+});
+function sync() {
+var l = scrollOn ? list : slides(), c = 0;
+if (scrollOn) c = cur;
+else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+curEl.textContent = l.length ? c + 1 : 0;
+totalEl.textContent = l.length;
+prevBtn.disabled = c <= 0;
+nextBtn.disabled = c >= l.length - 1;
+}
+function step(dir) {
+if (scrollOn) { scrollStep(dir); return; }
+if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+setTimeout(sync, 60); setTimeout(sync, 400);
+}
+function toggleFs() {
+if (!hasFsApi) {
+if (!canScroll) return;
+if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+root.classList.toggle('sl-fake', fake);
+return;
+}
+if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+}
+function onFs() {
+if (isFs()) leaveScroll();
+else if (!fake) enterScroll(presIndex());
+}
+d.addEventListener('fullscreenchange', onFs);
+d.addEventListener('webkitfullscreenchange', onFs);
+W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+var timer = null;
+function show() {
+sync();
+bar.setAttribute('data-visible', '');
+clearTimeout(timer);
+timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+}
+prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+bar.addEventListener(t, function (e) { e.stopPropagation(); });
+});
+bar.addEventListener('mouseleave', show);
+d.addEventListener('mousemove', show, { passive: true });
+d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+d.addEventListener('keydown', function (e) {
+setTimeout(sync, 60); setTimeout(sync, 400);
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+if (e.key === 'f' || e.key === 'F') toggleFs();
+else if (e.key === 'Escape' && fake) toggleFs();
+});
+var ticking = 0;
+W.addEventListener('scroll', function () {
+if (!scrollOn || ticking) return;
+ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+}, { passive: true });
+W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+var pending = 0;
+function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+d.addEventListener('transitionend', later, true);
+W.addEventListener('load', sync);
+function start() {
+list = slides();
+act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+if (canScroll && !isFs()) {
+var fc = getComputedStyle(frame);
+cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+enterScroll(h ? h - 1 : presIndex());
+}
+root.classList.remove('sl-pending');
+sync();
+}
+if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>

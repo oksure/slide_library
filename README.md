@@ -20,7 +20,7 @@
 
 두 단계면 충분합니다. 코드를 직접 다루실 필요는 없습니다.
 
-**1. 스타일을 고릅니다.** 아래 갤러리에서 마음에 드는 디자인을 찾으십시오. 각 템플릿마다 분위기와 어울리는 자리를 함께 적어 두었습니다.
+**1. 스타일을 고릅니다.** 아래 갤러리에서 마음에 드는 디자인을 찾으십시오. 각 템플릿마다 분위기와 어울리는 자리를 함께 적어 두었습니다. [사이트](https://slide.airoasting.com/)에서는 이사회, 실적, 투자 유치 같은 용도로 골라 보거나 낱말로 찾을 수 있습니다.
 
 **2. AI 비서에게 부탁합니다.** 쓰시는 AI 비서(예: Claude)에게 아래 문장을 전하고, 만들 내용을 이어서 말씀하십시오.
 
@@ -32,6 +32,8 @@
 예를 들면 이렇습니다.
 
 > 전략 컨설팅 보고서 템플릿으로, 2026년 사업 전략 이사회 보고 슬라이드를 만들어줘.
+
+파워포인트 파일이 필요하시면 "파워포인트로 만들어줘"라고 덧붙이시면 됩니다. 발표할 때는 완성한 HTML을 전체 화면으로 열고 방향키로 넘기시면 됩니다. PDF는 같은 파일을 크롬에서 열고 인쇄 창에서 "PDF로 저장"을 고르시면 됩니다.
 
 나머지 과정, 곧 디자인을 입히고 슬라이드를 구성하는 일은 AI가 알아서 처리합니다.
 
@@ -53,7 +55,7 @@ https://github.com/airoasting/slide 저장소를 클론하고, AGENTS.md의 안�
 
 ## 차트 50종
 
-사이트 상단의 **차트** 메뉴(<https://slide.airoasting.com/charts/>)에 경영 보고에 바로 쓰는 차트 50종을 모았습니다. 실적, 비용, 파이프라인, 인력, 지역 판매 같은 장면을 가상 데이터로 그렸고, 카드마다 쓰는 장면과 쓸 때, 피할 때를 적었습니다. 마음에 드는 차트에서 **프롬프트 복사**를 눌러 AI 비서에게 붙여 넣고 맨 끝에 내 데이터를 붙이시면 같은 모양으로 다시 그려 드립니다. 슬라이드를 만들 때 "이 데이터는 폭포 차트로"처럼 말씀하셔도 됩니다.
+사이트 상단의 **차트** 메뉴(<https://slide.airoasting.com/charts/>)에 경영 보고에 바로 쓰는 차트 50종을 모았습니다. 실적, 비용, 파이프라인, 인력, 지역 판매 같은 장면을 가상 데이터로 그렸고, 카드마다 쓰는 장면과 쓸 때, 피할 때를 적었습니다. 마음에 드는 차트에서 **프롬프트 복사**를 눌러 AI 비서에게 붙여 넣고 맨 끝에 내 데이터를 붙이시면 같은 모양으로 다시 그려 드립니다. 완성된 차트의 코드가 프롬프트 안에 들어 있어 다른 파일은 필요 없습니다. 슬라이드를 만들 때 "이 데이터는 폭포 차트로"처럼 말씀하셔도 됩니다.
 
 여섯 갈래로 나누었습니다. 이름을 누르면 사이트에서 그 차트로 바로 갑니다.
 
@@ -66,7 +68,7 @@ https://github.com/airoasting/slide 저장소를 클론하고, AGENTS.md의 안�
 | 계층 (3종) | [트리맵](https://slide.airoasting.com/charts/#treemap), [트리](https://slide.airoasting.com/charts/#tree), [선버스트](https://slide.airoasting.com/charts/#sunburst) |
 | 지도 (4종) | [단계구분도](https://slide.airoasting.com/charts/#choropleth), [기호 지도](https://slide.airoasting.com/charts/#symbol-map), [타일 격자 지도](https://slide.airoasting.com/charts/#tile-map), [흐름 지도](https://slide.airoasting.com/charts/#flow-map) |
 
-차트는 MIT 라이선스의 [ztd-charts](https://github.com/Junhan2/ztd-charts)와 HTML 래퍼 [ztd-charts-html](https://github.com/stanlee7/ztd-charts-html)로 그립니다. 저작권 표기는 [`docs/vendor/ztd-charts-html.LICENSE.txt`](./docs/vendor/ztd-charts-html.LICENSE.txt)에 있고, 고르고 쓰는 규칙은 [`references/chart-rules.md`](./references/chart-rules.md)에 있습니다.
+차트는 MIT 라이선스의 [ztd-charts](https://github.com/Junhan2/ztd-charts)로 그립니다. 저작권 표기는 [라이선스 파일](./docs/vendor/slide-charts.LICENSE.txt)에 있고, 고르고 쓰는 규칙은 [`references/chart-rules.md`](./references/chart-rules.md)에 있습니다.
 
 ## 한국어 카피가 어색하게 나온다면
 
@@ -102,27 +104,27 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/consulting-deck-3.png" width="32.5%" alt="전략 컨설팅 보고서 슬라이드 3" />
 </p>
 
-> 딥 네이비 바탕, 충분한 여백, 액션 타이틀로 결론을 먼저 제시하는 전략 컨설팅 덱입니다.
+> 흰 바탕에 딥 네이비 강조 장을 두고 액션 타이틀로 결론을 먼저 말하고, 폭포, 가치·용이성 버블, 간트, 민감도 차트로 근거를 쌓는 전략 컨설팅 덱입니다.
 
 ### [사업 포트폴리오 지도 (Portfolio Strategy Map)](./docs/templates/strategy-atlas/)
 
 <p>
-  <img src="./docs/assets/screenshots/strategy-atlas-3.png" width="32.5%" alt="사업 포트폴리오 지도 슬라이드 1" />
-  <img src="./docs/assets/screenshots/strategy-atlas-5.png" width="32.5%" alt="사업 포트폴리오 지도 슬라이드 2" />
-  <img src="./docs/assets/screenshots/strategy-atlas-9.png" width="32.5%" alt="사업 포트폴리오 지도 슬라이드 3" />
+  <img src="./docs/assets/screenshots/strategy-atlas-3.png" width="32.5%" alt="사업 포트폴리오 지도 슬라이드 3" />
+  <img src="./docs/assets/screenshots/strategy-atlas-5.png" width="32.5%" alt="사업 포트폴리오 지도 슬라이드 5" />
+  <img src="./docs/assets/screenshots/strategy-atlas-9.png" width="32.5%" alt="사업 포트폴리오 지도 슬라이드 9" />
 </p>
 
 > 사업 구역도 한 장을 확대와 이동으로 탐색하며 포트폴리오, 성장 영역, 로드맵을 제시하는 전략 지도입니다.
 
-### [시나리오 분석 (Scenario Analysis)](./docs/templates/scenario-lab/)
+### [시나리오 분석 (Scenario Analysis)](./docs/templates/scenario-fork/)
 
 <p>
-  <img src="./docs/assets/screenshots/scenario-lab-1.png" width="32.5%" alt="시나리오 분석 슬라이드 1" />
-  <img src="./docs/assets/screenshots/scenario-lab-5.png" width="32.5%" alt="시나리오 분석 슬라이드 2" />
-  <img src="./docs/assets/screenshots/scenario-lab-8.png" width="32.5%" alt="시나리오 분석 슬라이드 3" />
+  <img src="./docs/assets/screenshots/scenario-fork-1.png" width="32.5%" alt="시나리오 분석 슬라이드 1" />
+  <img src="./docs/assets/screenshots/scenario-fork-5.png" width="32.5%" alt="시나리오 분석 슬라이드 5" />
+  <img src="./docs/assets/screenshots/scenario-fork-8.png" width="32.5%" alt="시나리오 분석 슬라이드 8" />
 </p>
 
-> 모눈 실험지 위에서 가격, 인력, 투자 변수를 조정해 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.
+> 선택마다 갈라지는 길 위에서 가격, 인력, 투자 변수를 이정표 버튼으로 바꿔 이익과 회수 시점을 재산출하는 시나리오 분석 덱입니다.
 
 ### [격식형 전략 검토 (Formal Strategy Review)](./docs/templates/navy-gold/)
 
@@ -132,24 +134,24 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/navy-gold-18.png" width="32.5%" alt="격식형 전략 검토 슬라이드 18" />
 </p>
 
-> 남색 바탕에 금색 강조를 더한 격식형 디자인입니다. 이사회, IR, 정책 보고에 적합합니다.
+> 남색 바탕에 금색 이중 괘선, 문서 머리, 각주 꼬리말을 갖춘 격식형 보고서 디자인입니다. 이사회, 투자심의, 정책 보고에 적합합니다.
 
 ### [경영진 데이터 브리핑 (Executive Data Briefing)](./docs/templates/marker-brief/)
 
 <p>
   <img src="./docs/assets/screenshots/marker-brief-1.png" width="32.5%" alt="경영진 데이터 브리핑 슬라이드 1" />
-  <img src="./docs/assets/screenshots/marker-brief-4.png" width="32.5%" alt="경영진 데이터 브리핑 슬라이드 2" />
-  <img src="./docs/assets/screenshots/marker-brief-5.png" width="32.5%" alt="경영진 데이터 브리핑 슬라이드 3" />
+  <img src="./docs/assets/screenshots/marker-brief-4.png" width="32.5%" alt="경영진 데이터 브리핑 슬라이드 4" />
+  <img src="./docs/assets/screenshots/marker-brief-5.png" width="32.5%" alt="경영진 데이터 브리핑 슬라이드 5" />
 </p>
 
-> 순백 지면에 핵심 수치 하나만 형광으로 강조하는 경영진 데이터 브리핑입니다.
+> 순백 지면에 핵심 수치 하나만 민트 형광펜으로 강조하는 경영진 데이터 브리핑입니다.
 
 ### [개조식 추진 보고서 (Bullet-point Action Plan)](./docs/templates/bulletin-navy/)
 
 <p>
   <img src="./docs/assets/screenshots/bulletin-navy-1.png" width="32.5%" alt="개조식 추진 보고서 슬라이드 1" />
-  <img src="./docs/assets/screenshots/bulletin-navy-6.png" width="32.5%" alt="개조식 추진 보고서 슬라이드 2" />
-  <img src="./docs/assets/screenshots/bulletin-navy-8.png" width="32.5%" alt="개조식 추진 보고서 슬라이드 3" />
+  <img src="./docs/assets/screenshots/bulletin-navy-6.png" width="32.5%" alt="개조식 추진 보고서 슬라이드 6" />
+  <img src="./docs/assets/screenshots/bulletin-navy-8.png" width="32.5%" alt="개조식 추진 보고서 슬라이드 8" />
 </p>
 
 > 네이비 헤더와 보고 단계 표시 위에 □ ○ - ※ 개조식으로 구성한 결재용 추진계획 보고서입니다.
@@ -162,18 +164,18 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 <p>
   <img src="./docs/assets/screenshots/horizon-board-1.png" width="32.5%" alt="이사회 의결 문서 슬라이드 1" />
-  <img src="./docs/assets/screenshots/horizon-board-5.png" width="32.5%" alt="이사회 의결 문서 슬라이드 2" />
-  <img src="./docs/assets/screenshots/horizon-board-8.png" width="32.5%" alt="이사회 의결 문서 슬라이드 3" />
+  <img src="./docs/assets/screenshots/horizon-board-5.png" width="32.5%" alt="이사회 의결 문서 슬라이드 5" />
+  <img src="./docs/assets/screenshots/horizon-board-8.png" width="32.5%" alt="이사회 의결 문서 슬라이드 8" />
 </p>
 
-> 상아색 지면에 먹색 세리프 결론을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.
+> 상아색 지면에 먹색 고딕 결론 문장을 배치하고, 주홍 인장으로 의결 요청을 표시하는 이사회 문서입니다.
 
 ### [이사회 사전 자료 (Board Pre-read)](./docs/templates/board-preread/)
 
 <p>
   <img src="./docs/assets/screenshots/board-preread-1.png" width="32.5%" alt="이사회 사전 자료 슬라이드 1" />
-  <img src="./docs/assets/screenshots/board-preread-4.png" width="32.5%" alt="이사회 사전 자료 슬라이드 2" />
-  <img src="./docs/assets/screenshots/board-preread-8.png" width="32.5%" alt="이사회 사전 자료 슬라이드 3" />
+  <img src="./docs/assets/screenshots/board-preread-4.png" width="32.5%" alt="이사회 사전 자료 슬라이드 4" />
+  <img src="./docs/assets/screenshots/board-preread-8.png" width="32.5%" alt="이사회 사전 자료 슬라이드 8" />
 </p>
 
 > 도표 번호와 주석을 갖추고 결정 요청으로 마무리하는 이사회 사전 배포 자료입니다.
@@ -182,8 +184,8 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 <p>
   <img src="./docs/assets/screenshots/risk-mono-1.png" width="32.5%" alt="리스크 위원회 보고 슬라이드 1" />
-  <img src="./docs/assets/screenshots/risk-mono-3.png" width="32.5%" alt="리스크 위원회 보고 슬라이드 2" />
-  <img src="./docs/assets/screenshots/risk-mono-4.png" width="32.5%" alt="리스크 위원회 보고 슬라이드 3" />
+  <img src="./docs/assets/screenshots/risk-mono-3.png" width="32.5%" alt="리스크 위원회 보고 슬라이드 3" />
+  <img src="./docs/assets/screenshots/risk-mono-4.png" width="32.5%" alt="리스크 위원회 보고 슬라이드 4" />
 </p>
 
 > 먹색과 회색에 신호색 하나로 한도 대비 잔여 여력을 측정하는 리스크위원회 보고서입니다.
@@ -197,7 +199,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 <p>
   <img src="./docs/assets/screenshots/quarter-trace-1.png" width="32.5%" alt="분기 실적 보고 슬라이드 1" />
   <img src="./docs/assets/screenshots/quarter-trace-2.png" width="32.5%" alt="분기 실적 보고 슬라이드 2" />
-  <img src="./docs/assets/screenshots/quarter-trace-6.png" width="32.5%" alt="분기 실적 보고 슬라이드 3" />
+  <img src="./docs/assets/screenshots/quarter-trace-6.png" width="32.5%" alt="분기 실적 보고 슬라이드 6" />
 </p>
 
 > 순백 바탕에 인디고 강조색과 90도 쿼터 아크로 분기 실적과 목표 달성도를 보고합니다.
@@ -220,14 +222,14 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/calm-classic-8.png" width="32.5%" alt="연간 사업 검토 슬라이드 8" />
 </p>
 
-> 따뜻한 중립색과 클래식 서체로 정제되고 차분한 인상을 주는 디자인입니다.
+> 따뜻한 본 페이퍼와 먹색 단계, 장 다이얼과 각주 꼬리말로 차분하면서도 근거가 촘촘한 경영 보고 디자인입니다.
 
 ### [펀드 운용 보고서 (Fund Performance Report)](./docs/templates/infra-ledger/)
 
 <p>
   <img src="./docs/assets/screenshots/infra-ledger-1.png" width="32.5%" alt="펀드 운용 보고서 슬라이드 1" />
-  <img src="./docs/assets/screenshots/infra-ledger-4.png" width="32.5%" alt="펀드 운용 보고서 슬라이드 2" />
-  <img src="./docs/assets/screenshots/infra-ledger-8.png" width="32.5%" alt="펀드 운용 보고서 슬라이드 3" />
+  <img src="./docs/assets/screenshots/infra-ledger-4.png" width="32.5%" alt="펀드 운용 보고서 슬라이드 4" />
+  <img src="./docs/assets/screenshots/infra-ledger-8.png" width="32.5%" alt="펀드 운용 보고서 슬라이드 8" />
 </p>
 
 > 미색 제도 용지에 잉크 선과 표제란으로 펀드 실적을 도면처럼 정리하는 투자자 보고서입니다.
@@ -250,48 +252,48 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 <p>
   <img src="./docs/assets/screenshots/figure-report-1.png" width="32.5%" alt="산업 분석 리포트 슬라이드 1" />
-  <img src="./docs/assets/screenshots/figure-report-4.png" width="32.5%" alt="산업 분석 리포트 슬라이드 2" />
-  <img src="./docs/assets/screenshots/figure-report-8.png" width="32.5%" alt="산업 분석 리포트 슬라이드 3" />
+  <img src="./docs/assets/screenshots/figure-report-4.png" width="32.5%" alt="산업 분석 리포트 슬라이드 4" />
+  <img src="./docs/assets/screenshots/figure-report-8.png" width="32.5%" alt="산업 분석 리포트 슬라이드 8" />
 </p>
 
 > 색은 데이터에만 사용하고 모든 도표에 FIG 번호, 단위, 출처를 명기하는 산업 리포트입니다.
 
-### [시장 분석 리포트 (Market Analysis Report)](./docs/templates/amber-scope/)
+### [시장 분석 리포트 (Market Analysis Report)](./docs/templates/strata-report/)
 
 <p>
-  <img src="./docs/assets/screenshots/amber-scope-1.png" width="32.5%" alt="시장 분석 리포트 슬라이드 1" />
-  <img src="./docs/assets/screenshots/amber-scope-5.png" width="32.5%" alt="시장 분석 리포트 슬라이드 2" />
-  <img src="./docs/assets/screenshots/amber-scope-8.png" width="32.5%" alt="시장 분석 리포트 슬라이드 3" />
+  <img src="./docs/assets/screenshots/strata-report-1.png" width="32.5%" alt="시장 분석 리포트 슬라이드 1" />
+  <img src="./docs/assets/screenshots/strata-report-5.png" width="32.5%" alt="시장 분석 리포트 슬라이드 5" />
+  <img src="./docs/assets/screenshots/strata-report-8.png" width="32.5%" alt="시장 분석 리포트 슬라이드 8" />
 </p>
 
-> 인디고 블랙 바탕에 앰버 단색과 계측선으로 핵심 구간을 부각하는 시장 리포트입니다.
+> 얼음빛 바탕에 두께가 값에 비례하는 청회색 층을 쌓고, 결론을 실은 층 하나만 주홍으로 칠한 시장 리포트입니다.
 
-### [AI 전환 기술 보고 (AI Transformation Tech Report)](./docs/templates/signal-dark/)
+### [AI 전환 기술 보고 (AI Transformation Tech Report)](./docs/templates/switch-grid/)
 
 <p>
-  <img src="./docs/assets/screenshots/signal-dark-1.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 1" />
-  <img src="./docs/assets/screenshots/signal-dark-4.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 2" />
-  <img src="./docs/assets/screenshots/signal-dark-8.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 3" />
+  <img src="./docs/assets/screenshots/switch-grid-1.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 1" />
+  <img src="./docs/assets/screenshots/switch-grid-4.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 4" />
+  <img src="./docs/assets/screenshots/switch-grid-8.png" width="32.5%" alt="AI 전환 기술 보고 슬라이드 8" />
 </p>
 
-> 차콜 바탕에 시안 결론과 신호 파형으로 기술 지표를 경영 언어로 전환하는 보고서입니다.
+> 돌빛 바탕의 점 격자에 켜진 접점과 직각 배선을 그려, 접점 개수로 기술 지표를 읽게 하는 보고서입니다.
 
-### [시스템 구축 제안서 (System Proposal)](./docs/templates/iso-platform/)
+### [시스템 구축 제안서 (System Proposal)](./docs/templates/metro-platform/)
 
 <p>
-  <img src="./docs/assets/screenshots/iso-platform-1.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 1" />
-  <img src="./docs/assets/screenshots/iso-platform-5.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 2" />
-  <img src="./docs/assets/screenshots/iso-platform-7.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 3" />
+  <img src="./docs/assets/screenshots/metro-platform-1.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 1" />
+  <img src="./docs/assets/screenshots/metro-platform-5.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 5" />
+  <img src="./docs/assets/screenshots/metro-platform-7.png" width="32.5%" alt="시스템 구축 제안서 슬라이드 7" />
 </p>
 
-> 쿨그레이 바탕 위 30도 등각 블록으로 시스템 구조와 전환 효과를 설명하는 B2B 제안서입니다.
+> 따뜻한 흰 종이 위에 시스템은 역, 연동은 노선으로 그린 지하철 노선도로 구조와 전환 효과를 설명하는 B2B 제안서입니다.
 
 ### [ESG 임팩트 리포트 (ESG Impact Report)](./docs/templates/impact-blocks/)
 
 <p>
   <img src="./docs/assets/screenshots/impact-blocks-1.png" width="32.5%" alt="ESG 임팩트 리포트 슬라이드 1" />
-  <img src="./docs/assets/screenshots/impact-blocks-4.png" width="32.5%" alt="ESG 임팩트 리포트 슬라이드 2" />
-  <img src="./docs/assets/screenshots/impact-blocks-8.png" width="32.5%" alt="ESG 임팩트 리포트 슬라이드 3" />
+  <img src="./docs/assets/screenshots/impact-blocks-4.png" width="32.5%" alt="ESG 임팩트 리포트 슬라이드 4" />
+  <img src="./docs/assets/screenshots/impact-blocks-8.png" width="32.5%" alt="ESG 임팩트 리포트 슬라이드 8" />
 </p>
 
 > 흰 바탕 위 단색 블록 하나하나가 데이터 단위가 되는 연차 임팩트 리포트입니다.
@@ -300,8 +302,8 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 <p>
   <img src="./docs/assets/screenshots/isotype-review-1.png" width="32.5%" alt="인포그래픽 인력 리포트 슬라이드 1" />
-  <img src="./docs/assets/screenshots/isotype-review-4.png" width="32.5%" alt="인포그래픽 인력 리포트 슬라이드 2" />
-  <img src="./docs/assets/screenshots/isotype-review-8.png" width="32.5%" alt="인포그래픽 인력 리포트 슬라이드 3" />
+  <img src="./docs/assets/screenshots/isotype-review-4.png" width="32.5%" alt="인포그래픽 인력 리포트 슬라이드 4" />
+  <img src="./docs/assets/screenshots/isotype-review-8.png" width="32.5%" alt="인포그래픽 인력 리포트 슬라이드 8" />
 </p>
 
 > 신문지 회색 지면에 인물 기호로 인원을 집계하는 싱크탱크형 그래픽 리포트입니다.
@@ -328,7 +330,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/bw-typo-12.png" width="32.5%" alt="흑백 리서치 리포트 슬라이드 12" />
 </p>
 
-> 아이보리 지면에 흑색 활자만 사용해 색 없이 타이포그래피로 전달하는 덱입니다.
+> 아이보리 지면에 먹 한 색으로 원장 머리, 근거 띠, 대괄호 각주를 갖춘 리서치 보고서 디자인입니다. 사용자 리서치 종합, 화이트페이퍼, 정책 보고에 적합합니다.
 
 ### [리서치 에세이 (Research Essay)](./docs/templates/navy-library/)
 
@@ -358,8 +360,8 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 <p>
   <img src="./docs/assets/screenshots/sand-diagram-1.png" width="32.5%" alt="조직 진단 보고서 슬라이드 1" />
-  <img src="./docs/assets/screenshots/sand-diagram-5.png" width="32.5%" alt="조직 진단 보고서 슬라이드 2" />
-  <img src="./docs/assets/screenshots/sand-diagram-8.png" width="32.5%" alt="조직 진단 보고서 슬라이드 3" />
+  <img src="./docs/assets/screenshots/sand-diagram-5.png" width="32.5%" alt="조직 진단 보고서 슬라이드 5" />
+  <img src="./docs/assets/screenshots/sand-diagram-8.png" width="32.5%" alt="조직 진단 보고서 슬라이드 8" />
 </p>
 
 > 샌드 바탕에 갈색 선 도식과 테라코타 교차점으로 조직의 병목을 진단하는 덱입니다.
@@ -378,31 +380,31 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 <p>
   <img src="./docs/assets/screenshots/newsroom-brief-1.png" width="32.5%" alt="사내 뉴스레터 슬라이드 1" />
-  <img src="./docs/assets/screenshots/newsroom-brief-4.png" width="32.5%" alt="사내 뉴스레터 슬라이드 2" />
-  <img src="./docs/assets/screenshots/newsroom-brief-8.png" width="32.5%" alt="사내 뉴스레터 슬라이드 3" />
+  <img src="./docs/assets/screenshots/newsroom-brief-4.png" width="32.5%" alt="사내 뉴스레터 슬라이드 4" />
+  <img src="./docs/assets/screenshots/newsroom-brief-8.png" width="32.5%" alt="사내 뉴스레터 슬라이드 8" />
 </p>
 
-> 신문 용지에 제호와 단 괘선, 세리프 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.
+> 신문 용지에 제호와 단 괘선, 굵은 고딕 헤드라인으로 월간 소식을 1면처럼 편집한 사내 브리핑입니다.
 
 ### [주민 설명회 자료 (Public Briefing)](./docs/templates/overlay-brief/)
 
 <p>
   <img src="./docs/assets/screenshots/overlay-brief-1.png" width="32.5%" alt="주민 설명회 자료 슬라이드 1" />
-  <img src="./docs/assets/screenshots/overlay-brief-4.png" width="32.5%" alt="주민 설명회 자료 슬라이드 2" />
-  <img src="./docs/assets/screenshots/overlay-brief-8.png" width="32.5%" alt="주민 설명회 자료 슬라이드 3" />
+  <img src="./docs/assets/screenshots/overlay-brief-4.png" width="32.5%" alt="주민 설명회 자료 슬라이드 4" />
+  <img src="./docs/assets/screenshots/overlay-brief-8.png" width="32.5%" alt="주민 설명회 자료 슬라이드 8" />
 </p>
 
 > 현행 도면 위에 계획 레이어를 한 장씩 겹쳐 변경 지점을 제시하는 공개 브리핑입니다.
 
-### [워크숍 결과 보고 (Workshop Readout)](./docs/templates/sketch-workshop/)
+### [워크숍 결과 보고 (Workshop Readout)](./docs/templates/ticket-workshop/)
 
 <p>
-  <img src="./docs/assets/screenshots/sketch-workshop-1.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 1" />
-  <img src="./docs/assets/screenshots/sketch-workshop-4.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 2" />
-  <img src="./docs/assets/screenshots/sketch-workshop-7.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 3" />
+  <img src="./docs/assets/screenshots/ticket-workshop-1.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 1" />
+  <img src="./docs/assets/screenshots/ticket-workshop-4.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 4" />
+  <img src="./docs/assets/screenshots/ticket-workshop-7.png" width="32.5%" alt="워크숍 결과 보고 슬라이드 7" />
 </p>
 
-> 크림 지면과 점 격자 위에 펜 선과 해칭으로 워크숍의 근거와 결정을 기록하는 플레이북입니다.
+> 과제 하나를 번호표 한 장으로 표시해, 워크숍에서 확정한 과제와 중단한 과제를 개수로 보여 주는 결과 보고서입니다.
 
 ### [아이디어 워크숍 보드 (Idea Workshop Board)](./docs/templates/postit-board/)
 
@@ -412,7 +414,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/postit-board-8.png" width="32.5%" alt="아이디어 워크숍 보드 슬라이드 8" />
 </p>
 
-> 파스텔 포스트잇과 손글씨가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.
+> 파스텔 포스트잇과 압정, 굵은 고딕 글자가 특징인 디자인입니다. 브레인스토밍, 워크숍에 적합합니다.
 
 ### [메모 보드 발표 (Pinned Note Deck)](./docs/templates/pin-note/)
 
@@ -422,28 +424,28 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/pin-note-11.png" width="32.5%" alt="메모 보드 발표 슬라이드 11" />
 </p>
 
-> 황색 메모지에 핀 도안과 손글씨를 더한 수공예풍 디자인입니다.
+> 황색 메모지에 안전핀 도안과 굵은 고딕 글자를 더한 수공예풍 디자인입니다.
 
 ---
 
 ## 7. 투자 유치와 IR 피치
 
-### [IR 로드쇼 (IR Roadshow)](./docs/templates/roadshow-yellow/)
+### [IR 로드쇼 (IR Roadshow)](./docs/templates/roadshow-tape/)
 
 <p>
-  <img src="./docs/assets/screenshots/roadshow-yellow-1.png" width="32.5%" alt="IR 로드쇼 슬라이드 1" />
-  <img src="./docs/assets/screenshots/roadshow-yellow-3.png" width="32.5%" alt="IR 로드쇼 슬라이드 2" />
-  <img src="./docs/assets/screenshots/roadshow-yellow-6.png" width="32.5%" alt="IR 로드쇼 슬라이드 3" />
+  <img src="./docs/assets/screenshots/roadshow-tape-1.png" width="32.5%" alt="IR 로드쇼 슬라이드 1" />
+  <img src="./docs/assets/screenshots/roadshow-tape-3.png" width="32.5%" alt="IR 로드쇼 슬라이드 3" />
+  <img src="./docs/assets/screenshots/roadshow-tape-6.png" width="32.5%" alt="IR 로드쇼 슬라이드 6" />
 </p>
 
-> 신호 황색 바탕에 흑색 패널과 숫자 드럼으로 투자 지표를 순차 제시하는 IR 로드쇼 덱입니다.
+> 설비 가동 기록 테이프의 눈금과 빈 구간으로 정지 시간, ARR, 회수 기간, 모집액을 읽게 하는 IR 로드쇼 덱입니다.
 
 ### [투자 유치 피치 (Investor Pitch)](./docs/templates/chapter-pitch/)
 
 <p>
   <img src="./docs/assets/screenshots/chapter-pitch-1.png" width="32.5%" alt="투자 유치 피치 슬라이드 1" />
-  <img src="./docs/assets/screenshots/chapter-pitch-4.png" width="32.5%" alt="투자 유치 피치 슬라이드 2" />
-  <img src="./docs/assets/screenshots/chapter-pitch-8.png" width="32.5%" alt="투자 유치 피치 슬라이드 3" />
+  <img src="./docs/assets/screenshots/chapter-pitch-4.png" width="32.5%" alt="투자 유치 피치 슬라이드 4" />
+  <img src="./docs/assets/screenshots/chapter-pitch-8.png" width="32.5%" alt="투자 유치 피치 슬라이드 8" />
 </p>
 
 > 흰 바탕에 네 가지 챕터 색과 색인 탭으로 초기 투자 피치를 장별로 구분하는 덱입니다.
@@ -486,8 +488,8 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 <p>
   <img src="./docs/assets/screenshots/keynote-mono-1.png" width="32.5%" alt="CEO 키노트 슬라이드 1" />
-  <img src="./docs/assets/screenshots/keynote-mono-4.png" width="32.5%" alt="CEO 키노트 슬라이드 2" />
-  <img src="./docs/assets/screenshots/keynote-mono-8.png" width="32.5%" alt="CEO 키노트 슬라이드 3" />
+  <img src="./docs/assets/screenshots/keynote-mono-4.png" width="32.5%" alt="CEO 키노트 슬라이드 4" />
+  <img src="./docs/assets/screenshots/keynote-mono-8.png" width="32.5%" alt="CEO 키노트 슬라이드 8" />
 </p>
 
 > 흑백 무대를 교차하며 한 장에 한 메시지를 민트 강조색으로 비추는 CEO 키노트입니다.
@@ -496,11 +498,11 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
 
 <p>
   <img src="./docs/assets/screenshots/vista-cinema-1.png" width="32.5%" alt="10년 비전 발표 슬라이드 1" />
-  <img src="./docs/assets/screenshots/vista-cinema-4.png" width="32.5%" alt="10년 비전 발표 슬라이드 2" />
-  <img src="./docs/assets/screenshots/vista-cinema-8.png" width="32.5%" alt="10년 비전 발표 슬라이드 3" />
+  <img src="./docs/assets/screenshots/vista-cinema-4.png" width="32.5%" alt="10년 비전 발표 슬라이드 4" />
+  <img src="./docs/assets/screenshots/vista-cinema-8.png" width="32.5%" alt="10년 비전 발표 슬라이드 8" />
 </p>
 
-> 흑색 레터박스 무대에 웜 골드 단색으로 10년 비전을 장면 단위로 상영하는 키노트입니다.
+> 흑색 레터박스 무대에 차가운 청백색 하나로 10년 비전을 장면 단위로 구성한 키노트입니다.
 
 ---
 
@@ -514,7 +516,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/forest-green-8.png" width="32.5%" alt="브랜드 전략 제안 슬라이드 8" />
 </p>
 
-> 짙은 녹색 바탕에 크림색 글자를 쓴 디자인입니다. 자연, 웰니스 브랜드에 적합합니다.
+> 짙은 숲 녹색과 크림색 장을 번갈아 쓰고 빨강 하나로 결론을 짚는 디자인입니다. 나이테 진행 표시와 빨간 줄기 괘선이 장의 흐름을 이끌어 브랜드 전환, 자문 보고에 적합합니다.
 
 ### [브랜드 리뉴얼 제안 (Rebrand Proposal)](./docs/templates/black-yellow/)
 
@@ -524,7 +526,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/black-yellow-8.png" width="32.5%" alt="브랜드 리뉴얼 제안 슬라이드 8" />
 </p>
 
-> 흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 디자인 스튜디오의 강렬한 인상입니다.
+> 흑색 바탕에 황색 글자를 쓴 고대비 디자인입니다. 재단선과 스펙 머리로 디자인 스튜디오의 제안서 인상을 만듭니다.
 
 ### [컬러 블록 제안서 (Color Block Proposal)](./docs/templates/color-block/)
 
@@ -564,7 +566,7 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/olive-modern-8.png" width="32.5%" alt="제품 출시 리뷰 슬라이드 8" />
 </p>
 
-> 올리브색 바탕에 크림과 주황 강조색을 쓴 디자인입니다. 건축, 인테리어, 공예 브랜드에 적합합니다.
+> 올리브 녹색 바탕에 크림 밝은 장과 주황 강조를 쓴 제품 리뷰 디자인입니다. 재단 매트 격자와 자 눈금 머리가 특징이며, 제품 출시 점검, 공방과 디자인 브랜드 보고에 적합합니다.
 
 ### [UX 디자인 리뷰 (UX Design Review)](./docs/templates/soft-neumorph/)
 
@@ -632,49 +634,31 @@ AI가 만든 슬라이드 문장은 번역투보다 과압축으로 어색해집
   <img src="./docs/assets/screenshots/windows-95-8.png" width="32.5%" alt="레트로 윈도우 리뷰 슬라이드 8" />
 </p>
 
-> 회색 창과 픽셀 서체까지 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.
+> 회색 창과 제목 표시줄로 1990년대 윈도우 화면을 재현한 복고풍 디자인입니다.
 
 ---
 
 ## 업데이트 내역
 
-### v2.4 (2026-12-06)
-템플릿을 50종으로 늘렸습니다. 새 템플릿 23종을 더하고 8종은 보관했습니다. 사이트 상단에 차트 메뉴를 열어 경영 보고에 쓰는 차트 50종을 모았고, 차트마다 프롬프트를 복사해 내 데이터로 다시 그릴 수 있게 했습니다. 50종 모두 헤드라인을 한 줄 44~48px로 맞추는 등 타이포와 간격 규칙을 통일했고, 세로 스크롤로 훑어보다가 전체화면 발표로 바로 넘어가는 보기를 넣었습니다.
-
-사이트 카드와 이 README의 갤러리를 비슷한 용도끼리 열한 묶음으로 다시 배치했습니다. 맨 앞은 전략 컨설팅 보고서입니다. README에는 차트 50종 목록을 갈래별로 실었습니다. 저장소 주소가 `github.com/airoasting/slide`로 바뀌어 안내 문구와 사이트 링크를 함께 고쳤습니다. 스킬 버전은 1.2.0입니다.
-
-### v2.3 (2026-11-29)
-사이트에서 받는 프롬프트를 단독으로 쓸 수 있게 바꿨습니다. 템플릿마다 규칙(`prompt.md`)에 원본 HTML과 형제 파일을 부록으로 붙인 `prompt-bundle.md`를 만들고, 사이트의 복사와 내려받기 버튼이 이 파일을 내주도록 했습니다. 이제 프롬프트 하나만 AI에게 줘도 디자인을 짐작해 다시 그리지 않고 원본을 복제합니다. 형식을 말하지 않으면 PPTX 대신 HTML로 만들도록 기본값을 되돌렸고, 맥킨지·베인·BCG·커니 템플릿은 회사 이름으로도 찾히게 했습니다.
-
-35종 모두 창 비율과 상관없이 16:9로 보이게 바꿨습니다. 창을 채우던 27종은 16:9 무대 안에 넣고 크기 단위를 창 기준(vw·vh)에서 무대 기준(cqw·cqh)으로 옮겼습니다. 16:9 창에서는 요소 위치가 이전과 같습니다. 모든 템플릿 우측 하단에 전체화면 버튼(F 키)을 넣었고, `deck-stage` 조작 바에서는 R 키 표시를 빼고 맨 오른쪽에 전체화면 버튼을 붙였습니다. PDF로 인쇄하면 16:9 쪽으로 나오고, 사이트 미리보기 이미지도 1920×1080으로 다시 찍었습니다. 프롬프트와 PPTX 규칙도 16:9(13.333×7.5인치)로 맞췄습니다.
-
-### v2.2 (2026-09-10)
-컨설팅 펌 갈래에 `kearney-purple`(커니 퍼플)을 추가했습니다. 좌측 퍼플 레일과 가는 대형 숫자, 브리지 차트·하비볼 평가표·리스크 히트맵 레이아웃으로 운영·조달 혁신 보고를 겨냥합니다. 총 35종을 유지하기 위해 `floral-pastel`(꽃그림 파스텔)은 뺐습니다.
-
-### v2.1 (2026-07-04)
-35개 템플릿의 예시 카피를 사람이 쓴 문장으로 다듬어 AI 특유의 번역투와 상투구를 걷어냈습니다. `slide-library` 스킬은 산출물의 §1~§10 골격을 명확히 정의하고 색·폰트 추출 방법까지 담아 완성도를 높였습니다.
-
-### v2.0 (2026-05-23)
-모바일 사용성과 디테일 마감을 마쳤고, 저장소를 외부 공개에 맞게 정리했습니다. 이 버전부터는 누구나 그대로 클론해 바로 쓸 수 있습니다.
-
-### v1.2 (2026-05-19)
-모바일 추천 영역을 가로 스크롤 카루셀로 바꿨고, 인덱스 페이지의 깨진 링크와 누락된 템플릿을 채웠습니다. 사용자가 둘러보는 동선이 한결 매끄러워졌습니다.
-
-### v1.1 (2026-05-16)
-warm-cream 템플릿의 브랜드를 AI ROASTING으로 통일했고, 한국어 카피를 실제 서울 화법으로 다시 썼습니다. tri-color-magazine에는 호스트 색과 슬라이드 색이 함께 바뀌는 트랜지션을 넣어 매거진 톤 템플릿의 완성도를 끌어올렸습니다.
-
-### v1.0 (2026-05-15)
-산출물 기본 형식을 HTML에서 PPTX로 바꿨고, 기존 슬라이드를 분석해 시스템 프롬프트를 역추출하는 `slide-library` 스킬을 추가했습니다. 인덱스 페이지는 레트로 카세트 톤으로 다시 디자인했고, 사이트 제목도 `AI ROASTING · Slide Library`로 정식화했습니다. 이 시점부터 라이브러리는 단순 갤러리를 넘어 생성 도구로 확장됐습니다.
-
-### v0.2 (2026-05-11)
-모든 템플릿에 `prompt.md`를 붙였고, 그 결과 각 템플릿이 그 자체로 재사용 가능한 자산이 됐습니다. 히어로 영역은 3-up coverflow 캐러셀로 재설계했고, README와 가이드 톤은 입니다체로 통일했습니다.
-
-### v0.1 (2026-05-09, 최초 공개)
-슬라이드 라이브러리를 처음 공개했습니다. 템플릿, 스크린샷, 런타임 셋업, OG 메타까지 한 묶음으로 정리해 외부에서 바로 접근할 수 있게 만들었습니다.
+- v2.6 (2026-12-27): 50종의 문장을 전문적인 보고 말투로 다듬고 숫자와 날짜의 모순을 고쳤습니다. 용도별로 고르는 메뉴를 넣고 발표 키를 고쳤습니다. 첫 화면은 슬라이드와 차트가 한눈에 갈리도록 새로 꾸몄습니다. 프롬프트는 100개 모두 그것만 붙여 넣어도 작동하도록 고쳤습니다.
+- v2.5 (2026-12-27): 템플릿 6종을 새로 디자인하고 3종의 배색을 바꿨습니다. 차트는 색과 디자인을 새로 입혔고, 깨진 스크린샷과 공유용 대표 이미지도 고쳤습니다. 작은 화면과 PDF에서 잘리던 문제를 고쳤습니다.
+- v2.4 (2026-12-06): 템플릿을 50종으로 늘리고 차트 50종 메뉴를 열었습니다.
+- v2.3 (2026-11-29): 프롬프트 하나로 원본 디자인을 복제할 수 있게 했고, 모든 템플릿을 16:9로 맞췄습니다.
+- v2.2 (2026-09-10): 컨설팅 보고용 템플릿 1종을 추가하고 1종을 뺐습니다.
+- v2.1 (2026-07-04): 예시 카피를 자연스러운 한국어로 다듬었습니다.
+- v2.0 (2026-05-23): 모바일 화면을 정리하고 저장소를 공개했습니다.
+- v1.2 (2026-05-19): 모바일 추천 영역과 깨진 링크를 고쳤습니다.
+- v1.1 (2026-05-16): 매거진 템플릿에 색 전환 효과를 넣었습니다.
+- v1.0 (2026-05-15): 기존 덱의 디자인을 추출하는 `slide-library` 스킬을 추가했습니다.
+- v0.2 (2026-05-11): 모든 템플릿에 `prompt.md`를 붙였습니다.
+- v0.1 (2026-05-09): 처음 공개했습니다.
 
 ---
 
-> [zarazhangrui/beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates)에서 영감을 얻었습니다.
+## 참고한 오픈소스
+
+- 템플릿: [zarazhangrui/beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates)에서 영감을 얻었습니다.
+- 차트: [Junhan2/ztd-charts](https://github.com/Junhan2/ztd-charts)(MIT 라이선스)를 사용했습니다.
 
 ## License
 

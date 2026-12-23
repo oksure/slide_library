@@ -1,6 +1,6 @@
 {
   "name": "slide-library",
-  "version": "1.0.1",
+  "version": "2.6.0",
   "description": "slide library: a library of reusable HTML slide templates designed so that any coding agent can pick the right one and produce a beautiful deck on the user's behalf, automatically. Created and maintained by AI Roasting.",
   "main": "index.js",
   "scripts": {
@@ -8,16 +8,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zarazhangrui/beautiful-html-templates.git"
+    "url": "git+https://github.com/airoasting/slide.git"
   },
   "keywords": ["slide-library", "slides", "html-templates", "ai-roasting"],
   "author": "AI Roasting",
   "license": "MIT",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/zarazhangrui/beautiful-html-templates/issues"
+    "url": "https://github.com/airoasting/slide/issues"
   },
-  "homepage": "https://github.com/zarazhangrui/beautiful-html-templates#readme",
+  "homepage": "https://slide.airoasting.com",
   "devDependencies": {
     "playwright": "^1.59.1"
   }

@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `ESG 임팩트 리포트(ESG Impact Report)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `ESG 임팩트 리포트(ESG Impact Report)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -11,10 +11,15 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -30,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -51,33 +56,33 @@
 - HTML (기본값): 이 템플릿과 같은 구조의 단일 HTML 파일. 사용자가 형식을 말하지 않으면 HTML로 만든다.
 - PPTX: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10을 따른다.
 
-고르지 않을 때: 숫자 블록보다 전략 논리와 권고를 앞세우는 경영진 보고 → 대신 `mckinsey-navy`
+고르지 않을 때: 숫자 블록보다 전략 논리와 권고를 앞세우는 경영진 보고 → 대신 `consulting-deck`
 
 ## 2. 디자인 시스템 (불변)
 
 ### 2.1 컬러 토큰
 
 ```
---ink:      #22262E  /* 주축 블록, 본문, 1계열, 다크 장 배경 */
---ink-2:    #3A3F49  /* 서브타이틀, 다크 위 보조 블록 */
---muted:    #5D626B  /* 라벨, 출처, 축 (흰 바탕 대비 6:1) */
---stone:    #A9ADB4  /* 기준값, 전년 값 */
---line:     #DADBDF  /* 헤어라인 */
---tint:     #EEEFF1  /* 옅은 패널, 남은 칸 */
+--ink:      #17332C  /* 주축 블록, 본문, 1계열, 다크 장 배경 */
+--ink-2:    #2F4C44  /* 서브타이틀, 다크 위 보조 블록 */
+--muted:    #56665F  /* 라벨, 출처, 축 (흰 바탕 대비 6:1) */
+--stone:    #A6B0AB  /* 기준값, 전년 값 */
+--line:     #D8DEDA  /* 헤어라인 */
+--tint:     #EDF1EE  /* 옅은 패널, 남은 칸 */
 --paper:    #FFFFFF  /* 기본 바탕 */
---amber:    #E9A11B  /* 장당 강조 1곳, 결론 값만 */
---amber-d:  #9A6508  /* 흰 바탕 위 앰버 글자 */
---amber-t:  #FBEFD6
---petrol:   #1F6F8B  /* 대비 블록, 2계열, 바람직한 방향(달성 태그) */
---petrol-2: #6FA4B8  /* 3계열 */
---petrol-t: #DDEBF0  /* 페트롤 틴트 패널 */
+--lime:    #C5DD3A  /* 장당 강조 1곳, 결론 값만 */
+--lime-d:  #5C6E00  /* 흰 바탕 위 라임 글자 */
+--lime-t:  #F2F7D3
+--iris:   #5560B5  /* 대비 블록, 2계열, 바람직한 방향(달성 태그) */
+--iris-2: #A0A8DC  /* 3계열 */
+--iris-t: #E5E7F6  /* 아이리스 틴트 패널 */
 --alert:    #B83A26  /* 목표 미달, 바람직하지 않은 방향만 */
 --alert-t:  #F6E0DA
 ```
 
 - 색은 위 변수만 쓴다. 4번째 계열 색을 만들지 않는다. 계열이 셋을 넘으면 `--stone`, `--tint` 명도로 나눈다.
-- 앰버는 장마다 결론 값 한 곳이다. 앰버 위 글자는 `--ink`, 흰 바탕 위 앰버 글자는 `--amber-d`다.
-- 다크 장(`.slide.dark`)과 페트롤 필드 장(`.slide.field`)은 `--bg`, `--fg`, `--fg-2`, `--fg-m`, `--rule`을 다시 정의한다. 새 장도 이 변수로 칠한다.
+- 라임은 장마다 결론 값 한 곳이다. 라임 위 글자는 `--ink`, 흰 바탕 위 라임 글자는 `--lime-d`다.
+- 다크 장(`.slide.dark`)과 아이리스 필드 장(`.slide.field`)은 `--bg`, `--fg`, `--fg-2`, `--fg-m`, `--rule`을 다시 정의한다. 새 장도 이 변수로 칠한다.
 
 ### 2.2 타이포그래피
 
@@ -115,8 +120,8 @@
 시그니처는 모서리 컷 블록이다.
 
 - 데이터 블록(`.blk.cut`)은 오른쪽 위 모서리가 45도로 잘려 있다(`--cut: 1.5cqw`). 잘린 자리는 `::after` 삼각형을 배경색(`--bg`)으로 덮어 만든다.
-- 결론 값을 담은 블록 하나만 `.key`를 붙인다. 잘린 자리가 앰버 삼각으로 다시 채워진다(블록 자체가 앰버면 잉크 삼각). 한 장에 `.cut.key`는 하나다.
-- 잘린 삼각은 덱 전체에서 같은 모양으로 반복된다: 키커 칩(`.chip`, 섹션마다 잉크·페트롤·앰버), 푸터 브랜드 마크(삼각 3개), 6번 진행 띠의 앰버 컷, 표지 계단의 마지막 단. 단위 그리드 칸에는 컷을 넣지 않는다(잘린 칸은 렌더링 오류로 읽힌다).
+- 결론 값을 담은 블록 하나만 `.key`를 붙인다. 잘린 자리가 라임 삼각으로 다시 채워진다(블록 자체가 라임이면 잉크 삼각). 한 장에 `.cut.key`는 하나다.
+- 잘린 삼각은 덱 전체에서 같은 모양으로 반복된다: 키커 칩(`.chip`, 섹션마다 잉크·아이리스·라임), 푸터 브랜드 마크(삼각 3개), 6번 진행 띠의 라임 컷, 표지 계단의 마지막 단. 단위 그리드 칸에는 컷을 넣지 않는다(잘린 칸은 렌더링 오류로 읽힌다).
 - 참고 문법의 셰브론 노치는 블록과 블록을 맞물려 순서를 잇는 장치다. 이 템플릿의 컷은 블록을 잇지 않는다. 한 블록이 측정값이고, 그중 하나가 결론이라는 표시만 한다. 프로세스도 노치 화살 대신 폭이 줄어드는 가운데 정렬 블록(퍼널)과 계단(표지)으로 푼다.
 
 ### 2.5 인터랙션
@@ -124,20 +129,20 @@
 - → / Space / PageDown 다음, ← / PageUp 이전, Home / End 처음과 끝. 프레임 오른쪽 절반 클릭은 다음, 왼쪽 절반은 이전이다. 입력 요소 안에서는 키를 무시한다.
 - `window.showSlide(i)`(0부터)로 이동한다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
 - F 키와 조작 바의 버튼으로 전체화면을 켠다(`.sl-fs`).
-- 인쇄하면 한 장에 한 쪽이다. 다크·필드 장은 `@media print`의 밝은 팔레트로 바뀐다(앰버와 페트롤은 유지).
+- 인쇄하면 한 장에 한 쪽이다. 다크·필드 장은 `@media print`의 밝은 팔레트로 바뀐다(라임과 아이리스는 유지).
 
 ## 3. 슬라이드 레이아웃 카탈로그
 
 | # | 레이아웃 | 핵심 클래스 | 보여주는 것 |
 |---|---|---|---|
-| 1 | 표지 · 계단 | `.cover > .cv`, `.stairs > .stair` | 덱 제목(명사구), 주장 한 문장, 연도별 값 계단(마지막 단 앰버) |
-| 2 | 한눈에 보기 모자이크 | `#glance`, `.g-a`, `.spark`, `.g-f`, `.g-row2`, `.mtr`, `DATA.kpis` | 핵심 지표와 달성 개수. 왼쪽 대표 지표(잉크, 스파크라인), 오른쪽 위 스코어카드(앰버), 아래 줄 지표 타일(틴트). 블록 처리는 이 셋뿐이다. 모두 `DATA.kpis`에서 스크립트가 만든다 |
+| 1 | 표지 · 계단 | `.cover > .cv`, `.stairs > .stair` | 덱 제목(명사구), 주장 한 문장, 연도별 값 계단(마지막 단 라임) |
+| 2 | 한눈에 보기 모자이크 | `#glance`, `.g-a`, `.spark`, `.g-f`, `.g-row2`, `.mtr`, `DATA.kpis` | 핵심 지표와 달성 개수. 왼쪽 대표 지표(잉크, 스파크라인), 오른쪽 위 스코어카드(라임), 아래 줄 지표 타일(틴트). 블록 처리는 이 셋뿐이다. 모두 `DATA.kpis`에서 스크립트가 만든다 |
 | 3 | 추이 막대 (다크) | `.slide.dark`, `.trend > .cols > .col`, `.panel` | 연도별 실적 + 목표 막대(빗금), 연간 목표선 `.mark` |
 | 4 | 브리지 워터폴 | `.bridge > .wf > .bar`, `.ledger`, `.sharebar` | 전년 값에서 올해 값까지 증감 요인, 총·순 구분 |
 | 5 | 덤벨 비교 | `.db > .rows > .row`, `.dot`, `.seg` | 단위(사업장, 지역)별 전년 대비 변화와 전사 행 |
 | 6 | 단위 그리드 | `.unitg > .ugrid`, `.prog`, `.lg` | 한 칸 = N명, 사업별 칸 수와 목표까지 남은 칸 |
-| 7 | 가운데 정렬 퍼널 | `.fun > .stack > .tier`, `.conv` | 참여에서 성과까지 단계별 인원과 전환율. 샘플은 흰 바탕이고, 페트롤 필드 변형(`.slide.field`)도 CSS에 있다 |
-| 8 | 예산 트리맵 + 1인당 막대 | `.bud > .tm > .cell`, `.tm-band`, `.pc` | 집행액 구성(사업비 묶음 앰버 띠)과 1인당 비용 |
+| 7 | 가운데 정렬 퍼널 | `.fun > .stack > .tier`, `.conv` | 참여에서 성과까지 단계별 인원과 전환율. 샘플은 흰 바탕이고, 아이리스 필드 변형(`.slide.field`)도 CSS에 있다 |
+| 8 | 예산 트리맵 + 1인당 막대 | `.bud > .tm > .cell`, `.tm-band`, `.pc` | 집행액 구성(사업비 묶음 라임 띠)과 1인당 비용 |
 | 9 | 미달 지표 분해 미터 표 (선택) | `.sc > .tr`, `.meter`, `.tr.ng`, `.tr.tot` | 미달 지표 하나를 단위(사업장)별로 푼 실적, 목표 눈금, 판정, 주요 원인 |
 | 10 | 마무리 (다크) | `.close > .cmp`, `.steps > .st` | 내년 목표 표와 다음 단계 3개(시점, 담당) |
 
@@ -159,7 +164,7 @@
 ### 4.1 헤드라인과 서브타이틀
 
 - 표지 제목(`.cv-title`)은 명사구다. 예: "2026 임팩트 리포트". 주장은 표지 서브타이틀(`.cv-sub`) 한 문장으로 쓰고 숫자를 넣는다.
-- 본문 헤드라인(`.ttl`)은 주장 하나, 공백 제외 39자 이하, `~함` 또는 `~임`으로 끝난다. 예: "핵심 지표 5개 중 4개가 목표를 달성함(배출량은 잠정치)". 주어와 서술어를 맞추고, "~한 상태임", "~인 구조임"처럼 빈 명사에 임을 붙이지 않는다. 동사로 끝낼 수 있으면 동사로 끝낸다(예: "잠정 배출량은 40,300t으로 연간 목표를 700t 밑돎"). 헤드라인은 최대 2줄이다. 2번 헤드라인의 개수는 `<span data-kpi="n|met|miss">`로 두면 스크립트가 채운다.
+- 본문 헤드라인(`.ttl`)은 주장 하나, 공백 제외 39자 이하, `~함` 또는 `~임`으로 끝난다. 예: "핵심 지표 5개 중 4개가 목표를 달성함(배출량은 잠정치)". 주어와 서술어를 맞추고, "~한 상태임", "~인 구조임"처럼 빈 명사에 임을 붙이지 않는다. 동사로 끝낼 수 있으면 동사로 끝낸다(예: "잠정 배출량은 40,300t으로 연간 목표보다 700t 적음"). 헤드라인은 최대 2줄이다. 2번 헤드라인의 개수는 `<span data-kpi="n|met|miss">`로 두면 스크립트가 채운다.
 - 헤드라인은 한 줄을 원칙으로 한다(1600 기준 공백 제외 약 39자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 서브타이틀이나 차트에 이미 있는 기간, 단위, 수식어와 "~을 통해", "~에 따라" 같은 연결구를 빼서 뜻과 핵심 숫자를 지키며 줄인다. 문장을 바꾸면 아젠다, 요약 장에 같은 내용이 있는지 보고 함께 맞춘다. 표지와 마무리 장(data-hd-skip)은 예외다.
 - 서브타이틀(`.sub`)은 콘텐츠 영역 바로 위 한 줄, 60자 이하의 명사형이다. 문장이 아니고 `~함`, `~임`, `~다` 같은 종결을 쓰지 않는다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다. 예: "연도별 Scope 1·2 배출량과 목표(tCO2e, 2022~2030년)", "사업장별 휴업 재해 건수와 LTIR(20만 근로시간당, 2026년)". 나쁜 예: "2030년 목표까지 남은 감축량은 10,100t임"(문장).
 - 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다. 단위나 기준 시점처럼 서브타이틀에만 있던 정보는 먼저 차트나 표 제목, 축 라벨, 주석으로 옮긴다. 헤드라인 위치와 콘텐츠 시작선은 다른 장과 같게 두고 서브타이틀 자리는 비워 둔다. 새 정보(무엇을, 단위, 기준 시점)를 주는 서브타이틀은 남긴다. 샘플 덱에는 해당 장이 없다.
@@ -189,7 +194,7 @@
 
 - 블록 라벨(`.lab`)은 영문 대문자 + 한글 명사구(`.k`)다. 종결어미를 붙이지 않는다.
 - 키커는 "NN SECTION · TOPIC" 꼴이다. NN은 스크립트가 매기는 섹션 번호, SECTION은 영문 한 단어(CLIMATE, COMMUNITY, FINANCE, SAFETY), TOPIC은 영문 대문자 2~5단어로 그 장의 질문이나 형식을 말한다(5-YEAR TREND, WHERE THE MONEY WENT, WHERE THE MISS CAME FROM). 새 주제도 이 꼴로 짓는다.
-- 블록 본문(`.note`)은 한 문장, 60자 이하, `~함`/`~임`이다. 굵은 글씨로 강조하지 않고 색(`--amber-d`, `--alert`)으로만 강조한다.
+- 블록 본문(`.note`)은 한 문장, 60자 이하, `~함`/`~임`이다. 굵은 글씨로 강조하지 않고 색(`--lime-d`, `--alert`)으로만 강조한다.
 - 줄표(em dash, en dash)를 쓰지 않는다. 마이너스는 `−`(U+2212) 또는 `-`다.
 
 ## 5. 보존, 교체, 추가
@@ -217,8 +222,8 @@
 
 - 같은 블록 문법을 쓴다: 각진 솔리드 블록, 0.45cqw 간격, 블록 위 반전 글자, 결론 블록 하나에 `.cut.key`.
 - 연결선과 화살표 대신 블록 배치(폭, 높이, 칸 수)로 관계를 보여준다.
-- 매트릭스는 4개 블록 2×2, 위계는 폭이 줄어드는 블록 쌓기, 지도는 같은 크기 정사각 타일(페트롤 명도 3단계: `--petrol-t`, `--petrol-2`, `--petrol`)로 만든다.
-- 2번 모자이크 타일은 잉크 블록 하나(진입점)와 앰버 결론 블록 하나에 나머지는 `--tint`로 칠한다. 미달은 타일 색이 아니라 숫자와 미터의 `--alert`로만 표시한다.
+- 매트릭스는 4개 블록 2×2, 위계는 폭이 줄어드는 블록 쌓기, 지도는 같은 크기 정사각 타일(아이리스 명도 3단계: `--iris-t`, `--iris-2`, `--iris`)로 만든다.
+- 2번 모자이크 타일은 잉크 블록 하나(진입점)와 라임 결론 블록 하나에 나머지는 `--tint`로 칠한다. 미달은 타일 색이 아니라 숫자와 미터의 `--alert`로만 표시한다.
 - 다크 장은 덱 전체에서 3장 이하로 둔다. 샘플은 3번과 10번 두 장이다. 다크 장이 늘면 `@media print` 밝은 팔레트 규칙에 새 클래스의 색도 추가한다.
 - 검증: 새 장을 기존 장 사이에 끼웠을 때 한 덱처럼 보여야 한다.
 
@@ -232,15 +237,15 @@
 
 ## 8. 자주 하는 실수
 
-- 앰버를 한 장에 두 가지 뜻으로 쓰기. 앰버는 결론 값 하나다.
+- 라임을 한 장에 두 가지 뜻으로 쓰기. 라임은 결론 값 하나다.
 - 모든 블록에 `.key`를 붙이기. 컷은 모든 데이터 블록에, `.key`는 한 장에 하나다.
 - 슬라이드 안에 "03 / 10" 같은 쪽 번호를 두기. 쪽수는 조작 바에만 보인다.
 - 단위 그리드의 칸 수를 인원과 다르게 두기. 칸 = 인원 ÷ 한 칸 값(반올림)이다.
 - "03쪽", "01 CLIMATE" 같은 쪽·섹션 번호를 손으로 쓰기. `data-ref`와 `.sno`가 계산한다.
 - 워터폴 세로축을 잘라 놓고 표시를 빠뜨리기. `.brk` 물결과 단위 줄 안내를 함께 둔다.
-- 미달 지표를 앰버로 칠하기. 미달은 `--alert`, 달성은 `--petrol` 태그다.
+- 미달 지표를 라임으로 칠하기. 미달은 `--alert`, 달성은 `--iris` 태그다.
 - 다크 장을 4장 넘게 두기. 인쇄본이 검은 장으로 채워진다.
-- 0.95cqw보다 작은 글자, 줄표, `~습니다` 종결.
+- 0.95cqw보다 작은 글자, 줄표, `~습니다` 종결(직접 인용, 편지, 사과, 감사 인사는 예외로 `~습니다`를 쓴다).
 
 ## 9. 출력 계약
 
@@ -255,13 +260,13 @@
 1. 헤드라인은 주장 하나, 39자 이하, `~함`/`~임`인가. 표지 제목은 명사구인가.
 2. 서브타이틀은 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적은 명사형 한 줄인가. 종결어미가 없는가.
 2-1. 헤더 높이(10.4cqw, 아래 패딩 1.7cqw), 헤드라인 top 68px와 크기(2.75cqw, 800), 서브타이틀 크기(1.4cqw, 700, `--fg`), 헤드라인과 서브타이틀 사이 35px(32px 이상), 서브타이틀 위치(156px, 콘텐츠 시작선 48px 위)와 콘텐츠 영역(235px에서 825px)이 모든 콘텐츠 장에서 같은가. 콘텐츠 장 헤드라인이 모두 한 줄(공백 제외 약 39자 이내)인가.
-3. 앰버가 장마다 한 곳인가. `.cut.key`가 장마다 하나 이하인가.
+3. 라임이 장마다 한 곳인가. `.cut.key`가 장마다 하나 이하인가.
 4. 같은 숫자가 2번, 본문 장, 9번, 10번에서 같은가. 합계가 맞는가.
 5. 총과 순, 실적과 목표, 단위가 라벨에 적혀 있는가.
 6. 모든 데이터 장에 "출처:" 줄이 있는가.
 7. 이웃한 장이 같은 시각 형식이 아닌가.
 8. 주석과 출처는 12px(0.75cqw, 굵기 400)로 같고, 그 밖에 15px(0.95cqw) 미만 글자, 겹친 라벨, 잘린 글자가 없는가.
-9. 줄표 0개, `~습니다` 종결 0개인가.
+9. 줄표 0개, `~습니다` 종결 0개인가(직접 인용, 편지, 사과, 감사 인사 제외).
 10. 마무리가 목표 표 + 다음 단계 3개(시점, 담당)로 닫히는가.
 11. 푸터 브랜드가 모든 장에서 같은 문구인가.
 12. 검증 전 숫자에 "잠정" 표시가 있는가.
@@ -272,16 +277,16 @@
 
 - `python-pptx`로 만들고 슬라이드 크기는 `Inches(13.333) × Inches(7.5)`(16:9)다. HTML 한 장이 PPTX 한 장이다.
 - 색은 §2.1 hex 그대로 쓴다. 모든 런에 latin과 ea 폰트를 함께 지정한다. 모든 런의 latin과 ea를 Pretendard로 둔다(숫자 ExtraBold, 라벨 Bold, 본문 Regular). 숫자와 단위는 다른 런으로 나눈다.
-- 블록은 직사각형 도형으로, 모서리 컷은 블록 오른쪽 위에 배경색 직각삼각형(`MSO_SHAPE.RIGHT_TRIANGLE`, 회전 180도, 0.2in)을 얹어 만든다. 결론 블록은 이 삼각형을 앰버로 칠한다.
+- 블록은 직사각형 도형으로, 모서리 컷은 블록 오른쪽 위에 배경색 직각삼각형(`MSO_SHAPE.RIGHT_TRIANGLE`, 회전 180도, 0.2in)을 얹어 만든다. 결론 블록은 이 삼각형을 라임으로 칠한다.
 - 차트는 네이티브 차트를 쓴다: 추이는 묶은 세로 막대(목표 계열은 패턴 채우기), 워터폴은 투명 기준 계열 + 누적 막대, 덤벨은 가로 막대 위 사각 마커 도형, 미터는 100% 누적 가로 막대 + 100% 눈금 도형. 단위 그리드와 퍼널, 트리맵은 도형으로 그린다.
-- 범례, 격자, 값축은 숨기고 값 라벨을 직접 단다. 출처는 좌하단 9pt, 브랜드는 우하단이다. 쪽 번호는 넣지 않는다.
-- 다크 장은 배경 `#22262E`, 글자 흰색이다.
+- 범례, 격자, 값축은 숨기고 값 라벨을 직접 단다. 글자 크기는 1cqw = 9.6pt로 환산한다. 표지 제목 48pt, 헤드라인 26pt, 서브타이틀 13pt, 본문 10pt, 라벨 9pt이다. 출처는 좌하단 7pt, 브랜드는 우하단 9pt다. 쪽 번호는 넣지 않는다.
+- 다크 장은 배경 `#17332C`, 글자 흰색이다.
 
 ## 11. 우선순위
 
 1. 숫자의 정합성과 출처
 2. 한국어 카피 규칙(헤드라인 종결과 한 줄 39자, 서브타이틀 명사형)
-3. 모서리 컷 시그니처와 앰버 1곳 규칙
+3. 모서리 컷 시그니처와 라임 1곳 규칙
 4. 색, 폰트, 간격 토큰
 5. 사용자의 개별 요청
 
@@ -315,23 +320,23 @@
 /* =========================================================
    임팩트 블록 (impact-blocks) : 흰 바탕 위 솔리드 색블록이 곧 데이터 단위가 되는 연차 임팩트 리포트
    시그니처: 모서리 컷 블록. 데이터 블록은 오른쪽 위 모서리가 45도로 잘려 있고,
-   결론 값을 담은 블록 하나만 잘린 자리를 앰버 삼각으로 다시 채운다(.cut.key).
+   결론 값을 담은 블록 하나만 잘린 자리를 라임 삼각으로 다시 채운다(.cut.key).
    잘린 삼각은 키커 칩, 쪽 번호 블록, 범례 칩으로 덱 전체에 반복된다.
    ========================================================= */
 :root{
-  --ink:#22262E;      /* 주축 블록, 본문, 1계열, 다크 배경 */
-  --ink-2:#3A3F49;    /* 서브타이틀, 다크 위 보조 블록 */
-  --muted:#5D626B;    /* 라벨, 출처, 축 (흰 바탕 대비 6:1) */
-  --stone:#A9ADB4;    /* 기준값, 전년 값, 비활성 막대 */
-  --line:#DADBDF;     /* 헤어라인 */
-  --tint:#EEEFF1;     /* 옅은 패널, 남은 칸 */
+  --ink:#17332C;      /* 주축 블록, 본문, 1계열, 다크 배경 */
+  --ink-2:#2F4C44;    /* 서브타이틀, 다크 위 보조 블록 */
+  --muted:#56665F;    /* 라벨, 출처, 축 (흰 바탕 대비 6:1) */
+  --stone:#A6B0AB;    /* 기준값, 전년 값, 비활성 막대 */
+  --line:#D8DEDA;     /* 헤어라인 */
+  --tint:#EDF1EE;     /* 옅은 패널, 남은 칸 */
   --paper:#FFFFFF;    /* 기본 바탕 */
-  --amber:#E9A11B;    /* 장당 강조 1곳 (결론 값) */
-  --amber-d:#9A6508;  /* 흰 바탕 위 앰버 글자 */
-  --amber-t:#FBEFD6;  /* 앰버 틴트 */
-  --petrol:#1F6F8B;   /* 대비 블록, 2계열, 바람직한 방향 */
-  --petrol-2:#6FA4B8; /* 3계열, 보조 */
-  --petrol-t:#DDEBF0; /* 페트롤 틴트 */
+  --lime:#C5DD3A;    /* 장당 강조 1곳 (결론 값) */
+  --lime-d:#5C6E00;  /* 흰 바탕 위 라임 글자 */
+  --lime-t:#F2F7D3;  /* 라임 틴트 */
+  --iris:#5560B5;   /* 대비 블록, 2계열, 바람직한 방향 */
+  --iris-2:#A0A8DC; /* 3계열, 보조 */
+  --iris-t:#E5E7F6; /* 아이리스 틴트 */
   --alert:#B83A26;    /* 목표 미달, 바람직하지 않은 방향만 */
   --alert-t:#F6E0DA;  /* 미달 행 틴트 */
   --cut:1.5cqw;       /* 모서리 컷 크기 */
@@ -341,7 +346,7 @@
   --kr: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#E4E5E8;overflow:hidden}
+html,body{background:#E2E7E4;overflow:hidden}
 body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
 .sl-frame{background:var(--paper)}
 
@@ -349,12 +354,12 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .slide{position:absolute;inset:0;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;
   padding:3cqw 4.4cqw 0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
 .slide.active{opacity:1;visibility:visible}
-.slide.dark{--bg:var(--ink);--fg:#FFFFFF;--fg-2:#D3D6DB;--fg-m:#B4B8BF;--rule:#474C56}
+.slide.dark{--bg:var(--ink);--fg:#FFFFFF;--fg-2:#D0DAD5;--fg-m:#AFBDB6;--rule:#42605A}
 
 /* 키커: 컷 칩 + 영문 섹션 라벨 */
 .kicker{display:flex;align-items:center;gap:.7cqw;font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.16em;color:var(--fg-m);text-transform:uppercase}
 .chip{display:inline-block;width:1.05cqw;height:1.05cqw;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%);flex:none}
-.chip.a{background:var(--amber)} .chip.p{background:var(--petrol)} .chip.w{background:#fff}
+.chip.a{background:var(--lime)} .chip.p{background:var(--iris)} .chip.w{background:#fff}
 .hd{flex:none;height:var(--hd-h);display:flex;flex-direction:column;padding-bottom:1.7cqw}
 .hd>[data-hd="sub"]{margin-top:auto}
 .ttl{font-weight:800;font-size:2.75cqw;line-height:1.2;letter-spacing:-.025em;margin-top:.2cqw}
@@ -367,16 +372,16 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .ft .brand{display:flex;align-items:center;gap:.5cqw;font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.12em}
 .ft .brand .mk{display:flex;gap:.18cqw}
 .ft .brand .mk i{width:.9cqw;height:.9cqw;clip-path:polygon(0 0,100% 0,100% 100%);background:var(--ink)}
-.ft .brand .mk i:nth-child(2){background:var(--petrol)} .ft .brand .mk i:nth-child(3){background:var(--amber)}
+.ft .brand .mk i:nth-child(2){background:var(--iris)} .ft .brand .mk i:nth-child(3){background:var(--lime)}
 .dark .ft .brand .mk i:nth-child(1){background:#fff}
 
 /* ---------- 시그니처: 모서리 컷 블록 ---------- */
 .blk{position:relative;background:var(--tint);color:var(--ink)}
-.blk.ink{background:var(--ink);color:#fff} .blk.pt{background:var(--petrol);color:#fff}
-.blk.am{background:var(--amber);color:var(--ink)} .blk.ptt{background:var(--petrol-t)} .blk.al{background:var(--alert-t)}
+.blk.ink{background:var(--ink);color:#fff} .blk.ir{background:var(--iris);color:#fff}
+.blk.lm{background:var(--lime);color:var(--ink)} .blk.irt{background:var(--iris-t)} .blk.al{background:var(--alert-t)}
 .cut::after{content:"";position:absolute;top:0;right:0;width:var(--cut);height:var(--cut);background:var(--bg);clip-path:polygon(0 0,100% 0,100% 100%)}
-.cut.key::after{background:var(--amber)}
-.blk.am.cut.key::after{background:var(--ink)}
+.cut.key::after{background:var(--lime)}
+.blk.lm.cut.key::after{background:var(--ink)}
 
 /* 공통 숫자·라벨 */
 .lab{font:700 .95cqw/1.25 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.14em;text-transform:uppercase}
@@ -386,14 +391,14 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .u{font-family:var(--kr);font-weight:800;font-size:.38em;letter-spacing:0;margin-left:.15em}
 .note{font-size:1.02cqw;line-height:1.45}
 .tag{display:inline-flex;align-items:center;gap:.35cqw;padding:.3cqw .6cqw;font:700 .95cqw/1.1 var(--num);font-variant-numeric:tabular-nums;background:var(--ink);color:#fff}
-.tag.ok{background:var(--petrol)} .tag.ng{background:var(--alert)} .tag.lt{background:rgba(255,255,255,.16)}
+.tag.ok{background:var(--iris)} .tag.ng{background:var(--alert)} .tag.lt{background:rgba(255,255,255,.16)}
 
 /* ---------- 01 표지 ---------- */
 .cover{padding:3.4cqw 4.4cqw 0}
 .cv{flex:1;min-height:0;display:grid;grid-template-columns:40fr 60fr;gap:3cqw}
 .cv-left{display:flex;flex-direction:column}
 .lock{display:flex;align-items:center;gap:.6cqw;font:800 1.05cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.24em}
-.cv-eye{margin-top:auto;font-size:1.15cqw;font-weight:700;color:var(--petrol)}
+.cv-eye{margin-top:auto;font-size:1.15cqw;font-weight:700;color:var(--iris)}
 .cv-title{font-size:5cqw;line-height:1.08;font-weight:900;letter-spacing:-.04em;margin-top:1cqw}
 .cv-title .y{font-family:var(--num); font-variant-numeric: tabular-nums;font-weight:800;letter-spacing:-.03em}
 .cv-sub{font-size:1.4cqw;line-height:1.45;font-weight:600;margin-top:1.6cqw;color:var(--ink-2);max-width:36cqw}
@@ -427,12 +432,12 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .spark{position:relative;height:7cqw;margin-top:2cqw}
 .spark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .spark .dt{position:absolute;width:1cqw;height:1cqw;transform:translate(-50%,50%);background:#fff}
-.spark .dt.s{background:#8A9099}
-.spark-ax{display:flex;justify-content:space-between;margin-top:.7cqw;font:700 .95cqw/1.3 var(--num);font-variant-numeric:tabular-nums;color:#C9CCD2}
+.spark .dt.s{background:#86968F}
+.spark-ax{display:flex;justify-content:space-between;margin-top:.7cqw;font:700 .95cqw/1.3 var(--num);font-variant-numeric:tabular-nums;color:#C6D1CC}
 .spark-ax b{display:block;font-size:1.15cqw;color:#fff}
 .g-f .big{font-size:6.2cqw}
 .g-row2 .mid{margin-top:auto;font-size:2.7cqw}
-.glance .blk:not(.ink):not(.am) .note{color:var(--ink-2)}
+.glance .blk:not(.ink):not(.lm) .note{color:var(--ink-2)}
 .glance .note{font-size:1.15cqw;font-weight:600}
 .glance .tag{font-size:1.05cqw}
 .g-row2 .note{margin-top:.5cqw}
@@ -445,12 +450,12 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .trend{display:grid;grid-template-columns:8.2fr 3.8fr;gap:2.4cqw;height:100%}
 .cols{position:relative;display:flex;flex-direction:column;min-height:0}
 .cols .unit{font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--fg-m);letter-spacing:.06em;margin-bottom:.6cqw}
-.cols .plot{flex:1;min-height:0;display:flex;align-items:flex-end;gap:.9cqw;border-bottom:2px solid #8A9099;position:relative}
-.col{flex:1;position:relative;background:#5A606B}
-.col.key{background:var(--amber)}
-.col.tg{background:repeating-linear-gradient(135deg,#3B414B 0 .45cqw,#4A505B .45cqw .9cqw)}
+.cols .plot{flex:1;min-height:0;display:flex;align-items:flex-end;gap:.9cqw;border-bottom:2px solid #86968F;position:relative}
+.col{flex:1;position:relative;background:#5A756C}
+.col.key{background:var(--lime)}
+.col.tg{background:repeating-linear-gradient(135deg,#2F4B43 0 .45cqw,#42605A .45cqw .9cqw)}
 .col .val{position:absolute;bottom:100%;left:0;right:0;text-align:center;font:800 1.35cqw/1.6 var(--num);font-variant-numeric:tabular-nums;color:#fff}
-.col.key .val{color:var(--amber);bottom:calc(100% + .9cqw)}
+.col.key .val{color:var(--lime);bottom:calc(100% + .9cqw)}
 .col .mark{position:absolute;left:-.45cqw;right:-.45cqw;height:0;border-top:2px dashed #fff}
 /* 목표선 라벨은 결론 막대 안, 선 바로 아래 두 줄로 둔다(옆 막대 값 라벨과 겹치지 않게) */
 .col .mark span{position:absolute;left:.9cqw;top:.45cqw;white-space:nowrap;font:700 .95cqw/1.25 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -459,8 +464,8 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .panel{display:flex;flex-direction:column;gap:.45cqw}
 .panel .blk{flex:1;display:flex;flex-direction:column;justify-content:center}
 .panel .blk{padding:1.2cqw 1.3cqw}
-.dark .panel .blk{background:#30353E;color:#fff}
-.dark .panel .blk.am{background:var(--amber);color:var(--ink)}
+.dark .panel .blk{background:#23423A;color:#fff}
+.dark .panel .blk.lm{background:var(--lime);color:var(--ink)}
 .panel .mid{margin-top:.5cqw}
 .panel .note{margin-top:.4cqw}
 
@@ -469,11 +474,11 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .wf{display:flex;flex-direction:column;min-height:0}
 .wf .unit{font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.06em;margin-bottom:.6cqw}
 .wf .plot{flex:1;min-height:0;position:relative;border-bottom:2px solid var(--ink)}
-.wf .bar{position:absolute;background:var(--petrol)}
-.wf .bar.tot{background:var(--ink)} .wf .bar.key{background:var(--amber)} .wf .bar.up{background:var(--alert)}
+.wf .bar{position:absolute;background:var(--iris)}
+.wf .bar.tot{background:var(--ink)} .wf .bar.key{background:var(--lime)} .wf .bar.up{background:var(--alert)}
 .wf .bar .val{position:absolute;bottom:100%;left:-1cqw;right:-1cqw;text-align:center;font:800 1.35cqw/1.6 var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
 .wf .bar.dn .val{bottom:auto;top:100%}
-.wf .bar.key .val{color:var(--amber-d)}
+.wf .bar.key .val{color:var(--lime-d)}
 .wf .bar .brk{position:absolute;left:-.3cqw;right:-.3cqw;bottom:14%;height:1.1cqw;background:var(--paper);clip-path:polygon(0 35%,100% 0,100% 65%,0 100%)}
 .wf .link{position:absolute;height:0;border-top:1.5px dashed var(--stone)}
 .wf .xl{position:relative;height:3.4cqw}
@@ -498,13 +503,13 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .db .nm{font-size:1.15cqw;font-weight:700;padding-left:.8cqw}
 .db .nm small{display:block;font-size:.95cqw;font-weight:500;color:var(--muted);margin-top:.15cqw}
 .db .tr{position:relative;height:100%}
-.db .seg{position:absolute;top:50%;height:.7cqw;transform:translateY(-50%);background:var(--petrol-t)}
+.db .seg{position:absolute;top:50%;height:.7cqw;transform:translateY(-50%);background:var(--iris-t)}
 .db .dot{position:absolute;top:50%;width:1.5cqw;height:1.5cqw;transform:translate(-50%,-50%);background:var(--stone)}
 .db .dot.b{background:var(--ink)}
-.db .row.tot .dot.b{background:var(--amber)}
+.db .row.tot .dot.b{background:var(--lime)}
 .db .dv{position:absolute;top:50%;transform:translateY(-50%);font:800 1.15cqw/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
 .db .dv.a{color:var(--muted)}
-.db .row.tot .dv.b{color:var(--amber-d)}
+.db .row.tot .dv.b{color:var(--lime-d)}
 .db .dl{justify-self:end;margin-right:.6cqw}
 .db .axis{display:grid;grid-template-columns:15cqw 1fr 8cqw;border-top:2px solid var(--ink)}
 .db .axis .ticks{position:relative;height:2.2cqw}
@@ -514,15 +519,15 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .unitg{display:grid;grid-template-columns:50cqw 1fr;gap:3.2cqw;height:100%;align-items:center}
 .ugrid{width:48.5cqw;aspect-ratio:20/15;display:grid;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(15,1fr);gap:.22cqw}
 .ugrid i{background:var(--tint)}
-.ugrid i.c0{background:var(--ink)} .ugrid i.c1{background:var(--petrol)} .ugrid i.c2{background:var(--petrol-2)}
+.ugrid i.c0{background:var(--ink)} .ugrid i.c1{background:var(--iris)} .ugrid i.c2{background:var(--iris-2)}
 .ugrid i.off{visibility:hidden}
 .ug-side{display:flex;flex-direction:column;min-width:0;height:100%}
 .ug-side .big{font-size:6.6cqw}
 .ug-side .pct{margin-top:.8cqw;font-size:1.2cqw;font-weight:700}
-.ug-side .pct b{font:800 1.7cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--amber-d)}
+.ug-side .pct b{font:800 1.7cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--lime-d)}
 .prog{position:relative;height:3cqw;background:var(--tint);margin-top:3.2cqw}
-.prog .gm{position:absolute;top:-.5cqw;bottom:-.5cqw;width:.2cqw;background:var(--petrol);z-index:1}
-.prog .gm span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:.3cqw;white-space:nowrap;font-size:.95cqw;font-weight:700;color:var(--petrol)}
+.prog .gm{position:absolute;top:-.5cqw;bottom:-.5cqw;width:.2cqw;background:var(--iris);z-index:1}
+.prog .gm span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:.3cqw;white-space:nowrap;font-size:.95cqw;font-weight:700;color:var(--iris)}
 .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);display:flex;align-items:center;padding-left:.8cqw}
 .prog i span{font:800 1.1cqw/1 var(--num);font-variant-numeric:tabular-nums;color:#fff}
 .prog em{position:absolute;right:2cqw;top:50%;transform:translateY(-50%);font-style:normal;font-size:.95cqw;font-weight:700;color:var(--ink-2)}
@@ -536,8 +541,8 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .lg .v .u{font-size:1.02cqw}
 .lg .c{font:600 1.05cqw/1 var(--num);font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
 
-/* ---------- 07 퍼널 (페트롤 필드) ---------- */
-.slide.field{--bg:var(--petrol);--fg:#FFFFFF;--fg-2:#E3EEF2;--fg-m:#CFE2E9;--rule:rgba(255,255,255,.3)}
+/* ---------- 07 퍼널 (아이리스 필드) ---------- */
+.slide.field{--bg:var(--iris);--fg:#FFFFFF;--fg-2:#E9EBF8;--fg-m:#E9EBF8;--rule:rgba(255,255,255,.3)}
 .field .ft .brand .mk i:nth-child(1){background:#fff} .field .ft .brand .mk i:nth-child(2){background:var(--ink)}
 .fun{display:grid;grid-template-columns:1fr 13cqw;gap:2cqw;height:100%}
 .fun .stack{display:flex;flex-direction:column;gap:.4cqw;min-height:0}
@@ -546,17 +551,17 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .fun .tb .n{font-size:1.1cqw;font-weight:700;white-space:nowrap}
 .fun .tb .v{font:800 1.9cqw/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fun .tb .v .u{font-size:.55em}
-.fun .tier.key .tb{background:var(--amber);color:var(--ink)}
-.fun .tier.s1 .tb{background:var(--ink-2)} .fun .tier.s2 .tb{background:var(--petrol)} .fun .tier.s3 .tb{background:var(--petrol-2);color:var(--ink)}
+.fun .tier.key .tb{background:var(--lime);color:var(--ink)}
+.fun .tier.s1 .tb{background:var(--ink-2)} .fun .tier.s2 .tb{background:var(--iris)} .fun .tier.s3 .tb{background:var(--iris-2);color:var(--ink)}
 .fun .conv{display:flex;flex-direction:column;gap:.4cqw}
 .fun .conv div{flex:1;display:flex;flex-direction:column;justify-content:center;border-left:2px solid var(--rule);padding-left:1cqw}
 .fun .conv b{font:800 1.7cqw/1 var(--num);font-variant-numeric:tabular-nums}
 .fun .conv span{font-size:.95cqw;color:var(--fg-2);margin-top:.3cqw}
-.fun .conv .key b{color:var(--amber-d)}
-/* 페트롤 필드 변형(.slide.field): 흰 블록 단계 */
-.field .fun .tb{background:#fff;color:var(--ink)} .field .fun .tier.key .tb{background:var(--amber)}
-.field .fun .tier.s1 .tb{background:#E5EFF3} .field .fun .tier.s2 .tb{background:#CFE2E9} .field .fun .tier.s3 .tb{background:#B9D5E0}
-.field .fun .conv div{border-left-color:rgba(255,255,255,.45)} .field .fun .conv .key b{color:var(--amber)}
+.fun .conv .key b{color:var(--lime-d)}
+/* 아이리스 필드 변형(.slide.field): 흰 블록 단계 */
+.field .fun .tb{background:#fff;color:var(--ink)} .field .fun .tier.key .tb{background:var(--lime)}
+.field .fun .tier.s1 .tb{background:#E9EBF8} .field .fun .tier.s2 .tb{background:#D5D9F1} .field .fun .tier.s3 .tb{background:#C0C6EA}
+.field .fun .conv div{border-left-color:rgba(255,255,255,.45)} .field .fun .conv .key b{color:var(--lime)}
 .fun .conv .hd0 b{font-size:1cqw;font-family:var(--num); font-variant-numeric: tabular-nums;letter-spacing:.14em}
 
 /* ---------- 08 예산 트리맵 ---------- */
@@ -580,8 +585,8 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .pc .blk{margin-top:auto;padding:1.2cqw 1.3cqw}
 .pc .blk .mid{margin-top:.5cqw}
 .pc .blk .note{margin-top:.4cqw}
-.pc .avg{position:absolute;top:-.8cqw;bottom:-.6cqw;border-left:2px dashed var(--amber-d)}
-.pc .avg span{position:absolute;bottom:100%;left:-6cqw;width:12cqw;text-align:center;font-size:.95cqw;font-weight:700;color:var(--amber-d)}
+.pc .avg{position:absolute;top:-.8cqw;bottom:-.6cqw;border-left:2px dashed var(--lime-d)}
+.pc .avg span{position:absolute;bottom:100%;left:-6cqw;width:12cqw;text-align:center;font-size:.95cqw;font-weight:700;color:var(--lime-d)}
 .pc .note{color:var(--ink-2);margin-top:1cqw}
 
 /* ---------- 09 미달 지표 분해 미터 표 ---------- */
@@ -617,68 +622,88 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 .cmp .hd2,.cmp .r{display:grid;grid-template-columns:1fr 8.5cqw 8.5cqw;gap:.45cqw}
 .cmp .hd2 span{padding:.6cqw .9cqw;font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.1em;color:var(--fg-m)}
 .cmp .hd2 span:nth-child(2),.cmp .hd2 span:nth-child(3){text-align:right}
-.cmp .hd2 .tg{background:var(--petrol);color:#fff}
+.cmp .hd2 .tg{background:var(--iris);color:#fff}
 .cmp .rs{flex:1;display:flex;flex-direction:column;gap:.45cqw;margin-top:.45cqw}
 .cmp .r{flex:1}
-.cmp .r>div{display:flex;align-items:center;padding:0 .9cqw;background:#30353E}
+.cmp .r>div{display:flex;align-items:center;padding:0 .9cqw;background:#23423A}
 .cmp .r .n{font-size:1.1cqw;font-weight:700}
 .cmp .r .n small{font-size:.95cqw;font-weight:500;color:var(--fg-m);margin-left:.5cqw}
 .cmp .r .a,.cmp .r .t{justify-content:flex-end;font:800 1.5cqw/1 var(--num);font-variant-numeric:tabular-nums}
-.cmp .r .a{color:#D3D6DB}
-.cmp .r .t{background:#3E444F}
-.cmp .r.key .t{background:var(--amber);color:var(--ink)}
+.cmp .r .a{color:#D0DAD5}
+.cmp .r .t{background:#34554B}
+.cmp .r.key .t{background:var(--lime);color:var(--ink)}
 .steps{display:flex;flex-direction:column;gap:.45cqw}
-.steps .st{flex:1;display:grid;grid-template-columns:7.6cqw 1fr;background:#30353E}
-.steps .when{background:var(--petrol);display:flex;flex-direction:column;justify-content:center;padding:0 .9cqw;font:800 1.5cqw/1.1 var(--num);font-variant-numeric:tabular-nums}
+.steps .st{flex:1;display:grid;grid-template-columns:7.6cqw 1fr;background:#23423A}
+.steps .when{background:var(--iris);display:flex;flex-direction:column;justify-content:center;padding:0 .9cqw;font:800 1.5cqw/1.1 var(--num);font-variant-numeric:tabular-nums}
 .steps .when small{font:700 .95cqw/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.1em;margin-bottom:.35cqw;opacity:.9}
 .steps .what{padding:1cqw 1.2cqw;display:flex;flex-direction:column;justify-content:center}
 .steps .what b{font-size:1.15cqw;font-weight:700;line-height:1.4}
 .steps .what span{font-size:.98cqw;color:var(--fg-m);margin-top:.35cqw}
 .steps .st.cut::after{background:var(--ink)}
-.steps .st.cut.key::after{background:var(--amber)}
+.steps .st.cut.key::after{background:var(--lime)}
 
 @media print{
   html,body{background:#fff;overflow:visible}
   .slide{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;width:100%;height:100cqh;break-after:page;transition:none}
-  /* 인쇄용 밝은 팔레트: 다크·필드 장(03, 07, 10)을 종이 바탕으로 바꾼다. 앰버와 페트롤은 유지 */
+  /* 인쇄용 밝은 팔레트: 다크·필드 장(03, 07, 10)을 종이 바탕으로 바꾼다. 라임과 아이리스는 유지 */
   .slide.dark,.slide.field{--bg:#fff;--fg:var(--ink);--fg-2:var(--ink-2);--fg-m:var(--muted);--rule:var(--line)}
   .dark .chip.w,.field .chip.w{background:var(--ink)}
   .dark .ft .brand .mk i:nth-child(1),.field .ft .brand .mk i:nth-child(1){background:var(--ink)}
-  .field .ft .brand .mk i:nth-child(2){background:var(--petrol)}
-  .col .val{color:var(--ink)} .col.key .val{color:var(--amber-d)}
+  .field .ft .brand .mk i:nth-child(2){background:var(--iris)}
+  .col .val{color:var(--ink)} .col.key .val{color:var(--lime-d)}
   .col .mark{border-top-color:var(--ink)} .col .mark span{color:var(--ink)}
   .dark .panel .blk{background:var(--tint);color:var(--ink)}
-  .cmp .r>div{background:var(--tint)} .cmp .r .a{color:var(--ink-2)} .cmp .r .t{background:#DDE0E4}
+  .cmp .r>div{background:var(--tint)} .cmp .r .a{color:var(--ink-2)} .cmp .r .t{background:#DBE2DE}
   .steps .st{background:var(--tint)} .steps .when{color:#fff} .steps .st.cut::after{background:#fff}
-  .field .fun .tb{background:var(--petrol-t)} .field .fun .tier.s1 .tb{background:#CFE2E9} .field .fun .tier.s2 .tb{background:#B9D5E0} .field .fun .tier.s3 .tb{background:#A3C7D5}
-  .field .fun .tier.key .tb{background:var(--amber)}
-  .field .fun .conv div{border-left-color:var(--line)} .field .fun .conv .key b{color:var(--amber-d)}
+  .field .fun .tb{background:var(--iris-t)} .field .fun .tier.s1 .tb{background:#D5D9F1} .field .fun .tier.s2 .tb{background:#C0C6EA} .field .fun .tier.s3 .tb{background:#AAB2E1}
+  .field .fun .tier.key .tb{background:var(--lime)}
+  .field .fun .conv div{border-left-color:var(--line)} .field .fun .conv .key b{color:var(--lime-d)}
 }
 </style>
 <style id="sl-169">
-  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
-     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
-  html, body { height: 100%; }
-  .sl-frame {
-    position: fixed; inset: 0; margin: auto;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    container-type: size;
-    contain: layout;
-    overflow: hidden;
-  }
-  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
-  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
-  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
-  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
-  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
-  @page { size: 1600px 900px; margin: 0; }
-  @media print {
-    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
-  }
+html, body { height: 100%; }
+.sl-frame {
+position: fixed; inset: 0; margin: auto;
+width: min(100vw, calc(100vh * 16 / 9));
+height: min(100vh, calc(100vw * 9 / 16));
+container-type: size;
+contain: layout;
+overflow: hidden;
+}
+html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+@media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+.sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+}
 </style>
+<style id="sl-fit">
+@media screen {
+html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+}
+</style>
+<script id="sl-fit-js">
+(function () {
+var root = document.documentElement;
+function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+function fit() {
+var w = root.clientWidth || innerWidth, h = innerHeight;
+var k = Math.min(w / 1600, h / 900);
+var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+}
+fit();
+addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
@@ -722,18 +747,18 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide dark" data-name="trend" data-sec="CLIMATE">
   <header class="hd">
     <div class="kicker"><i class="chip w"></i><span><span class="sno"></span> CLIMATE · 5-YEAR TREND</span></div>
-    <h2 class="ttl" data-hd="title">잠정 배출량은 40,300t으로 연간 목표를 700t 밑돎</h2>
+    <h2 class="ttl" data-hd="title">잠정 배출량은 40,300t으로 연간 목표보다 700t 적음</h2>
     <p class="sub" data-hd="sub">연도별 Scope 1·2 배출량과 목표(tCO2e, 2022~2030년)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="trend">
       <div class="cols">
-        <div class="unit">SCOPE 1·2 배출량, tCO2e (빗금 = 목표). Scope 3(가치사슬 배출)는 이번 집계에 넣지 않음</div>
+        <div class="unit">SCOPE 1·2 배출량, tCO2e (빗금 = 목표). Scope 3(가치사슬 배출)는 이번 집계에서 제외함</div>
         <div class="plot" id="trPlot"></div>
         <div class="xl" id="trXl"></div>
       </div>
       <div class="panel">
-        <div class="blk am cut key"><div class="lab">VS 2022 <span class="k">· 기준연도 대비</span></div><div class="mid" id="trP1"></div><div class="note" id="trN1"></div></div>
+        <div class="blk lm cut key"><div class="lab">VS 2022 <span class="k">· 기준연도 대비</span></div><div class="mid" id="trP1"></div><div class="note" id="trN1"></div></div>
         <div class="blk"><div class="lab">VS 2025 <span class="k">· 전년 대비</span></div><div class="mid" id="trP2"></div><div class="note" id="trN2"></div></div>
         <div class="blk"><div class="lab">TO 2030 <span class="k">· 남은 감축량</span></div><div class="mid" id="trP3"></div><div class="note" id="trN3"></div></div>
       </div>
@@ -746,7 +771,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide" data-name="bridge" data-sec="CLIMATE">
   <header class="hd">
     <div class="kicker"><i class="chip"></i><span><span class="sno"></span> CLIMATE · REDUCTION BRIDGE</span></div>
-    <h2 class="ttl" data-hd="title">총감축 3,900t의 54%가 재생에너지 PPA 전환에서 나옴</h2>
+    <h2 class="ttl" data-hd="title">총감축 3,900t의 54%를 재생에너지 PPA 전환으로 달성함</h2>
     <p class="sub" data-hd="sub">2025년 대비 2026년 배출량 변동의 요인별 기여(tCO2e)</p>
   </header>
   <div class="body" data-hd="body">
@@ -757,7 +782,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
         <div class="xl" id="wfXl"></div>
       </div>
       <div class="ledger">
-        <div class="blk ptt"><span class="lab"><span class="k">총감축</span></span><span class="mid" id="lgGross"></span></div>
+        <div class="blk irt"><span class="lab"><span class="k">총감축</span></span><span class="mid" id="lgGross"></span></div>
         <div class="blk al"><span class="lab"><span class="k">생산량 증가분</span></span><span class="mid" style="color:var(--alert)" id="lgUp"></span></div>
         <div class="blk ink cut key"><span class="lab"><span class="k">순감축</span></span><span class="mid" id="lgNet"></span></div>
         <div class="share">
@@ -775,12 +800,12 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide" data-name="sites" data-sec="CLIMATE">
   <header class="hd">
     <div class="kicker"><i class="chip"></i><span><span class="sno"></span> CLIMATE · RENEWABLES BY SITE</span></div>
-    <h2 class="ttl" data-hd="title">전사 재생에너지 비율은 38%로 1년 새 12%p 높아짐</h2>
+    <h2 class="ttl" data-hd="title">전사 재생에너지 비율은 38%로 전년 대비 12%p 상승함</h2>
     <p class="sub" data-hd="sub">사업장별 재생에너지 비율과 전사 기여(%, %p, 2025년 대비 2026년)</p>
   </header>
   <div class="body" data-hd="body">
     <div class="db">
-      <div class="legend"><span><i style="background:var(--stone)"></i>2025년</span><span><i style="background:var(--ink)"></i>2026년</span><span><i style="background:var(--amber)"></i>2026년 전사</span><span class="best" id="dbBest"></span></div>
+      <div class="legend"><span><i style="background:var(--stone)"></i>2025년</span><span><i style="background:var(--ink)"></i>2026년</span><span><i style="background:var(--lime)"></i>2026년 전사</span><span class="best" id="dbBest"></span></div>
       <div class="rows" id="dbRows"></div>
       <div class="axis"><span></span><div class="ticks" id="dbTicks"></div><span></span></div>
     </div>
@@ -792,7 +817,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
 <section class="slide" data-name="reach" data-sec="COMMUNITY">
   <header class="hd">
     <div class="kicker"><i class="chip p"></i><span><span class="sno"></span> COMMUNITY · ONE SQUARE = <span id="ugUnitK"></span> PEOPLE</span></div>
-    <h2 class="ttl" data-hd="title">사회공헌 수혜자는 24,600명으로 2026년 목표 24,000명을 넘음</h2>
+    <h2 class="ttl" data-hd="title">사회공헌 수혜자는 24,600명으로 2026년 목표 24,000명을 초과함</h2>
     <p class="sub" data-hd="sub">사업별 사회공헌 수혜자와 2027년 목표 대비 진척(명, 2026년)</p>
   </header>
   <div class="body" data-hd="body">
@@ -811,11 +836,11 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
   <footer class="ft"><span class="src">출처: 해솔재단 사업관리시스템(가상), 사업별 실참여자 합계(중복 제외), 2026.12.31 기준</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
 </section>
 
-<!-- 07 청년 그린잡 퍼널 (페트롤 필드) -->
+<!-- 07 청년 그린잡 퍼널 (아이리스 필드) -->
 <section class="slide" data-name="funnel" data-sec="COMMUNITY">
   <header class="hd">
     <div class="kicker"><i class="chip a"></i><span><span class="sno"></span> COMMUNITY · GREEN JOB FUNNEL</span></div>
-    <h2 class="ttl" data-hd="title">청년 그린잡 취업자 1,240명 중 81.5%가 6개월 넘게 근속함</h2>
+    <h2 class="ttl" data-hd="title">청년 그린잡 취업자 1,240명 중 81.5%가 6개월 이상 근속함</h2>
     <p class="sub" data-hd="sub">청년 그린잡 단계별 인원과 전 단계 대비 전환율(명, %, 2026년)</p>
   </header>
   <div class="body" data-hd="body">
@@ -824,14 +849,14 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
       <div class="conv" id="funConv"></div>
     </div>
   </div>
-  <footer class="ft"><span class="src">출처: 해솔재단 청년 그린잡 사업단(가상), 취업 = 수료 후 6개월 내 고용보험 가입, 2026.12.31 기준</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
+  <footer class="ft"><span class="src">출처: 해솔재단 청년 그린잡 사업단(가상), 취업 = 2026년 6월 말까지 고용보험 가입, 근속은 2026.12.31 확인</span><span class="brand"><span class="mk"><i></i><i></i><i></i></span>HAESOL IMPACT REPORT 2026</span></footer>
 </section>
 
 <!-- 08 사회공헌 예산 트리맵 -->
 <section class="slide" data-name="budget" data-sec="FINANCE">
   <header class="hd">
     <div class="kicker"><i class="chip p"></i><span><span class="sno"></span> FINANCE · WHERE THE MONEY WENT</span></div>
-    <h2 class="ttl" data-hd="title">사회공헌 사업비 비율은 81.6%로 목표 80%를 넘음</h2>
+    <h2 class="ttl" data-hd="title">사회공헌 사업비 비율은 81.6%로 목표 80%를 초과함</h2>
     <p class="sub" data-hd="sub">사회공헌 집행액의 항목별 구성과 수혜자 1인당 사업비(억 원, 만 원, 2026년)</p>
   </header>
   <div class="body" data-hd="body">
@@ -843,7 +868,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
       <div class="pc">
         <div class="lab">PER PERSON <span class="k">· 수혜자 1인당 사업비, 만 원</span></div>
         <div class="rows" id="pcRows"></div>
-        <div class="blk ptt cut"><div class="lab"><span class="k">세 사업 평균 (점선)</span></div><div class="mid">42.4<span class="u">만 원</span></div><p class="note">지원 방식이 달라 사업 간 효율 비교에는 쓰지 않음 (막대 끝 = <span id="pcMax"></span>만 원)</p></div>
+        <div class="blk irt cut"><div class="lab"><span class="k">세 사업 평균 (점선)</span></div><div class="mid">42.4<span class="u">만 원</span></div><p class="note">지원 방식이 달라 사업 간 효율 비교에는 사용하지 않음 (막대 끝 = <span id="pcMax"></span>만 원)</p></div>
       </div>
     </div>
   </div>
@@ -889,7 +914,7 @@ body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smo
       <div class="steps">
         <div class="st cut"><div class="when"><small>STEP 01</small>2027.03</div><div class="what"><b>울산 2공장 재생에너지 PPA 2차 계약 체결</b><span>담당: ESG전략실 · 재생에너지 45% 목표의 근거 물량</span></div></div>
         <div class="st cut"><div class="when"><small>STEP 02</small>2027.04</div><div class="what"><b>안전 개선 TF 가동, LTIR 분기 보고 시작</b><span>담당: 안전환경본부 · 1분기 실적부터 이사회 보고</span></div></div>
-        <div class="st cut"><div class="when"><small>STEP 03</small>2027.06</div><div class="what"><b>청년 그린잡 2기 참여자 5,000명 모집</b><span>담당: 해솔재단 · 수혜자 증가분 5,400명 중 500명을 맡고, 4,900명은 STEM·바우처가 맡음</span></div></div>
+        <div class="st cut"><div class="when"><small>STEP 03</small>2027.06</div><div class="what"><b>청년 그린잡 2기 참여자 5,000명 모집</b><span>담당: 해솔재단 · 수혜자 증가분 5,400명 중 500명 담당, 4,900명은 STEM·바우처에서 확보</span></div></div>
       </div>
     </div>
   </div>
@@ -937,16 +962,16 @@ var DATA = {
   renewGoal:35,
   programs: { goal:30000, goalNow:24000, cols:20, rows:15, items:[
     {n:'청소년 STEM 교실', d:'중고생 과학·코딩 교육', p:11400, cls:'c0', sw:'var(--ink)'},
-    {n:'에너지 바우처', d:'저소득 가구 냉난방비 지원', p:8700, cls:'c1', sw:'var(--petrol)'},
-    {n:'청년 그린잡', d:'친환경 산업 실습과 취업 연계', p:4500, cls:'c2', sw:'var(--petrol-2)'} ] },
+    {n:'에너지 바우처', d:'저소득 가구 냉난방비 지원', p:8700, cls:'c1', sw:'var(--iris)'},
+    {n:'청년 그린잡', d:'친환경 산업 실습과 취업 연계', p:4500, cls:'c2', sw:'var(--iris-2)'} ] },
   funnel: { prev:74.0, tiers:[
     {n:'참여', v:4500}, {n:'교육 수료', v:3150}, {n:'현장 실습', v:2020}, {n:'취업', v:1240}, {n:'6개월 근속', v:1010, key:true} ] },
   budget: { total:128.0, goal:80.0, items:[
     {n:'청소년 STEM 교실', v:46.2, people:11400, biz:true, bg:'var(--ink)', fg:'#fff'},
-    {n:'에너지 바우처', v:38.6, people:8700, biz:true, bg:'var(--petrol)', fg:'#fff'},
-    {n:'청년 그린잡', v:19.6, people:4500, biz:true, bg:'var(--petrol-2)', fg:'var(--ink)'},
-    {n:'운영비', v:15.0, bg:'#D3D5DA', fg:'var(--ink)'},
-    {n:'성과 평가', v:8.6, bg:'#E7E8EB', fg:'var(--ink)'} ] },
+    {n:'에너지 바우처', v:38.6, people:8700, biz:true, bg:'var(--iris)', fg:'#fff'},
+    {n:'청년 그린잡', v:19.6, people:4500, biz:true, bg:'var(--iris-2)', fg:'var(--ink)'},
+    {n:'운영비', v:15.0, bg:'#D0D8D4', fg:'var(--ink)'},
+    {n:'성과 평가', v:8.6, bg:'#E5EAE7', fg:'var(--ink)'} ] },
   safety: { goal:0.20, step:0.1, rows:[
     {n:'울산 1공장', h:340, c:6, d:'끼임 4건 등, 설비 정비 중'},
     {n:'울산 2공장', h:270, c:4, d:'넘어짐 3건 등, 야간 교대'},
@@ -995,7 +1020,7 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
   var right=el('div','g-side'); right.style.cssText='grid-row:1/3;display:grid;grid-template-rows:1fr 1fr;gap:.45cqw;min-height:0';
   var missTxt=miss.map(function(k){ return k.n.replace(/ \(.*\)/,''); }).join(', ');
   var refK=miss.filter(function(k){return k.ref;})[0];
-  right.appendChild(el('div','blk am cut key g-f','<div class="lab">SCORECARD <span class="k">· 목표 달성 지표</span></div><div class="scx"><div class="big">'+met+'<span class="u">/ '+K.length+'개</span></div><div class="notes">'
+  right.appendChild(el('div','blk lm cut key g-f','<div class="lab">SCORECARD <span class="k">· 목표 달성 지표</span></div><div class="scx"><div class="big">'+met+'<span class="u">/ '+K.length+'개</span></div><div class="notes">'
     +(miss.length?'<span class="note">미달: '+missTxt+(refK?', 사업장별 분해는 <span data-ref="'+refK.ref+'"></span>':'')+'</span>':'<span class="note">모든 지표가 목표를 달성함</span>')
     +'<span class="note" style="font-weight:500">'+DATA.assurance+'</span></div></div>'));
   var row=el('div','g-row2'); row.style.gridTemplateColumns='repeat('+rest.length+',1fr)';
@@ -1012,7 +1037,7 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
 (function(){
   var box=document.getElementById('cvStairs'), E=DATA.emissions, top=E[0].v, base=E[0].v;
   E.forEach(function(d){
-    var s=el('div','stair blk '+(d.key?'am cut key':'ink'));
+    var s=el('div','stair blk '+(d.key?'lm cut key':'ink'));
     s.style.height=(d.v/top*100)+'%';
     s.style.background=d.key?'':'';
     s.appendChild(el('div','yr',d.y));
@@ -1020,7 +1045,7 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
     if(d.key){ s.appendChild(el('div','drop','−'+((1-d.v/base)*100).toFixed(1)+'%')); s.appendChild(el('div','dl','2022년 대비')); }
     box.appendChild(s);
   });
-  var st=box.children; for(var i=1;i<st.length-1;i++){ st[i].style.background=['#2E333C','#3A3F49','#4A505B'][i-1]; }
+  var st=box.children; for(var i=1;i<st.length-1;i++){ st[i].style.background=['#25433B','#2F4C44','#42605A'][i-1]; }
 })();
 
 /* 한눈에 보기 스파크라인: x% = i ÷ (n − 1) × 100, y% = (v − 최솟값) ÷ (최댓값 − 최솟값) × 100 (아래에서 위로).
@@ -1088,8 +1113,8 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
   document.getElementById('lgGross').innerHTML='−'+fmt(gross)+'<span class="u">t</span>';
   document.getElementById('lgUp').innerHTML='+'+fmt(up)+'<span class="u">t</span>';
   document.getElementById('lgNet').innerHTML='−'+fmt(gross-up)+'<span class="u">t</span>';
-  var bar=document.getElementById('shareBar'), pal=[['var(--petrol)','#fff'],['var(--petrol-2)','var(--ink)'],['var(--stone)','var(--ink)'],['var(--tint)','var(--ink)'],['#D3D5DA','var(--ink)']], k=0;
-  dn.forEach(function(s){ var w=-s.v/gross*100, c=s.key?['var(--amber)','var(--ink)']:pal[k++];
+  var bar=document.getElementById('shareBar'), pal=[['var(--iris)','#fff'],['var(--iris-2)','var(--ink)'],['var(--stone)','var(--ink)'],['var(--tint)','var(--ink)'],['#D0D8D4','var(--ink)']], k=0;
+  dn.forEach(function(s){ var w=-s.v/gross*100, c=s.key?['var(--lime)','var(--ink)']:pal[k++];
     var d=el('div','',(s.key?(s.s||s.l)+' ':'')+fmt(-s.v)); d.style.cssText='width:'+w+'%;background:'+c[0]+';color:'+c[1]; bar.appendChild(d); });
   var keyS=dn.filter(function(s){return s.key;})[0], others=dn.filter(function(s){return !s.key;});
   if(keyS) document.getElementById('shareNote').textContent='나머지 '+Math.round((1+keyS.v/gross)*100)+'%는 '+others.map(function(s){return s.l+' '+fmt(-s.v)+'t';}).join(', ')+'임';
@@ -1113,7 +1138,7 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
     var la=el('div','dv a',d.a+'%'); la.style.right='calc('+(100-x(d.a))+'% + 1.3cqw)'; tr.appendChild(la);
     var lb=el('div','dv b',d.b+'%'); lb.style.left='calc('+x(d.b)+'% + 1.3cqw)'; tr.appendChild(lb);
     row.appendChild(tr);
-    var tg=el('span','tag dl '+(d.total||d===best?'':'ok'),'▲ +'+(d.b-d.a)+'%p'); if(d.total){ tg.style.background='var(--amber)'; tg.style.color='var(--ink)'; }
+    var tg=el('span','tag dl '+(d.total||d===best?'':'ok'),'▲ +'+(d.b-d.a)+'%p'); if(d.total){ tg.style.background='var(--lime)'; tg.style.color='var(--ink)'; }
     row.appendChild(tg);
     r.appendChild(row);
   });
@@ -1169,7 +1194,7 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
   var rest=biz.slice(1), restSum=rest.reduce(function(a,b){return a+b.v;},0), top=0;
   rest.forEach(function(it){ var h=it.v/restSum*100; cell(it,w0,top,wBiz-w0,h); top+=h; });
   top=0; oh.forEach(function(it){ var h=it.v/ohSum*100; cell(it,wBiz,top,100-wBiz,h); top+=h; });
-  var a=el('div','',"사업비 "+bizSum.toFixed(1)+'억 원 · '+(bizSum/B.total*100).toFixed(1)+'%'); a.style.cssText='left:0;width:calc('+wBiz+'% - .1cqw);background:var(--amber);color:var(--ink)'; band.appendChild(a);
+  var a=el('div','',"사업비 "+bizSum.toFixed(1)+'억 원 · '+(bizSum/B.total*100).toFixed(1)+'%'); a.style.cssText='left:0;width:calc('+wBiz+'% - .1cqw);background:var(--lime);color:var(--ink)'; band.appendChild(a);
   var o=el('div','','간접비 '+(ohSum/B.total*100).toFixed(1)+'%'); o.style.cssText='left:'+wBiz+'%;right:0;background:var(--tint);color:var(--ink-2);padding-left:.5cqw'; band.appendChild(o);
   /* 1인당 막대: 폭 = 만 원 ÷ MAX × 100%. MAX = 가장 큰 1인당 값을 10만 원 단위로 올림 (샘플 44.4 → 50) */
   var MAX=Math.ceil(Math.max.apply(null,biz.map(function(it){return it.v*10000/it.people;}))/10)*10, pp=0, ppl=0;
@@ -1219,7 +1244,7 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
   });
 })();
 </script>
-<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<!-- 슬라이드 조작 바. 그대로 둔다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -1235,314 +1260,304 @@ function fmt(n, d){ return n.toLocaleString('ko-KR',{minimumFractionDigits:d||0,
   </button>
 </div>
 <style>
-  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
-  @media screen {
-    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
-    html.sl-black body::before, html.sl-black body::after { display: none !important; }
-  }
-  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
-  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-  .sl-nav-btn:focus { outline: none; }
-  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
-  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
-  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
-  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
-  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
-  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
-  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
-  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
-     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
-  @media screen {
-    html.sl-pending .sl-frame { visibility: hidden; }
-    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
-    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
-    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
-    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
-    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
-    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
-    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
-    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
-  }
-  @media print { .sl-cell { display: contents !important; } }
+@media screen {
+html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+html.sl-black body::before, html.sl-black body::after { display: none !important; }
+}
+.sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+.sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+.sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+.sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.sl-nav-btn:focus { outline: none; }
+.sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+.sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+.sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+.sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+:fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+:root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+:root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+@media screen {
+html.sl-pending .sl-frame { visibility: hidden; }
+html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+}
+@media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var d = document, root = d.documentElement, W = window;
-  var bar = d.querySelector('.sl-nav');
-  var frame = d.querySelector('.sl-frame');
-  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
-  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
-
-  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
-  if (frame) {
-    var cs = getComputedStyle(d.body);
-    var bg = cs.backgroundColor;
-    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
-    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
-    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
-    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
-      frame.style.backgroundImage = cs.backgroundImage;
-      frame.style.backgroundSize = cs.backgroundSize;
-      frame.style.backgroundRepeat = cs.backgroundRepeat;
-      frame.style.backgroundPosition = cs.backgroundPosition;
-    }
-    root.classList.add('sl-black');
-  }
-
-  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
-  var C = W.SL_SCROLL || {};
-  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
-  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
-  if (canScroll) root.classList.add('sl-pending');
-
-  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
-  function slides() {
-    var scope = frame || d;
-    var all = scope.querySelectorAll(C.slides || '.slide');
-    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
-    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
-  }
-  function shown(el) {
-    var s = getComputedStyle(el);
-    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
-    var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
-  }
-  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
-  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
-
-  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
-  function presIndex() {
-    var l = slides(), i;
-    if (C.current) return clamp(C.current(), l.length);
-    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
-    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
-    return 0;
-  }
-  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
-  function presGo(i) {
-    if (C.go) return C.go(i);
-    if (typeof W.showSlide === 'function') return W.showSlide(i);
-    var n = slides().length, k;
-    for (k = 0; k < n; k++) key('ArrowLeft', 37);
-    for (k = 0; k < i; k++) key('ArrowRight', 39);
-  }
-
-  /* ===== 스크롤 모드 ===== */
-  function mark(s, on) {
-    if (act) s.classList.toggle(act, on);
-    s.classList.toggle('sl-seen', on);
-  }
-  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
-  function reveal(k) {
-    if (seen[k]) return;
-    seen[k] = true;
-    var s = list[k];
-    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
-    if (fn) {
-      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
-      var els = [];
-      list.forEach(function (el, j) {
-        els.push(el);
-        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
-      });
-      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
-      var y = W.scrollY, url = location.href;
-      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
-      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
-      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
-      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
-      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
-      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
-      els.forEach(function (el, j) {
-        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
-        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
-      });
-      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
-      if (W.scrollY !== y) W.scrollTo(0, y);
-    }
-    mark(s, true);
-  }
-  function onIO(entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
-    });
-  }
-  function scrollCur() {
-    var n = cells.length;
-    if (!n) return 0;
-    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
-    var h = cells[0].getBoundingClientRect().height;
-    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
-    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
-    return c;
-  }
-  function toCell(i, smooth) {
-    var c = cells[clamp(i, cells.length)];
-    if (!c) return;
-    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
-    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  }
-  function enterScroll(i) {
-    if (scrollOn || !canScroll) return;
-    list = slides();
-    if (!list.length) return;
-    scrollOn = true;
-    if (seen.length !== list.length) seen = list.map(function () { return false; });
-    i = clamp(i, list.length);
-    seen[i] = true;
-    cells = list.map(function (s) {
-      var c = d.createElement('div');
-      c.className = 'sl-cell';
-      if (cellBg) c.style.cssText = cellBg;
-      s.parentNode.insertBefore(c, s);
-      c.appendChild(s);
-      return c;
-    });
-    root.classList.add('sl-scroll');
-    list.forEach(function (s, k) { mark(s, seen[k]); });
-    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
-    cells.forEach(function (c) { io.observe(c); });
-    toCell(i, false);
-    cur = i;
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function leaveScroll() {
-    if (!scrollOn) return;
-    var i = scrollCur();
-    io.disconnect();
-    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
-    cells = [];
-    scrollOn = false;
-    root.classList.remove('sl-scroll');
-    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
-    W.scrollTo(0, 0);
-    presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function scrollStep(dir) {
-    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
-    aim = clamp(base + dir, cells.length);
-    aimAt = Date.now();
-    toCell(aim, true);
-  }
-  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
-
-  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
-  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
-  guard('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    var k = e.key;
-    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
-    e.stopImmediatePropagation();
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
-  });
-  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
-    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
-  });
-  guard('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
-    var go = t.closest('[data-go]');
-    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
-    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
-  });
-
-  function sync() {
-    var l = scrollOn ? list : slides(), c = 0;
-    if (scrollOn) c = cur;
-    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
-    curEl.textContent = l.length ? c + 1 : 0;
-    totalEl.textContent = l.length;
-    prevBtn.disabled = c <= 0;
-    nextBtn.disabled = c >= l.length - 1;
-  }
-  function step(dir) {
-    if (scrollOn) { scrollStep(dir); return; }
-    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
-    setTimeout(sync, 60); setTimeout(sync, 400);
-  }
-  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
-  function toggleFs() {
-    if (!hasFsApi) {
-      if (!canScroll) return;
-      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
-      root.classList.toggle('sl-fake', fake);
-      return;
-    }
-    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-  }
-  function onFs() {
-    if (isFs()) leaveScroll();
-    else if (!fake) enterScroll(presIndex());
-  }
-  d.addEventListener('fullscreenchange', onFs);
-  d.addEventListener('webkitfullscreenchange', onFs);
-  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
-  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
-
-  var timer = null;
-  function show() {
-    sync();
-    bar.setAttribute('data-visible', '');
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
-  }
-  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
-  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
-  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
-    bar.addEventListener(t, function (e) { e.stopPropagation(); });
-  });
-  bar.addEventListener('mouseleave', show);
-  d.addEventListener('mousemove', show, { passive: true });
-  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
-  d.addEventListener('keydown', function (e) {
-    setTimeout(sync, 60); setTimeout(sync, 400);
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    if (e.key === 'f' || e.key === 'F') toggleFs();
-    else if (e.key === 'Escape' && fake) toggleFs();
-  });
-  var ticking = 0;
-  W.addEventListener('scroll', function () {
-    if (!scrollOn || ticking) return;
-    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
-  }, { passive: true });
-  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
-  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
-  var pending = 0;
-  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
-  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
-  d.addEventListener('transitionend', later, true);
-  W.addEventListener('load', sync);
-
-  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
-  function start() {
-    list = slides();
-    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
-    if (canScroll && !isFs()) {
-      var fc = getComputedStyle(frame);
-      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
-      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
-      enterScroll(h ? h - 1 : presIndex());
-    }
-    root.classList.remove('sl-pending');
-    sync();
-  }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+var d = document, root = d.documentElement, W = window;
+var bar = d.querySelector('.sl-nav');
+var frame = d.querySelector('.sl-frame');
+var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+if (frame) {
+var cs = getComputedStyle(d.body);
+var bg = cs.backgroundColor;
+if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+frame.style.backgroundImage = cs.backgroundImage;
+frame.style.backgroundSize = cs.backgroundSize;
+frame.style.backgroundRepeat = cs.backgroundRepeat;
+frame.style.backgroundPosition = cs.backgroundPosition;
+}
+root.classList.add('sl-black');
+}
+var C = W.SL_SCROLL || {};
+var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+if (canScroll) root.classList.add('sl-pending');
+function slides() {
+var scope = frame || d;
+var all = scope.querySelectorAll(C.slides || '.slide');
+if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+}
+function shown(el) {
+var s = getComputedStyle(el);
+if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+var r = el.getBoundingClientRect();
+return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+}
+function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+function presIndex() {
+var l = slides(), i;
+if (C.current) return clamp(C.current(), l.length);
+if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+return 0;
+}
+function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+function presGo(i) {
+if (C.go) return C.go(i);
+if (typeof W.showSlide === 'function') return W.showSlide(i);
+var n = slides().length, k;
+for (k = 0; k < n; k++) key('ArrowLeft', 37);
+for (k = 0; k < i; k++) key('ArrowRight', 39);
+}
+function mark(s, on) {
+if (act) s.classList.toggle(act, on);
+s.classList.toggle('sl-seen', on);
+}
+function reveal(k) {
+if (seen[k]) return;
+seen[k] = true;
+var s = list[k];
+var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+if (fn) {
+var els = [];
+list.forEach(function (el, j) {
+els.push(el);
+if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+});
+var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+var y = W.scrollY, url = location.href;
+var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+els.forEach(function (el, j) {
+if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+});
+if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+if (W.scrollY !== y) W.scrollTo(0, y);
+}
+mark(s, true);
+}
+function onIO(entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+});
+}
+function scrollCur() {
+var n = cells.length;
+if (!n) return 0;
+if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+var h = cells[0].getBoundingClientRect().height;
+var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+return c;
+}
+function toCell(i, smooth) {
+var c = cells[clamp(i, cells.length)];
+if (!c) return;
+var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+function enterScroll(i) {
+if (scrollOn || !canScroll) return;
+list = slides();
+if (!list.length) return;
+scrollOn = true;
+if (seen.length !== list.length) seen = list.map(function () { return false; });
+i = clamp(i, list.length);
+seen[i] = true;
+cells = list.map(function (s) {
+var c = d.createElement('div');
+c.className = 'sl-cell';
+if (cellBg) c.style.cssText = cellBg;
+s.parentNode.insertBefore(c, s);
+c.appendChild(s);
+return c;
+});
+root.classList.add('sl-scroll');
+list.forEach(function (s, k) { mark(s, seen[k]); });
+io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+cells.forEach(function (c) { io.observe(c); });
+toCell(i, false);
+cur = i;
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function leaveScroll() {
+if (!scrollOn) return;
+var i = scrollCur();
+io.disconnect();
+cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+cells = [];
+scrollOn = false;
+root.classList.remove('sl-scroll');
+list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+W.scrollTo(0, 0);
+presGo(i);
+moved = false;
+setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function scrollStep(dir) {
+var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+aim = clamp(base + dir, cells.length);
+aimAt = Date.now();
+toCell(aim, true);
+}
+function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+guard('keydown', function (e) {
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key;
+if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+e.stopImmediatePropagation();
+if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+});
+guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+W.addEventListener('keydown', function (e) {
+if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key, n = slides().length, t = e.target;
+if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+else if (k === 'PageUp' || k === ' ') step(-1);
+else if (k === 'Home') presGo(0);
+else if (k === 'End') presGo(n - 1);
+else return;
+e.preventDefault(); e.stopImmediatePropagation();
+show(); setTimeout(sync, 400);
+}, true);
+['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+});
+guard('click', function (e) {
+var t = e.target;
+if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+var go = t.closest('[data-go]');
+if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+});
+function sync() {
+var l = scrollOn ? list : slides(), c = 0;
+if (scrollOn) c = cur;
+else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+curEl.textContent = l.length ? c + 1 : 0;
+totalEl.textContent = l.length;
+prevBtn.disabled = c <= 0;
+nextBtn.disabled = c >= l.length - 1;
+}
+function step(dir) {
+if (scrollOn) { scrollStep(dir); return; }
+if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+setTimeout(sync, 60); setTimeout(sync, 400);
+}
+function toggleFs() {
+if (!hasFsApi) {
+if (!canScroll) return;
+if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+root.classList.toggle('sl-fake', fake);
+return;
+}
+if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+}
+function onFs() {
+if (isFs()) leaveScroll();
+else if (!fake) enterScroll(presIndex());
+}
+d.addEventListener('fullscreenchange', onFs);
+d.addEventListener('webkitfullscreenchange', onFs);
+W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+var timer = null;
+function show() {
+sync();
+bar.setAttribute('data-visible', '');
+clearTimeout(timer);
+timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+}
+prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+bar.addEventListener(t, function (e) { e.stopPropagation(); });
+});
+bar.addEventListener('mouseleave', show);
+d.addEventListener('mousemove', show, { passive: true });
+d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+d.addEventListener('keydown', function (e) {
+setTimeout(sync, 60); setTimeout(sync, 400);
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+if (e.key === 'f' || e.key === 'F') toggleFs();
+else if (e.key === 'Escape' && fake) toggleFs();
+});
+var ticking = 0;
+W.addEventListener('scroll', function () {
+if (!scrollOn || ticking) return;
+ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+}, { passive: true });
+W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+var pending = 0;
+function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+d.addEventListener('transitionend', later, true);
+W.addEventListener('load', sync);
+function start() {
+list = slides();
+act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+if (canScroll && !isFs()) {
+var fc = getComputedStyle(frame);
+cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+enterScroll(h ? h - 1 : presIndex());
+}
+root.classList.remove('sl-pending');
+sync();
+}
+if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body></html>

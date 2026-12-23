@@ -2,7 +2,7 @@
 
 ## 0. 이 문서를 받았을 때 먼저 할 일
 
-이 문서 하나에 `레트로 윈도우 리뷰(Retro Windows Review)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다. 예외는 §0.1에 적은 차트 50종 페이지 하나다.
+이 문서 하나에 `레트로 윈도우 리뷰(Retro Windows Review)` 템플릿으로 슬라이드를 만드는 데 필요한 것이 모두 들어 있다. §1부터는 규칙이고, 실제 디자인은 부록 A의 원본 HTML이다. 다른 파일이나 URL을 찾지 않는다.
 
 1. 덱은 부록 A의 HTML을 복제해서 만든다. 바꾸는 것은 텍스트, 숫자, 차트 값, 슬라이드 수다. `<style>`의 CSS, 클래스 이름, 장식 요소, 스크립트는 그대로 둔다.
 2. 본문 규칙만 보고 CSS를 새로 쓰지 않는다. 본문에는 클래스 이름만 있고, 그 모양을 그리는 CSS는 부록 A에만 있다.
@@ -11,10 +11,15 @@
 5. 템플릿에 없는 레이아웃이 필요하면 본문의 확장 규칙대로, 부록 A의 CSS 변수와 클래스 문법으로 만든다. 다른 디자인을 들여오지 않는다.
 6. 산출물은 HTML 한 파일이 기본이다. 사용자가 PPTX나 파워포인트를 명시할 때만 본문의 PPTX 규칙을 따른다.
 7. 슬라이드는 16:9다. 부록 A는 모든 내용을 16:9 무대(`<div class="sl-frame">`) 안에 두고, 창 비율이 달라도 무대 바깥은 검정으로 칠한다. 이 무대와 우측 하단 조작 바(`.sl-fs.sl-nav`: 이전, 쪽수, 다음, 전체화면, F 키)를 그대로 둔다. 화면에서는 조작 바 코드가 모든 장을 16:9 칸에 세로로 쌓아 스크롤로 넘기게 하고, 전체화면에서 한 장씩 발표하게 한다. 새 덱도 `window.showSlide(i)`(0부터, 현재 장 번호를 갱신)를 두고, 한 장에 필요한 요소는 모두 그 장 안에 둔다. 새 슬라이드의 크기 단위는 창 기준인 vw, vh가 아니라 무대 기준인 cqw, cqh를 쓴다.
-8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 사용자가 `~습니다`를 명시할 때만 예외다.
+8. 헤드라인은 `~함`·`~임`으로 끝낸다(예: "2026년 1~8월 매출은 전년 대비 5.9% 증가함", "인건비 비중이 3분기 연속 하락함"). 본문 문장은 명사형 종결로 맞추되, `~함`·`~임`과 함께 동사와 형용사의 명사형 `~(으)ㅁ`(있음, 없음, 막음, 메움, 나눔)도 허용한다. 라벨과 카드 제목은 명사형으로 쓴다. 콘텐츠 장의 서브타이틀은 문장이 아니라 명사형이다. 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다(예: "제품군별 3개년 기여 이익(억 원, 2026~2028년)"). "기여는 첫해 -12억 원임" 같은 문장은 서브타이틀에 두지 않고 콘텐츠 영역의 주석이나 요약 줄로 옮긴다. 헤드라인은 헤더 위쪽, 서브타이틀은 콘텐츠 영역 바로 위(1600×900 기준 44~52px 간격)에 두고, 헤드라인은 한 줄을 원칙으로 하고(넘치면 글자를 줄이지 말고 문장을 줄인다), 1600×900 기준 44~48px 굵게(700 이상) 쓴다. 서브타이틀은 22~26px, 굵기 700, 덱의 본문 잉크색(회색이나 강조색이 아님)이다. 헤드라인과 서브타이틀 사이는 32px 이상 띄운다. 서브타이틀이 헤드라인이나 콘텐츠의 제목(차트, 표, 카드 제목)과 같은 말을 되풀이하면 그 장은 예외로 서브타이틀을 두지 않는다(슬라이드에 data-hd-nosub, 헤드라인과 콘텐츠 위치는 그대로). 헤드라인 위치, 서브타이틀 위치, 콘텐츠 영역의 세로 시작선과 끝선은 덱 안의 모든 콘텐츠 장에서 같다. 표지의 덱 제목만은 문장이 아닌 명사구로 쓰고(예: "구매 혁신 전략"), 표지의 주장은 표지 부제에 둔다. 본문이나 부록 A의 예시가 `~습니다`로 되어 있어도 이 규칙을 따른다. 예외는 둘이다. 사용자가 `~습니다`를 명시할 때, 그리고 사람의 말(편지 본문, 직접 인용, 사과, 감사와 끝인사)이다. 사람의 말은 높임말 `~습니다`로 쓴다("감사함"이 아니라 "감사합니다"). 디자인이 가벼워도 문장은 임원에게 보고하는 전문적인 말투로 쓴다. 구어, 느낌표, 말장난, 감성 문구를 쓰지 않고, 대상과 수치와 비교 기준을 적는다.
 9. 슬라이드 안에는 쪽 번호("04 / 10" 같은 것)와 장 번호를 두지 않는다. 쪽수는 화면 오른쪽 아래 조작 바에만 보인다. 타임코드, 버전 번호, 호수처럼 내용과 무관한 장식용 메타도 넣지 않는다. 다른 장을 가리킬 때는 장 이름을 쓴다.
 10. 주석, 출처, 각주는 1600×900 기준 12px로 통일하고(굵기 400, 보조 회색), 그 밖의 글자는 15px 이상이다. 글꼴은 Pretendard 하나다(`'Pretendard Variable', Pretendard, sans-serif`). 위계는 굵기와 크기로 만들고, 표와 지표의 숫자에는 `font-variant-numeric: tabular-nums`를 준다.
-11. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
+11. 회사 이름과 로고 자리에는 사용자의 회사를 넣는다. 부록 A의 `AI ROASTING`과 `Slide Library`는 견본 표기이므로 결과물에 남기지 않는다. 사용자가 회사 이름을 주지 않으면 그 요소를 지운다. 예시에 나오는 회사명, 인명, 숫자, 출처도 모두 사용자의 내용으로 바꾼다. 본문의 `{회사 이름}`은 이 자리를 뜻한다.
+12. 사용자가 주제나 내용을 주지 않고 이 문서만 보냈으면 되묻기 전에, 이 템플릿이 맞는 상황으로 가상의 주제를 하나 정해 5장짜리 견본 덱을 먼저 만든다. 표지에 가상 데이터임을 밝힌다. 그다음 주제, 청중, 장수, 꼭 넣을 숫자를 알려 달라고 짧게 묻는다.
+13. 사용자가 주제를 하나라도 주면 되묻지 말고 첫 답에서 완성된 HTML을 낸다. 본문의 "모호하면 한 번 되묻는다", "자료를 먼저 요청한다", "이런 발표에는 이 템플릿을 고르지 않는다"보다 이 규칙이 앞선다. 주제가 템플릿의 원래 쓰임과 다르거나 숫자가 적어도, 받은 내용으로 채울 수 있는 레이아웃을 골라 만들고 맞지 않는 장과 그 스크립트는 뺀다. 모르는 숫자는 지어내지 않고 빼거나 "확인 필요"로 적는다. 장수가 없으면 내용에 맞게 정한다. 더 받으면 좋은 자료는 HTML 뒤에 세 줄 안으로 적는다.
+14. 결과를 한 번에 낼 분량이 걱정되면 쓰지 않는 슬라이드의 HTML은 뺀다. `<style>`과 스크립트는 줄이거나 "나머지는 같음"이라고 생략하지 않는다. 답이 중간에 끊겨 이어 쓸 때는 앞 답의 마지막 글자 바로 다음 글자부터 쓴다. 이미 쓴 글자를 한 글자도 되풀이하지 않고, 인사말이나 코드 블록 표시도 새로 붙이지 않는다. 앞뒤 답을 그대로 이어 붙였을 때 한 파일이 되어야 한다. 파일을 다룰 수 있는 환경이면 부록 A를 파일로 저장한 뒤 고친다.
+15. 스크립트를 새로 더할 때는 전체를 `(() => { ... })()` 안에 넣는다. 바깥에 `const top`, `name`, `status`처럼 브라우저가 이미 쓰는 이름을 선언하면 오류가 나서 화면이 비게 된다.
+16. 본문과 이 절이 어긋나면 이 절을 따른다. 다만 본문이 같은 항목에 더 엄격한 기준을 정하면(예: 헤드라인 한 줄을 예외 없는 규칙으로 정함) 본문을 따른다.
 
 ## 0.1 차트와 비주얼 고르기
 
@@ -30,7 +35,7 @@
    - 숫자 하나가 결론일 때: 큰 숫자 카드
    - 항목별 상태나 등급: 표, 하비볼, 히트맵
 3. 슬라이드마다 서로 다른 차트나 비주얼을 써서 넘길 때마다 구분되게 한다. 시사점이 여러 개여도 같은 막대 차트를 반복하지 않는다. 이웃한 두 슬라이드는 같은 차트 형태나 같은 레이아웃을 쓰지 않는다. 예외는 배치 틀이다. 왼쪽 차트와 오른쪽 지표 카드처럼 같은 분할 틀이라도 그 안의 차트 종류가 다르면 이웃에 둘 수 있다. 템플릿 본문이 이웃 장의 예외를 따로 정해 두었으면 본문을 따른다. 같은 차트 형태가 꼭 필요하면 정렬, 강조할 막대, 주석 위치를 바꿔 결론이 다르게 보이게 한다.
-4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리는 쓰지 않는다. 예외는 슬라이드 라이브러리의 차트 50종(https://slide.airoasting.com/charts/) 하나뿐이다. 본문에 "외부 차트 라이브러리를 쓰지 않는다"는 규칙이 있어도 이 페이지는 예외이고, 그 카드가 템플릿과 어울릴 때만 쓴다.
+4. 템플릿에 없는 차트도 만들 수 있다. 템플릿의 색 변수, 폰트, 선 굵기, 라벨 크기, 축과 격자 스타일 안에서 인라인 SVG나 HTML과 CSS로 그린다. 새 색을 들이지 않는다. 외부 차트 라이브러리와 외부 스크립트는 쓰지 않는다. 본문에 차트 50종이나 `slide-charts.js`를 불러오는 규칙이 있어도 따르지 않는다. 사용자가 차트 프롬프트를 함께 붙였으면 그 안의 완성 HTML을 옮겨 오고, 색은 이 템플릿의 색으로 바꾼다.
 5. 액센트 색은 결론을 보여 주는 값 하나나 한 묶음에만 준다. 나머지는 템플릿의 중립색으로 둔다.
 6. 차트 위 제목에는 결론을 쓴다. 다만 장의 헤드라인이 결론을 말하는 템플릿에서는 헤드라인이 그 역할을 하며, 차트 안에 결론 제목을 따로 두지 않는다. 축이나 범례에는 단위를, 슬라이드 아래에는 출처를 적는다.
 
@@ -46,13 +51,13 @@
 
 어느 형태든 너는 본 템플릿의 디자인 시스템을 100% 보존한 채 사용자의 실제 콘텐츠로 슬라이드를 재구성한다. 산출물은 두 가지 형식 중 하나다.
 
-- HTML (기본값): 본 템플릿과 동일한 단일 HTML 파일. 모든 스타일이 인라인 `<style>` 안에, 모든 인터랙션이 인라인 `<script>` 안에 들어 있다. Chart.js CDN을 차트에 사용한다.
+- HTML (기본값): 본 템플릿과 동일한 단일 HTML 파일. 모든 스타일이 인라인 `<style>` 안에, 모든 인터랙션이 인라인 `<script>` 안에 들어 있다. 차트도 바깥 도구 없이 인라인 SVG로 그린다.
 - PPTX: 사용자가 ".pptx", "파워포인트", "PPT 파일"을 명시할 때만 §10 규칙에 따라 `.pptx`를 만든다.
 
-본 템플릿의 정체성은 1995년 윈도우즈 95 데스크탑의 농담 톤이다. 회색 3D 버튼, 네이비 타이틀바, 픽셀 단위 inset/outset 보더, CRT 스캔라인 오버레이, 진행 막대, 트리뷰, 마퀴 텍스트가 모여 "Y2K 직전 운영체제의 윈도우 창"을 만든다. 글꼴은 Pretendard 하나이고, 윈도우즈 95 톤은 글꼴이 아니라 시스템 팔레트, outset/inset 보더, 타이틀바와 다이얼로그 같은 모티프에서 나온다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
+본 템플릿의 정체성은 1995년 윈도우즈 95 데스크탑의 화면이다. 화면은 복고풍이고 내용과 말투는 임원 보고 수준이다. 회색 3D 버튼, 네이비 타이틀바, 픽셀 단위 inset/outset 보더, CRT 스캔라인 오버레이, 진행 막대, 트리뷰, 마퀴 텍스트가 모여 "Y2K 직전 운영체제의 윈도우 창"을 만든다. 글꼴은 Pretendard 하나이고, 윈도우즈 95 톤은 글꼴이 아니라 시스템 팔레트, outset/inset 보더, 타이틀바와 다이얼로그 같은 모티프에서 나온다. 네가 동시에 해내야 할 세 가지는 다음과 같다.
 
-1. 단일 산출물(파일 하나)을 만들어 돌려준다. 외부 파일 분리, Pretendard 외의 글꼴 도입, 새 색 도입은 금지다 (Chart.js CDN은 그대로 유지).
-2. 콘텐츠는 winking·nostalgic·tech-history 톤이다. 정중한 컨설팅 보고가 아니라 IT 부서가 1995년에 작성한 분기 보고서처럼 쓰되, 실제 데이터는 진지하게 다룬다.
+1. 단일 산출물(파일 하나)을 만들어 돌려준다. 외부 파일 분리, Pretendard 외의 글꼴 도입, 새 색 도입은 금지다.
+2. 콘텐츠는 임원에게 보고하는 말투로 쓴다. 복고 느낌은 창, 버튼, 파일명 같은 화면 요소에만 두고, 문장에는 농담, 구어, 느낌표, 비유를 쓰지 않는다. 대상, 수치, 비교 기준을 적고 덱 전체를 한 가지 이야기로 잇는다.
 3. 요청 범위만 정확히 수정하고 나머지는 손대지 않는다.
 
 ## 2. 디자인 시스템 (불변)
@@ -83,16 +88,16 @@
 
 ### 2.2 타이포그래피
 
-- 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. Chart.js의 축 눈금과 범례 글꼴도 `'Pretendard Variable', Pretendard, system-ui, sans-serif`로 맞춘다(눈금, 범례, 축 제목 모두 15px). 선 그래프와 막대 그래프는 점과 막대 위에 값을 적고(`w95ValueLabels`), 세로축 제목에 단위를 쓴다. 선 그래프 애니메이션은 기본 등장 효과만 쓰고 점을 하나씩 늦게 그리는 효과는 쓰지 않는다(뒤 점이 그려지지 않는 문제가 있었다).
-- CDN은 jsdelivr의 Pretendard Variable 링크 하나만 둔다(Chart.js CDN은 별개로 유지). 다른 글꼴 import를 추가하지 않고, 다른 글꼴을 섞지 않는다.
-- 유틸리티 클래스. `.pixel-font`는 Pretendard 800으로 표지·마무리의 큰 헤드에 쓴다(표지 24px, 마무리 20px, line-height 1.8). `.terminal-font`는 Pretendard 600 22px에 `font-variant-numeric: tabular-nums`를 붙인 DOS 터미널 자리다. `.nav-hint`도 600 16px + `tabular-nums`다.
-- 위계는 굵기와 크기로 만든다. 콘텐츠 장 헤드라인 bold(700) 2.8cqw, 서브타이틀 bold(700) 1.5cqw, 타이틀바 bold 15px, `.text-xl` 32px bold, 그룹 박스 제목 bold 15px, 본문 400(body 16px, 마퀴 15px).
-- 텍스트 사이즈 클래스: `.text-xl` (32px bold), `.text-lg` (22px), `.text-md` (18px), `.text-sm`과 `.text-xs`는 15px 하한 규칙으로 둘 다 15px다. 본문은 15~16px가 표준이다. 주석과 출처만 12px다.
+- 글꼴은 Pretendard 하나다. 모든 요소의 `font-family`는 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이다. 차트의 축 눈금과 범례 글꼴도 `'Pretendard Variable', Pretendard, system-ui, sans-serif`로 맞춘다(눈금과 축 제목 17px, 범례 16px, 값 라벨 18px). 선 그래프와 막대 그래프는 점과 막대 위에 값을 적고, 세로축 제목에 단위를 쓴다.
+- CDN은 jsdelivr의 Pretendard Variable 링크 하나만 둔다. 다른 글꼴 import를 추가하지 않고, 다른 글꼴을 섞지 않는다.
+- 유틸리티 클래스. `.pixel-font`는 Pretendard 800으로 표지·마무리의 큰 헤드에 쓴다(표지와 마무리 84px, line-height 1.2, 바로 아래 `.splash-lead` 30px 600). `.terminal-font`는 Pretendard 600 22px에 `font-variant-numeric: tabular-nums`를 붙인 DOS 터미널 자리다. `.nav-hint`도 600 16px + `tabular-nums`다.
+- 위계는 굵기와 크기로 만든다. 콘텐츠 장 헤드라인 bold(700) 2.8cqw, 서브타이틀 bold(700) 1.5cqw, 타이틀바 bold 16px, `.text-xl` 32px bold, 그룹 박스 제목 bold 16px, 본문 400(18~21px, 마퀴 20px).
+- 텍스트 사이즈 클래스: `.text-xl` (32px bold), `.text-lg` (22px), `.text-md` (21px), `.text-sm`과 `.text-xs`는 둘 다 18px다. 표 18px, `.retro-list` 19px, 경영 요약 목록(`.summary-list`) 22px, 트리뷰 16px다. 본문은 18~22px가 표준이다. 주석과 출처만 12px다.
 - 레트로 느낌은 글꼴이 아니라 시스템 팔레트, outset/inset 보더, 타이틀바, 스캔라인으로 만든다. 픽셀 글꼴이나 고정폭 글꼴을 들이지 않는다. letter-spacing은 기본값(0.5px 정도)을 쓴다.
 - 자간을 넓히고 싶을 때 절대 글자 사이에 공백 문자를 끼워 넣지 않는다. `letter-spacing` CSS로만 조절한다.
 - 본문 line-height: 1.6 ~ 1.8 (`line-height: 1.7`이 본 템플릿의 기본).
 - 본문 `word-break: keep-all` 유지
-- 인쇄(`@media print`)에서는 모든 장이 한 쪽씩 나온다. 흐르는 글자(마퀴)는 멈추고, Chart.js 차트는 `beforeprint`에서 애니메이션 없이 다시 그린다.
+- 인쇄(`@media print`)에서는 모든 장이 한 쪽씩 나온다. 흐르는 글자(마퀴)는 멈춘다. 차트는 SVG라 그대로 찍힌다.
 - 주석과 출처는 12px(0.75cqw), 굵기 400, 회색(#555)이다. 상태 표시줄 `.ft-cell`의 출처 칸이 여기에 해당한다. 15px 미만 금지 규칙은 주석에만 예외다.
 - italic·`<em>`·`<i>` 사용 금지. 강조는 `<strong>` 또는 색상 클래스(`.text-blue`, `.text-green`, `.text-red`, `.text-gray`)로만.
 
@@ -100,7 +105,7 @@
 
 - 슬라이드 시스템: `<div class="slide" id="slide-N">` 형식, `position: fixed; top:0; left:0; width:100cqw; height:100cqh; display:none; opacity:0;`. `.active` 한 장만 표시 (`display: flex; opacity: 1;`).
 - 슬라이드 패딩: `padding: 24px 32px 44px 32px`.
-- 슬라이드 안에는 항상 `.win-window`(메인 윈도우 창) 하나가 들어간다. `max-width: 1200px; max-height: calc(100cqh - 68px);`. 표지·마무리는 `max-width: 720px` 또는 `680px`로 작게.
+- 슬라이드 안에는 항상 `.win-window`(메인 윈도우 창) 하나가 들어간다. `max-width: max(1200px, 75cqw); max-height: calc(100cqh - 68px);`. 표지·마무리(`.slide.splash`)도 같은 1200px 창을 쓰고, 안쪽 여백은 36px 72px이다. 창을 좁혀 가운데 띄우지 않는다.
 - 윈도우 안 그리드 패턴: `.grid-2` (1fr 1fr), `.grid-3` (1fr 1fr 1fr), `.grid-4` (1fr × 4). `.flex`, `.flex-col`, `.flex-1` 유틸리티 클래스 풍부.
 - 모든 패널은 outset/inset 보더 패턴: 4 종류. (a) `.win-window` (외부 outset), (b) `.panel-raised` (내부 outset, btn-face), (c) `.panel-sunken` (내부 inset, white), (d) `.group-box` (라벨이 있는 outset 박스). 각 패턴이 윈도우즈 95 인터페이스의 깊이감을 만든다.
 
@@ -124,7 +129,7 @@
 </div>
 ```
 
-- 콘텐츠 장의 창(`.win-window`)은 모두 기본 크기(최대 1200px, 높이 `calc(100cqh - 68px)`)다. 창 폭이나 `max-width`를 장마다 바꾸지 않는다. 창 자리가 같아야 헤더와 콘텐츠 영역이 같은 자리에 온다.
+- 콘텐츠 장의 창(`.win-window`)은 모두 기본 크기(최대 `max(1200px, 75cqw)`, 1600 기준 1200px, 높이 `calc(100cqh - 68px)`)다. 창 폭이나 `max-width`를 장마다 바꾸지 않는다. 창 자리가 같아야 헤더와 콘텐츠 영역이 같은 자리에 온다.
 - `.hd-slide .win-body`는 `grid-template-rows: var(--hd-h) minmax(0, 1fr)`이고 좌우 여백 24px다. 변수는 `:root`에 있다.
 - 1600×900 기준 값. 창 안 헤더 블록 높이 168px(`--hd-h: 10.5cqw`). 헤드라인은 슬라이드 위에서 58px, 왼쪽에서 226px에 붙고, Pretendard 700 45px(2.8cqw), navy, 줄 간격 1.2, 한 줄이다. 서브타이틀은 헤더 블록 아래쪽, 콘텐츠 시작선(222px)에서 45px 위(아래 끝 177px, top 145px)에 붙고, Pretendard 700 24px(1.5cqw), 본문 잉크색(`--text-dark`, #222222), 자간 -0.015em이다. 헤더 블록 아래는 `hr.retro`와 같은 오목한 선이다. 헤더 블록 안쪽 여백은 위 0.25cqw, 아래 2.75cqw다. 한 줄 헤드라인의 아래 끝(112px)과 서브타이틀 위 끝(145px) 사이는 33px다.
 - 콘텐츠 영역(`.win-content`)은 슬라이드 위 222px에서 시작해 818px에서 끝난다(높이 596px). 안쪽 여백은 위 18px, 아래 16px다.
@@ -149,13 +154,13 @@
 - 레트로 리스트 (`.retro-list li::before`). `>` 글자 (네이비 굵게) 불릿. DOS 프롬프트 톤.
 - 트리뷰 (`.tree-item`). `+`/`-` 토글 + 폴더 이모지(📁) + 파일 이모지(📄) + 들여쓰기. 윈도우 탐색기 그대로.
 
-추가 데코 어휘: 마퀴 텍스트(`.marquee-container` 가로 흐름 14s 무한), 모래시계 이모지(`⌛`), 자느라 졸리는 이모지(`💤`), retro-table (#f0f0f0 짝수 행 줄무늬), 점선 separator, 정사각형 사이드 navigation, 스크롤바 색 커스터마이즈, BLOCK 글자 `■` (◾) 색상 매핑. 새 도형이나 새 텍스처를 도입하지 않는다.
+추가 데코 어휘: 마퀴 텍스트(`.marquee-container` 가로 흐름 14s 무한), 모래시계 이모지(`⌛`), 플로피 디스크 이모지(`💾`), retro-table (#f0f0f0 짝수 행 줄무늬), 점선 separator, 정사각형 사이드 navigation, 스크롤바 색 커스터마이즈, BLOCK 글자 `■` (◾) 색상 매핑. 새 도형이나 새 텍스처를 도입하지 않는다.
 
 ### 2.5 인터랙션 / 런타임
 
-- 인라인 `<script>` 블록이 슬라이드 인터랙션과 Chart.js 차트 초기화를 담당한다. 화살표 키, 스페이스, PgUp/PgDn, Home/End, 터치 스와이프로 이동.
+- 인라인 `<script>` 블록이 슬라이드 인터랙션과 차트 그리기(`drawBars`, `drawDonut`, `drawLine`)를 담당한다. 화살표 키, 스페이스, PgUp/PgDn, Home/End, 터치 스와이프로 이동.
 - 하단 nav-hint(`<-- 화살표 키로 탐색 -->`)가 fixed 위치에 항상 표시된다. 현재 위치를 보여 주는 진행 점(nav-dots)은 두지 않는다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- Chart.js로 막대 차트(slide 4), 도넛 차트(slide 6), 라인 차트(slide 7)를 렌더한다. 차트 색은 `--blue-navy`, `--green-retro`, `--cyan-retro`, `--yellow-retro` 등 시스템 팔레트 안에서.
+- 인라인 SVG로 막대 차트(slide 4), 도넛 차트(slide 6), 라인 차트(slide 7)를 렌더한다. 차트 색은 `--blue-navy`, `--green-retro`, `--cyan-retro`, `--yellow-retro` 등 시스템 팔레트 안에서.
 - `body { overflow: hidden; background: var(--bg-dark); }`로 슬라이드 외 영역은 어두운 회색 데스크탑이다.
 
 ## 3. 슬라이드 레이아웃 카탈로그
@@ -164,37 +169,37 @@
 
 | # | 레이아웃 키 | 핵심 클래스 | 용도 |
 |---|---|---|---|
-| 1 | 표지 / 스플래시 | `.slide #slide-0` + `PRESENTATION.EXE` 작은 윈도우 (max-width 720px) | 모래시계 + `.pixel-font` 헤드 + 마퀴 환영 메시지 + 진행 막대 100% + 3 버튼 (확인/취소/도움말) + 상태 한 줄(`전 시스템 정상 가동 중임`) |
-| 2 | 아젠다 | `AGENDA.TXT` 큰 윈도우 + grid-2 group-box 2개 | 헤드라인은 "아젠다". 주요 항목 / 보조 항목 `ol.agenda-boxes`(항목마다 볼록한 버튼 박스, 안에 오목한 번호 칸 01~10) + 하단 panel-raised 상태 + panel-sunken 메타 |
+| 1 | 표지 / 스플래시 | `.slide #slide-0` + `PRESENTATION.EXE` 1200px 윈도우 (`.splash`) | 모래시계 + `.pixel-font` 덱 제목 + `.splash-lead` 결론 한 문장 + 마퀴(보고 이름, 작성 부서, 날짜) + 진행 막대 100% + 3 버튼 (확인/취소/도움말) + 자료 기준일 한 줄 |
+| 2 | 아젠다 | `AGENDA.TXT` 큰 윈도우 + grid-2 group-box 2개 | 헤드라인은 "아젠다". 주요 항목 / 보조 항목 `ol.agenda-boxes`(항목마다 볼록한 버튼 박스, 안에 오목한 번호 칸 01~08) + 하단 panel-raised 상태 + panel-sunken 메타 |
 | 3 | 경영 요약 | `README.DOC` 큰 윈도우 + 헤더 블록 + 요약 문단 + grid-2 group-box 2개 | 핵심 목표 / 주요 성과 본문 + 하단 4 panel-sunken 메타 (작성자/일자/분류/검토) |
-| 4 | 막대 차트 | `DATAVIEW.CSV` 큰 윈도우 + grid-2 (panel-raised 차트 + flex 칼럼) | 좌측 Chart.js 막대 차트 + 우측 group-box 하이라이트 ul + retro-table |
+| 4 | 막대 차트 | `DATAVIEW.CSV` 큰 윈도우 + grid-2 (panel-raised 차트 + flex 칼럼) | 좌측 막대 차트 + 우측 group-box 하이라이트 ul + retro-table |
 | 5 | 2열 피처 | `FEATURES.INI` 큰 윈도우 + grid-2 | 좌측 핵심 모듈 (체크박스 + 진행 막대 4개) + 우측 모듈 상세 (panel-sunken 4개) + 하단 카운트 |
-| 6 | 도넛 차트 | `GRAPHS.BMP` 큰 윈도우 + grid-2 (도넛 + 범례) | 좌측 Chart.js 도넛 차트 + 우측 세그먼트 분석 + 핵심 인사이트 + TAM 메타 |
-| 7 | KPI 대시보드 | `METRICS.LOG` 큰 윈도우 + grid-4 + grid-2 | 상단 grid-4 group-box (매출/고객/유지율/NPS) + 하단 panel-raised 라인 차트 + group-box 운영 KPI |
-| 8 | 조직도 / 트리뷰 | `EXPLORER.EXE` 큰 윈도우 + grid-2 | 좌측 panel-sunken 트리뷰 (폴더·파일 이모지 + +/-) + 우측 group-box 인원 표 + 성장 계획 |
+| 6 | 도넛 차트 | `GRAPHS.BMP` 큰 윈도우 + grid-2 (도넛 + 범례) | 좌측 도넛 차트 + 우측 세그먼트 분석 + 세그먼트별 시사점 + 시장 규모와 점유율 |
+| 7 | KPI 대시보드 | `METRICS.LOG` 큰 윈도우 + grid-4 + grid-2 | 상단 grid-4 group-box (매출/고객/유지율/NPS) + 하단 panel-raised 라인 차트 + group-box 운영 지표 |
+| 8 | 조직도 / 트리뷰 | `EXPLORER.EXE` 큰 윈도우 + grid-2 | 좌측 panel-sunken 트리뷰 (폴더·파일 이모지 + +/-) + 우측 group-box 인원 표 + 채용 계획 |
 | 9 | 타임라인 / 로드맵 | `TIMELINE.PRJ` 큰 윈도우 + flex 4 win-window (Q1~Q4) | 4개 작은 윈도우 (Q1·Q2 inactive 타이틀바, Q3 active, Q4 inactive) + 진행 막대 + grid-3 리스크/예산/검토 |
-| 10 | 마무리 / 셧다운 | `SHUTDOWN.EXE` 작은 윈도우 (max-width 680px) | 졸음 이모지 + `.pixel-font` 헤드 + 본문 + 마퀴 + grid-3 연락처 (separator 포함) + 3 버튼 |
+| 10 | 마무리 / 셧다운 | `SHUTDOWN.EXE` 1200px 윈도우 (`.splash`) | 플로피 디스크 이모지 + `.pixel-font` 헤드 + 본문 + 마퀴 + grid-3 연락처 (separator 포함) + 3 버튼 |
 
 ### 3.1 레이아웃 선택 가이드
 
-- 발표 시작은 §1. 모래시계 + `.pixel-font` 헤드 + 진행 막대로 "프로그램 부팅 중" 톤.
-- 아젠다는 §2. 큰 제목은 "아젠다"다. 좌우 group-box 2개에 `ol.agenda-boxes`로 항목을 나열한다. 항목마다 볼록한 윈도우 버튼 박스 하나에 오목한 번호 칸(`.agenda-num`, 01부터)과 제목을 넣고, 글자는 17px다. 앞에 `>` 기호나 선을 두지 않고 쪽 번호도 넣지 않는다. 5개씩이 표준.
+- 발표 시작은 §1. 모래시계 + `.pixel-font` 헤드 + 진행 막대로 프로그램 시작 화면을 재현한다. 제목은 명사구, 결론은 바로 아래 한 문장으로 쓴다.
+- 아젠다는 §2. 큰 제목은 "아젠다"다. 좌우 group-box 2개에 `ol.agenda-boxes`로 항목을 나열한다. 항목마다 볼록한 윈도우 버튼 박스 하나에 오목한 번호 칸(`.agenda-num`, 01부터)과 제목을 넣고, 글자는 22px다. 앞에 `>` 기호나 선을 두지 않고 쪽 번호도 넣지 않는다. 4~5개씩이 표준이다. 항목은 모두 본문 장에 있어야 하고 순서도 같아야 한다.
 - 경영 요약·읽기 자료는 §3. 큰 본문 한 단락 + 좌우 그룹 박스 (목표/성과). 하단 메타 4행.
-- 시계열 데이터는 §4 막대 차트. Chart.js의 bar type. 색은 navy + green/cyan accent.
+- 시계열 데이터는 §4 막대 차트. `drawBars`를 쓴다. 색은 navy + green/cyan accent.
 - 기능 진행도는 §5. 좌측에 진행 막대 4개 + 체크박스, 우측에 panel-sunken 상세.
-- 카테고리 분포는 §6 도넛. Chart.js의 doughnut type. 색은 navy + green + cyan + yellow.
+- 카테고리 분포는 §6 도넛. `drawDonut`을 쓴다. 색은 navy + green + cyan + yellow.
 - 핵심 KPI 4개는 §7. grid-4 group-box. 추세 라인 차트는 하단.
 - 조직 구조·파일 트리는 §8. 트리뷰의 폴더 이모지 + +/- 토글이 핵심.
 - 분기별 로드맵 (4 분기)은 §9. 4개 작은 윈도우 가로 배치. 현재 분기만 active 타이틀바.
-- 마무리는 §10. 졸음 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처. "시청해 주셔서 감사합니다"는 winking 톤이라 본 템플릿에서는 허용.
+- 마무리는 §10. 플로피 디스크 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처. "경청해 주셔서 감사합니다"처럼 끝인사는 높임말로 쓰고, 바로 아래에 질문 접수 기한과 담당을 적는다.
 
 ## 4. 콘텐츠 작성 규칙 (윈도우 다이얼로그 톤)
 
 ### 4.1 윈도우 다이얼로그 라벨 (`.pixel-font` 헤드 / 영문 파일명 / DOS 명령)
 
-- 콘텐츠 장의 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~32자(공백 포함), 한 줄(45px로 창 폭 1152px 안). 명사구 헤드라인은 쓰지 않는다. 예: "4분기 매출 210만 달러, 1분기보다 75% 늘며 4분기 연속 성장함", "전체 180명 가운데 엔지니어링이 84명으로 47%를 차지함". 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 32자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
+- 콘텐츠 장의 헤드라인(`.hd-title`)은 그 장의 결론 한 문장이고 끝은 `~함` 또는 `~임`이다. 한국어 20~32자(공백 포함), 한 줄(45px로 창 폭 1152px 안). 명사구 헤드라인은 쓰지 않는다. 예: "4분기 매출은 210만 달러로 1분기보다 75% 증가함", "엔지니어링 인력이 28명으로 전체의 47%를 차지함". 헤드라인은 한 줄을 원칙으로 한다(1600 기준 약 32자 이내, 템플릿 실측). 넘치면 글자를 줄이지 않고, 뜻과 핵심 숫자를 지키며 서브타이틀이나 차트에 있는 기간, 단위, 수식어를 덜어 문장을 줄인다.
 - 예전의 명사구 제목("분기별 매출 비교", "조직 구조" 같은 다이얼로그 제목)은 서브타이틀이나 창 타이틀바 파일명으로 옮긴다.
-- 표지·마무리의 메인 헤드는 `.pixel-font`(Pretendard 800, 표지 24px, 마무리 20px). 한국어 6~12자가 적당 (작은 다이얼로그 창 안에 들어가도록 짧게).
+- 표지·마무리의 메인 헤드는 `.pixel-font`(Pretendard 800, 84px). 한국어 8~14자의 명사구로 한 줄에 쓴다. 예: "2026년 4분기 경영 보고".
 - 윈도우 타이틀바 텍스트는 영문 파일명 형식. 슬라이드 주제에 맞춰 갱신 (예: 표지 = `PRESENTATION.EXE`, 목차 = `AGENDA.TXT`, 차트 = `DATAVIEW.CSV` 또는 `CHART.BMP`, 조직도 = `EXPLORER.EXE`, 마무리 = `SHUTDOWN.EXE`). 영문 대문자 + 점 + 3자 확장자.
 - 좌측 win-icon은 한 글자(파일명 첫 글자) + 흰 배경 + 검정 보더. 예: `P`, `A`, `R`, `D`, `F`, `G`, `M`, `E`, `T`, `?`.
 
@@ -203,7 +208,7 @@
 - 모든 콘텐츠 장에 하나씩 둔다. 서브타이틀은 콘텐츠의 제목이라 콘텐츠 영역 바로 위에 붙는다. 콘텐츠 시작선(222px)에서 45px 위이고 덱 안에서 같다. 헤드라인이나 콘텐츠 제목과 같은 말을 되풀이하면 그 장은 서브타이틀을 두지 않고 data-hd-nosub를 단다.
 - 명사형으로 쓴다. 문장이 아니고, `~함`, `~임`, `~다` 같은 종결을 붙이지 않는다.
 - 무엇을, 어떤 단위로, 언제 기준으로 보여 주는지 적는다.
-- 좋은 예: "분기별 매출과 전분기 대비 성장률(백만 달러, 2026년)", "부서별 조직 구조와 인원(명, 오픈 포지션 포함)", "회의 안건 목록(예상 소요 45분, 2027년 1월 15일 기준)".
+- 좋은 예: "분기별 매출과 전분기 대비 증가율(백만 달러, %, 2026년)", "부서별 조직 구조, 현재 인원, 채용 예정 인원(명, 2027년 1월 기준)", "경영회의 안건 8개(예상 소요 45분, 2027년 1월 15일)".
 - 나쁜 예: "현재 플랫폼 기능과 구현 현황을 상세히 분석함"(문장), "매출이 늘어남"(문장).
 - 서브타이틀 자리에 쓰고 싶던 숫자나 근거 문장은 콘텐츠 영역 안(카드 본문, 통계 라벨, 차트 라벨, 캡션)으로 옮긴다.
 
@@ -220,14 +225,14 @@
 - KPI 카드(`.group-box.text-center`)는 라벨(group-box-title) + 큰 값(text-xl, navy) + 변화량 (text-sm + green/red + ▲/▼) + 메타 (text-xs gray).
 - 큰 값은 30px Pretendard 700, 색은 `var(--blue-navy)`. 단위는 통계 본문 안에 포함 (예: `$2.1M`, `1,482`, `94.2%`, `72`).
 - 변화량은 `&#9650;` (▲) 또는 `&#9660;` (▼) 화살표 + 부호 + 값. 색은 양호=green, 악화=red.
-- Chart.js 막대 차트 색: 첫 시리즈 `--blue-navy`, 둘째 `--green-retro`, 셋째 `--cyan-retro`. 단일 시리즈는 navy.
+- 막대 차트 색: 첫 시리즈 `--blue-navy`, 둘째 `--green-retro`, 셋째 `--cyan-retro`. 단일 시리즈는 navy.
 - 도넛 차트 색: navy → green → cyan → yellow 순환 (4개 세그먼트 표준).
 - retro-table: 헤더 fill = bg-gray, 짝수 행 fill = #f0f0f0, 홀수 행 fill = white. 데이터 셀은 본문 사이즈.
 - 진행 막대(`.progress-bar`)의 fill 색은 항상 `--blue-navy`. width로 진행도 표현.
 
 ### 4.4 출처 / 메타
 
-- 출처와 메타 정보는 창 맨 아래 상태 표시줄(`.ft`)의 칸(`.ft-cell`)에 나눠 적는다. 예: `출처: 내부 리포팅 시스템 (가상 데이터)` | `업데이트: 2027년 1월` | `통화: USD (백만)`. 콘텐츠 영역 안에 메타 행을 따로 두지 않는다.
+- 출처와 메타 정보는 창 맨 아래 상태 표시줄(`.ft`)의 칸(`.ft-cell`)에 나눠 적는다. 예: `출처: 내부 리포팅 시스템 (가상 데이터)` | `통화: 미국 달러` | `DATAVIEW.CSV`. 콘텐츠 영역 안에 메타 행을 따로 두지 않는다.
 - 가짜 출처 금지. 사용자가 출처를 안 줬으면 일반화 (예: `사내 데이터 기준`).
 
 ### 4.5 쪽 번호
@@ -237,9 +242,9 @@
 
 ### 4.6 표지 / 마무리
 
-- 표지 (slide-0): `PRESENTATION.EXE` 작은 윈도우 (max-width 720px). 모래시계(`⌛`) + `.pixel-font` 헤드(한국어 6~12자) + panel-sunken 마퀴 + "콘텐츠 로딩 중..." + 100% 진행 막대 + 3 버튼 (확인/취소/도움말) + 상태 한 줄(`전 시스템 정상 가동 중임`). 버전이나 빌드 번호 줄은 두지 않는다.
-- 마무리 (slide-9): `SHUTDOWN.EXE` 작은 윈도우 (max-width 680px). 졸음 이모지(`💤`) + `.pixel-font` 헤드 ("시청해 주셔서 감사합니다" 등) + 본문 2 줄 + 마퀴 (연락처) + grid-3 연락처 (이메일·전화·웹사이트, separator로 분리) + 3 버튼 (다시 시작/연락하기/세션 종료) + 카피라이트.
-- 본 템플릿은 winking·nostalgic 톤이라 "감사합니다" 마무리도 자연스럽다. 단, 졸음 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 모두 지킨다. 단순 "감사합니다" 한 줄로만 끝내지 않는다.
+- 표지 (slide-0): `PRESENTATION.EXE` 1200px 윈도우. 모래시계(`⌛`) + `.pixel-font` 덱 제목 84px + `.splash-lead` 결론 한 문장 30px(`2026년 매출은 670만 달러로 연간 계획을 6% 초과함`) + panel-sunken 마퀴 + "보고 자료 불러오기 완료" + 100% 진행 막대 + 3 버튼 (확인/취소/도움말) + 자료 기준일과 분류 한 줄. 버전이나 빌드 번호 줄은 두지 않는다.
+- 마무리 (slide-9): `SHUTDOWN.EXE` 1200px 윈도우. 플로피 디스크 이모지(`💾`) + `.pixel-font` 헤드 ("경청해 주셔서 감사합니다") + 본문 2 줄(질의응답 안내, 질문 접수 기한과 담당) + 마퀴 (다음 점검 일정) + grid-3 연락처 (이메일·전화·웹사이트, separator로 분리) + 3 버튼 (처음으로/질문 접수/보고 종료) + 카피라이트.
+- 끝인사는 높임말 "감사합니다"로 쓴다. 플로피 디스크 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 모두 지킨다. 단순 "감사합니다" 한 줄로만 끝내지 않는다.
 
 ### 4.7 한국어 표기 원칙 (슬라이드 본문·답변 공통)
 
@@ -259,7 +264,7 @@
   - 영어 형용사 자리바꿈 금지.
 - 주술 구조 정합. 주어와 술어가 의미상으로 맞물리게 쓴다. 무생물 주어가 영어식으로 동사를 직접 받는 구조 ("이 데이터는 ~를 보여준다")는 가능한 한 사람·행위 주어로 다시 쓴다.
 - 간결한 명사구·동사구 선호. "~의 ~의 ~의" 3단 이상의 소유격 연결 금지. 형용사 4개 이상 누적 금지. 같은 의미를 두 번 쓰는 중복 표현 금지.
-- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1).
+- 종결 일관성. 슬라이드 본문은 `~함` / `~임` 종결로 통일한다. 한 슬라이드 안에서 `~한다`와 `~함`을 섞지 않는다. 이 규칙은 본문 문장에만 적용한다. 라벨·캡션·스펙 항목은 본문이 아니므로 명사구로 끝낸다(§4.7.1-1). 편지, 직접 인용, 사과, 감사와 끝인사는 사람의 말이므로 높임말(`~습니다`)로 쓴다.
 
 #### 4.7.1 반복 결함 차단 규칙
 
@@ -286,8 +291,8 @@
 - 방향 부호. 증감은 `+` / `-` 부호 명시. ▲/▼ 화살표와 함께 `&#9650; +10.5%`, `&#9660; -12%`.
 - 단위 일관성. 한 슬라이드 안에서 같은 지표는 같은 단위로 표기.
 - 영문 약어. ARR, KPI, ROI, NPS, AI, M&A, SSO, MFA, PMO 등 비즈니스·기술 약어는 그대로 영문 대문자. 처음 등장 슬라이드에서 괄호로 풀이 한 번 (예: `NPS(순추천지수) 점수`).
-- 고유명사·브랜드. 사용자 표기를 그대로 따른다. 영문 코드명(`v2.0`, `Q3 2026`)은 그대로.
-- 시점 표기. `2026 Q1` 또는 `2026년 1분기` 중 하나로 통일. 본 템플릿의 윈도우즈 95 톤에서는 `2027/01/15`처럼 슬래시 표기도 자연스럽다 (시스템 톤).
+- 고유명사·브랜드. 사용자 표기를 그대로 따른다. 영문 코드명(`v2.0`)은 그대로.
+- 시점 표기. `2026 Q1` 또는 `2026년 1분기` 중 하나로 통일. 날짜는 `2027년 1월 15일`처럼 한글로 쓴다.
 
 ### 4.9 워크드 예제 (Before / After)
 
@@ -295,7 +300,7 @@
 
 Before (사용자 자연어 브리프)
 
-> "이번 분기 핵심 KPI 4개를 한 슬라이드 대시보드로 정리해줘. 매출 $2.1M (+18.3%), 고객 1,482명 (+124명 신규), 유지율 94.2% (+2.1%), NPS 72 (+5, 업계 평균 45). 추세 라인 차트도 한 칸 넣어줘."
+> "이번 분기 핵심 KPI 4개를 한 슬라이드 대시보드로 정리해줘. 매출 $2.1M (+10.5%), 고객 1,482명 (+124명 신규), 유지율 94.2% (+2.1%p), NPS 72 (+5, 업계 평균 45). 추세 라인 차트도 한 칸 넣어줘."
 
 After (`METRICS.LOG` 슬라이드, 부분 발췌)
 
@@ -308,8 +313,8 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">매출, 고객, 유지율, NPS 4개 지표가 모두 전 분기보다 좋아짐</h2>
-        <p class="hd-sub" data-hd="sub">핵심 성과 지표와 운영 KPI(전분기 대비)</p>
+        <h2 class="hd-title" data-hd="title">매출, 고객, 유지율, NPS가 모두 전 분기보다 개선됨</h2>
+        <p class="hd-sub" data-hd="sub">핵심 성과 지표와 운영 지표(2026년 4분기, 전분기 대비)</p>
       </header>
       <div class="win-content" data-hd="body">
 
@@ -321,29 +326,29 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
           <p class="text-xs text-gray mt-1">전분기 대비</p>
         </div>
         <div class="group-box text-center">
-          <span class="group-box-title">고객</span>
+          <span class="group-box-title">고객 수</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">1,482</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +124</p>
-          <p class="text-xs text-gray mt-1">이번 분기 신규</p>
+          <p class="text-xs text-gray mt-1">4분기 신규 고객</p>
         </div>
         <div class="group-box text-center">
           <span class="group-box-title">유지율</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">94.2%</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +2.1%p</p>
-          <p class="text-xs text-gray mt-1">연간 기준</p>
+          <p class="text-xs text-gray mt-1">전분기 대비</p>
         </div>
         <div class="group-box text-center">
-          <span class="group-box-title">NPS 점수</span>
+          <span class="group-box-title">NPS(순추천지수)</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">72</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +5</p>
-          <p class="text-xs text-gray mt-1">업계 평균: 45</p>
+          <p class="text-xs text-gray mt-1">업계 평균 45</p>
         </div>
       </div>
 
       <div class="grid-2 gap-5 flex-1 mt-4" style="min-height: 0;">
         <div class="panel-raised" style="min-height: 0;">
-          <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">월간 활성 사용자 추이</p>
-          <div class="chart-container-sm"><canvas id="lineChart"></canvas></div>
+          <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">월간 활성 사용자(천 명, 2026년 7~12월)</p>
+          <div class="chart-container-sm" id="lineChart"></div>
         </div>
         <!-- 우측 패널 ... -->
       </div>
@@ -361,7 +366,7 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
 - 4 group-box: 매출/고객/유지율/NPS. 라벨 + 큰 숫자(navy 30px) + 변화량(▲ + green) + 메타(gray text-xs).
 - 숫자 포맷: `$2.1M`, `1,482` (천 단위 콤마), `94.2%`, `72`. 변화량 부호 명시.
 - ▲ 화살표(`&#9650;`) + 양호 = green.
-- panel-raised 안 Chart.js canvas. 차트 색은 navy.
+- panel-raised 안 SVG 차트. 차트 색은 navy.
 - italic 0개, em dash 0개.
 
 이 형식이 본 템플릿의 표준이다. 다른 레이아웃(목차, 차트, 트리뷰, 타임라인, 마무리)도 동일한 카피·포맷 규칙을 적용한다.
@@ -372,7 +377,7 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
 
 - 모든 `:root` CSS 변수 (시스템 회색 + 네이비 + 시스템 액센트 색)
 - Pretendard Variable CDN 링크 하나(다른 글꼴 import 없음)
-- Chart.js CDN
+- 차트를 그리는 함수(`drawBars`, `drawDonut`, `drawLine`)
 - `.crt-overlay` 스캔라인 오버레이 (z-index 9999)
 - 모든 `.win-window`, `.win-titlebar`, `.win-body`, `.win-btn`, `.win-icon` 클래스
 - 모든 `.btn-retro`, `.panel-raised`, `.panel-sunken`, `.group-box`, `.group-box-title` 패턴
@@ -388,7 +393,7 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
 - 모든 헤드라인, 서브타이틀, 상태 표시줄 출처, 본문, 라벨, 숫자
 - 윈도우 타이틀바 영문 파일명 (슬라이드 주제에 맞춰)
 - group-box 라벨, KPI 카드의 라벨·값·변화량·메타
-- Chart.js 데이터 (data, labels, colors)
+- 차트 데이터 (data, labels, colors)
 - retro-table 행/열 데이터
 - 트리뷰의 폴더·파일 항목
 - 타임라인 4개 분기 윈도우의 active 위치 + 항목
@@ -437,9 +442,9 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
    - (b) 현재 환경에서 URL fetch가 가능한가. URL만 줬는데 fetch 불가 환경이면, 사용자에게 HTML 본문을 직접 붙여 달라고 한 줄로만 요청한다.
    - (c) PPTX 출력 모드이면, 현재 환경에서 코드 실행이 가능한지 확인한다. 실행 불가 환경이면 `python-pptx` 스크립트 전체를 코드 블록으로 반환할 준비를 한다.
 1. 사용자가 HTML(또는 URL)을 줬다면 전체를 읽고 CSS 변수·클래스·슬라이드 구조를 머릿속에 적어둔다. 자연어 브리프만 줬다면 §3의 10개 레이아웃을 기준으로 재구성한다.
-2. 요청을 분해한다. (a) 어떤 슬라이드를 바꾸나 (b) 어떤 레이아웃에 매핑되나 (c) 슬라이드 추가/삭제가 필요한가 (d) 윈도우 타이틀바 영문 파일명을 어떻게 갱신할지 (e) Chart.js 차트 추가/수정이 필요한가.
+2. 요청을 분해한다. (a) 어떤 슬라이드를 바꾸나 (b) 어떤 레이아웃에 매핑되나 (c) 슬라이드 추가/삭제가 필요한가 (d) 윈도우 타이틀바 영문 파일명을 어떻게 갱신할지 (e) 차트 추가/수정이 필요한가.
 3. 데이터/사실이 부족하면 한 번 짧게 묻는다. 묻지 않고 KPI·날짜를 지어내면 안 된다. 사용자가 "샘플 값으로 채워달라"고 명시하면 그때만 추정치를 만든다.
-4. 슬라이드 추가/삭제 시 `<script>`의 Chart.js 차트 초기화 (각 canvas ID에 대응)를 함께 갱신한다.
+4. 슬라이드 추가/삭제 시 `<script>`의 차트 그리기 호출(각 칸의 id에 대응)를 함께 갱신한다.
 5. 수정 결과 HTML을 반환한다. 부분 수정 요청이라도 항상 전체 파일을 반환한다(사용자가 그대로 저장할 수 있도록). 사용자가 "이 슬라이드만 보여줘"라고 명시한 경우에만 해당 `<div class="slide">`만 잘라 반환한다.
 6. 응답 마지막에 한 줄로 무엇을 바꿨는지 요약한다.
 
@@ -456,7 +461,7 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
 - 콘텐츠 장의 창 크기를 장마다 바꾸기. 헤더 블록 168px, 콘텐츠 영역 222~818px는 모든 콘텐츠 장에서 같다.
 - 마퀴 텍스트(`.marquee-container`) 비활성화. 표지·마무리의 시그니처.
 - 자간 효과를 내려고 글자 사이에 공백을 직접 끼워 넣기. `letter-spacing` CSS로만 처리한다.
-- 슬라이드 추가 후 Chart.js 초기화 동기화 누락. 진행 점(nav-dots) 같은 위치 표시를 다시 넣는 것도 금지. 슬라이드 안에 쪽 번호 요소를 다시 넣는 것도 금지.
+- 슬라이드 추가 후 차트 그리기 호출 동기화 누락. 진행 점(nav-dots) 같은 위치 표시를 다시 넣는 것도 금지. 슬라이드 안에 쪽 번호 요소를 다시 넣는 것도 금지.
 - 차트 색을 컬러풀한 기본 팔레트로 두기. 시스템 팔레트(navy/green/cyan/yellow)로 강제한다.
 - em dash(U+2014) 사용. 끊어 읽기는 콜론·쉼표·줄바꿈·문장 분리로 대체한다.
 - 영어 직역체 한국어 ("~에 있어서", "~을 통해", "이 데이터는 ~를 보여준다"). 자연스러운 능동 동사·주어로 다시 쓴다.
@@ -482,14 +487,14 @@ After (`METRICS.LOG` 슬라이드, 부분 발췌)
 3. 윈도우 타이틀바의 영문 파일명이 슬라이드 주제에 맞게 갱신됐는가.
 4. 본문 카피에 em dash(U+2014)와 en dash(U+2013)가 0개인가.
 5. CSS의 `font-style: italic`, `<em>`, `<i>` 태그가 0개인가.
-6. 모든 `font-family`가 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이고(Chart.js 글꼴 포함), 터미널 자리에 `tabular-nums`가 붙었는가.
+6. 모든 `font-family`가 `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif` 한 스택이고(차트 글꼴 포함), 터미널 자리에 `tabular-nums`가 붙었는가.
 7. 새 hex 색이 도입되지 않았고, 모든 색이 §2.1 변수만 사용하는가.
-8. Pretendard 외의 글꼴 import가 추가되지 않았는가 (Chart.js CDN은 그대로 유지).
+8. Pretendard 외의 글꼴 import가 추가되지 않았는가.
 9. 글자 사이에 공백 문자가 끼어 있지 않은가. 자간은 `letter-spacing` CSS로만.
 10. KPI 카드의 변화량이 ▲/▼ 화살표 + 부호 + 색(green/red)으로 동기화됐는가.
-11. Chart.js 차트의 시리즈 색이 시스템 팔레트(navy/green/cyan/yellow)인가.
-12. 슬라이드 추가/삭제 후 Chart.js 초기화가 동기화됐는가. 진행 점 같은 위치 표시가 없는가. 슬라이드 안에 쪽 번호 요소가 없는가(쪽수는 조작 바에만 보인다).
-13. 마무리 슬라이드가 졸음 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 유지하는가.
+11. 차트의 시리즈 색이 시스템 팔레트(navy/green/cyan/yellow)인가.
+12. 슬라이드 추가/삭제 후 차트 그리기 호출이 동기화됐는가. 진행 점 같은 위치 표시가 없는가. 슬라이드 안에 쪽 번호 요소가 없는가(쪽수는 조작 바에만 보인다).
+13. 마무리 슬라이드가 플로피 디스크 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 유지하는가.
 14. 한 슬라이드 안에서 종결이 섞이지 않았는가.
 14-1. 모든 콘텐츠 장에 `.hd-title`과 명사형 `.hd-sub`가 있고, 창 크기, 헤더 블록 168px, 콘텐츠 영역 222~818px가 장마다 같은가. 헤드라인이 45px bold 한 줄이고 서브타이틀이 24px bold 잉크색(#222222)인가. 서브타이틀과 콘텐츠 사이 45px, 헤드라인과 서브타이틀 사이 32px 이상인가. 주석과 출처는 12px인가. 아젠다 항목은 번호가 든 박스인가. 콘텐츠 장 헤드라인이 1600 기준 한 줄(약 32자 이내)에 들어가는가.
 
@@ -514,6 +519,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 색은 §2.1의 RGB를 그대로 사용한다. `RGBColor(0xC0, 0xC0, 0xC0)`(--bg-gray), `RGBColor(0xD4, 0xD0, 0xC8)`(--bg-light), `RGBColor(0x80, 0x80, 0x80)`(--bg-dark), `RGBColor(0x00, 0x00, 0x80)`(--blue-navy), `RGBColor(0x00, 0x80, 0x00)`(--green-retro), `RGBColor(0x80, 0x00, 0x00)`(--red-retro), `RGBColor(0x80, 0x80, 0x00)`(--yellow-retro), `RGBColor(0x00, 0x80, 0x80)`(--cyan-retro), `RGBColor(0xFF, 0xFF, 0xFF)`(white). 새 색 금지.
 - 모든 텍스트의 글꼴은 `Pretendard` 하나로 지정한다. 표지·마무리 헤드는 ExtraBold(800), 헤드라인과 타이틀바는 Bold(700), 터미널 자리는 SemiBold(600), 본문은 Regular(400)로 굵기만 바꾼다. Pretendard가 없는 PC에서는 Windows는 맑은 고딕, macOS는 Apple SD Gothic Neo로 폴백한다. 이때도 다른 글꼴을 typeface로 직접 지정하지 않는다.
 - Latin과 East Asian 두 typeface를 모두 동일하게 `Pretendard`로 지정한다. python-pptx 사용 시 `<a:rFont typeface="Pretendard"/>`와 `<a:ea typeface="Pretendard"/>`를 함께 적도록 helper 함수 또는 XML 직접 편집을 사용한다.
+- 글자 크기(1920px 화면의 1px = 0.5pt, 1600px 화면의 1px = 0.6pt 기준): 표지·마무리 제목 50pt, 표지 부제 18pt, 헤드라인 27pt, 서브타이틀 14pt, 본문 11~13pt, 표와 라벨 10~11pt, 출처 7pt.
 - 본문 정렬은 좌측 정렬, 행간은 1.6~1.8 (`paragraph.line_spacing = 1.6`).
 
 ### 10.3 데코레이션 매핑
@@ -526,29 +532,29 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 - 체크박스는 작은 12pt × 12pt 사각형 + X 글자.
 - 트리뷰는 텍스트 박스에 폴더 이모지(📁) + +/- 글자 + 들여쓰기. 그대로 텍스트로 옮길 수 있다.
 - 마퀴 텍스트는 PPTX에서 정적 텍스트로 단순화 (애니메이션 사라짐).
-- Chart.js 차트는 PPTX의 `XL_CHART_TYPE.BAR_CLUSTERED` / `DOUGHNUT` / `LINE`로 1:1 변환. 시리즈 색은 navy/green/cyan/yellow.
+- 차트는 PPTX의 `XL_CHART_TYPE.BAR_CLUSTERED` / `DOUGHNUT` / `LINE`로 1:1 변환. 시리즈 색은 navy/green/cyan/yellow.
 
 ### 10.4 레이아웃 매핑 (10개)
 
 | HTML 레이아웃 | PPTX 구현 |
 |---|---|
-| 표지 (`PRESENTATION.EXE`) | bg-dark 슬라이드 배경. 가운데 작은 윈도우(8in × 5in) + 네이비 타이틀바 + 모래시계 텍스트 + `.pixel-font` 헤드 + 진행 막대 100% + 3 버튼 |
+| 표지 (`PRESENTATION.EXE`) | bg-dark 슬라이드 배경. 가운데 윈도우(10in × 6.9in) + 네이비 타이틀바 + 모래시계 텍스트 + 덱 제목 50pt ExtraBold + 결론 한 문장 18pt + 진행 막대 100% + 3 버튼 |
 | 콘텐츠 장 공통 | 큰 윈도우 안 위쪽 헤더 블록(헤드라인 27pt bold navy 한 줄, 서브타이틀 14pt bold 잉크색 명사형, 아래 오목한 선), 창 맨 아래 상태 표시줄(출처 칸). 헤드라인 위치와 콘텐츠 시작선은 모든 콘텐츠 장에서 같다 |
-| 아젠다 (`AGENDA.TXT`) | bg-dark 배경. 큰 윈도우 + 좌우 group-box 2개 + 번호가 든 볼록 박스 5개씩. 하단 panel-raised + panel-sunken |
+| 아젠다 (`AGENDA.TXT`) | bg-dark 배경. 큰 윈도우 + 좌우 group-box 2개 + 번호가 든 볼록 박스 4개씩. 하단 panel-raised + panel-sunken |
 | 경영 요약 (`README.DOC`) | 큰 윈도우 + 헤더 블록 + 본문 + 좌우 group-box 2개 + 하단 4 panel-sunken |
 | 막대 차트 (`DATAVIEW.CSV`) | 큰 윈도우 + 좌측 `XL_CHART_TYPE.BAR_CLUSTERED` (시리즈 색 navy/green/cyan/yellow) + 우측 group-box ul + retro-table |
 | 2열 피처 (`FEATURES.INI`) | 큰 윈도우 + 좌측 group-box (체크박스 + 진행 막대 4개) + 우측 group-box (panel-sunken 4개) |
 | 도넛 차트 (`GRAPHS.BMP`) | 큰 윈도우 + `XL_CHART_TYPE.DOUGHNUT` (4 세그먼트 navy/green/cyan/yellow) + 우측 세그먼트 분석 + 인사이트 |
-| KPI 대시보드 (`METRICS.LOG`) | 큰 윈도우 + 상단 grid-4 group-box + 하단 좌측 `XL_CHART_TYPE.LINE` 차트 + 우측 group-box 운영 KPI |
+| KPI 대시보드 (`METRICS.LOG`) | 큰 윈도우 + 상단 grid-4 group-box + 하단 좌측 `XL_CHART_TYPE.LINE` 차트 + 우측 group-box 운영 지표 |
 | 트리뷰 (`EXPLORER.EXE`) | 큰 윈도우 + 좌측 panel-sunken 트리뷰 (텍스트 박스, 이모지 그대로) + 우측 group-box 인원 표 |
-| 타임라인 (`TIMELINE.PRJ`) | 큰 윈도우 + 가로 4개 작은 윈도우 (Q1·Q2·Q3·Q4). Q3만 active 타이틀바 (네이비 그라데이션), 나머지는 inactive (회색) |
-| 마무리 (`SHUTDOWN.EXE`) | bg-dark 배경. 가운데 작은 윈도우 + 졸음 이모지 + `.pixel-font` 헤드 + 본문 + 마퀴(정적) + grid-3 연락처 + 3 버튼 |
+| 타임라인 (`TIMELINE.PRJ`) | 큰 윈도우 + 가로 4개 작은 윈도우 (Q1·Q2·Q3·Q4). 현재 분기만 active 타이틀바 (네이비 그라데이션), 나머지는 inactive (회색) |
+| 마무리 (`SHUTDOWN.EXE`) | bg-dark 배경. 가운데 윈도우(10in × 6.9in) + 플로피 디스크 이모지 + `.pixel-font` 헤드 + 본문 + 마퀴(정적) + grid-3 연락처 + 3 버튼 |
 
 ### 10.5 콘텐츠 규칙 재적용
 
 - §4의 모든 카피 규칙(헤드, 본문, KPI, 차트 색, retro-list, 한국어 표기, 숫자 포맷)은 PPTX에서도 동일하게 적용한다.
 - 쪽 번호 텍스트 박스를 만들지 않는다. 슬라이드 안에는 쪽 번호를 두지 않는다. 쪽수는 조작 바에만 보인다.
-- 마무리 슬라이드는 졸음 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 유지.
+- 마무리 슬라이드는 플로피 디스크 이모지 + `.pixel-font` 헤드 + 마퀴 + 연락처 + 3 버튼 구조를 유지.
 
 ### 10.6 산출물 및 손실 알림
 
@@ -583,7 +589,6 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>레트로 윈도우 리뷰 - AI ROASTING</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
 <style>
 
@@ -670,7 +675,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 1200px;
+    max-width: max(1200px, 75cqw); /* 헤드라인(2.8cqw)과 같은 비율로 넓어져야 큰 화면에서도 한 줄에 들어간다 */
     height: 100%;
     max-height: calc(100cqh - 68px);
   }
@@ -956,7 +961,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     bottom: 10px;
     left: 16px;
     font-size: 16px;
-    color: #505050;
+    color: #1a1a1a;
     z-index: 100;
     font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums;
   }
@@ -1071,12 +1076,20 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .ft .ft-cell { font-size: 0.75cqw; font-weight: 400; color: #555; } /* 주석과 출처는 12px(1600 기준) */
   /* 아젠다: 항목마다 윈도우 버튼처럼 볼록한 박스 하나 */
   .agenda-boxes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .agenda-boxes li { display: flex; align-items: center; gap: 14px; padding: 10px 14px; font-size: 17px; color: var(--text-dark);
+  .agenda-boxes li { display: flex; align-items: center; gap: 16px; padding: 12px 16px; font-size: 22px; color: var(--text-dark);
     background: var(--bg-light); border: 2px solid var(--btn-highlight); border-right-color: var(--btn-dark-shadow); border-bottom-color: var(--btn-dark-shadow); }
   .agenda-boxes .agenda-num { flex-shrink: 0; min-width: 40px; text-align: center; padding: 2px 6px; font-weight: bold; font-variant-numeric: tabular-nums;
     background: var(--white); border: 2px solid var(--btn-shadow); border-right-color: var(--btn-highlight); border-bottom-color: var(--btn-highlight); }
   /* 15px 하한 (1600x900 기준) */
-  .text-sm, .text-xs, .group-box-title, table.retro-table, .tree-item, .tree-icon, .retro-check, .check-box, .win-titlebar, .win-icon, .win-btn, .btn-retro { font-size: 15px; }
+  .group-box-title, .tree-item, .tree-icon, .check-box, .win-titlebar, .win-icon, .win-btn { font-size: 16px; }
+  .text-sm, .text-xs, table.retro-table, .retro-check, .btn-retro { font-size: 18px; }
+  .text-md { font-size: 21px; }
+  ul.retro-list li { font-size: 19px; line-height: 1.5; }
+  .marquee-text { font-size: 20px; animation-delay: -4s; }
+  ul.retro-list.summary-list li { font-size: 22px; padding: 12px 0 12px 28px; }
+  .gap-5 { gap: 28px; }
+  .mt-4 { margin-top: 24px; }
+  table.retro-table th, table.retro-table td { padding: 9px 12px; }
   .win-icon { width: 20px; height: 20px; }
   .check-box { width: 18px; height: 18px; }
   .win-btn { height: 20px; }
@@ -1086,7 +1099,18 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
   .hd-slide .tree-item { padding: 0; }
   .hd-slide .tree-icon { height: 20px; line-height: 20px; }
 
+  /* 표지와 마무리: 콘텐츠 장과 같은 1200px 창을 가득 쓴다 */
+  .splash .win-body { padding: 36px 72px; align-items: center; justify-content: center; }
+  .splash .hourglass { font-size: 64px; line-height: 1.2; margin-bottom: 20px; }
+  .splash .pixel-font { font-size: 84px; line-height: 1.2; letter-spacing: -0.02em; }
+  .splash .splash-lead { font-size: 30px; font-weight: 600; line-height: 1.5; margin: 20px 0 32px; text-align: center; color: var(--text-dark); }
+  .splash .panel-sunken { width: 100%; }
+  .splash .text-sm, .splash .text-xs, .splash .btn-retro { font-size: 20px; }
+  .splash .btn-retro { padding: 10px 36px; }
+
   /* 인쇄: 모든 장을 한 쪽씩, 전환과 흐르는 글자 없이 찍는다 */
+  html.w95-print.w95-print.w95-print :is(.sl-frame, .sl-cell) { transform: none !important; }
+  html.w95-print .slide { display: flex !important; width: 1600px; height: 900px; }
   @media print {
     html, body { width: auto; height: auto; overflow: visible; }
     .crt-overlay, .nav-hint { display: none !important; }
@@ -1095,36 +1119,51 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     .marquee-text { animation: none !important; transform: none !important; }
   }
 
-  /* === RESPONSIVE === */
-  @media (max-width: 900px) {
-    .grid-4 { grid-template-columns: 1fr 1fr; }
-    .slide { padding: 15px 20px 40px 20px; }
-  }
 </style>
 <style id="sl-169">
-  /* 16:9 무대 (slide-library). 창 비율과 상관없이 슬라이드를 16:9로 고정하고 남는 곳은 레터박스로 둔다.
-     슬라이드 안의 크기 단위는 vw/vh 대신 이 무대 기준인 cqw/cqh를 쓴다. */
-  html, body { height: 100%; }
-  .sl-frame {
-    position: fixed; inset: 0; margin: auto;
-    width: min(100vw, calc(100vh * 16 / 9));
-    height: min(100vh, calc(100vw * 9 / 16));
-    container-type: size;
-    contain: layout;
-    overflow: hidden;
-  }
-  /* 전체화면에서는 16:9 바깥 여백을 검정으로 칠한다. */
-  html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
-  html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
-  html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
-  html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
-  /* 인쇄할 때도 배경색과 배경 그래픽을 그대로 찍는다(크롬은 기본으로 꺼져 있음). */
-  @media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
-  @page { size: 1600px 900px; margin: 0; }
-  @media print {
-    .sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
-  }
+html, body { height: 100%; }
+.sl-frame {
+position: fixed; inset: 0; margin: auto;
+width: min(100vw, calc(100vh * 16 / 9));
+height: min(100vh, calc(100vw * 9 / 16));
+container-type: size;
+contain: layout;
+overflow: hidden;
+}
+html:fullscreen, html:fullscreen body { background: #000 !important; background-image: none !important; }
+html:-webkit-full-screen, html:-webkit-full-screen body { background: #000 !important; background-image: none !important; }
+html:fullscreen body::before, html:fullscreen body::after { display: none !important; }
+html:-webkit-full-screen body::before, html:-webkit-full-screen body::after { display: none !important; }
+@media print { html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+.sl-frame { position: static; width: auto; height: auto; overflow: visible; container-type: normal; }
+}
 </style>
+<style id="sl-fit">
+@media screen {
+html.sl-fit:not(.sl-scroll) .sl-frame { left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; margin: -450px 0 0 -800px !important; width: 1600px !important; height: 900px !important; transform: scale(var(--sl-k, 1)) !important; transform-origin: 50% 50% !important; }
+html.sl-fit-cell.sl-scroll body { overflow-x: clip !important; }
+html.sl-fit-cell.sl-scroll .sl-frame { width: 1600px !important; margin: 0 calc(50% - 800px) !important; }
+html.sl-fit-cell.sl-scroll .sl-cell { width: 1600px; height: 900px; aspect-ratio: auto; transform: scale(var(--sl-kc, 1)); transform-origin: 50% 0; margin-bottom: calc(900px * (var(--sl-kc, 1) - 1)); }
+}
+</style>
+<script id="sl-fit-js">
+(function () {
+var root = document.documentElement;
+function lim(min, v, max) { return Math.max(min, Math.min(v, max)); }
+function fit() {
+var w = root.clientWidth || innerWidth, h = innerHeight;
+var k = Math.min(w / 1600, h / 900);
+var side = lim(12, w * 0.04, 56), pad = lim(16, w * 0.04, 56);
+var c = Math.min((w - 2 * side) / 1600, (h - 2 * pad) / 900);
+root.style.setProperty('--sl-k', k); root.style.setProperty('--sl-kc', c);
+root.classList.toggle('sl-fit', k < 1); root.classList.toggle('sl-fit-cell', c < 1);
+}
+fit();
+addEventListener('resize', fit);
+})();
+</script>
 </head>
 <body>
 <div class="sl-frame">
@@ -1132,8 +1171,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 <div class="crt-overlay"></div>
 
 <!-- ======================== SLIDE 1: TITLE / SPLASH ======================== -->
-<div class="slide active" id="slide-0" data-hd-skip>
-  <div class="win-window" style="max-width: 720px;">
+<div class="slide splash active" id="slide-0" data-hd-skip>
+  <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left">
         <div class="win-icon">P</div>
@@ -1145,19 +1184,20 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="win-btn">X</div>
       </div>
     </div>
-    <div class="win-body flex flex-col items-center justify-center" style="padding: 40px;">
-      <div class="hourglass mb-3">&#x231B;</div>
-      <h1 class="pixel-font text-blue text-center" style="font-size: 24px; line-height: 1.8; margin-bottom: 28px;">4분기 보고</h1>
+    <div class="win-body">
+      <div class="hourglass">&#x231B;</div>
+      <h1 class="pixel-font text-blue text-center">2026년 4분기 경영 보고</h1>
+      <p class="splash-lead">2026년 매출은 670만 달러로 연간 계획을 6% 초과함</p>
 
-      <div class="panel-sunken mb-3" style="width: 100%; max-width: 540px;">
+      <div class="panel-sunken mb-3">
         <div class="marquee-container">
-          <span class="marquee-text">도트웍스 2026년 4분기 경영 보고 &bull; 화살표 키로 다음 장으로 넘김</span>
+          <span class="marquee-text">도트웍스 경영회의 보고 자료 &bull; 작성: 경영기획팀 &bull; 2027년 1월 15일</span>
         </div>
       </div>
 
-      <p class="text-sm text-gray text-center mb-3">콘텐츠 로딩 중...</p>
+      <p class="text-sm text-gray text-center mb-3">보고 자료 불러오기 완료</p>
 
-      <div class="progress-bar mb-3" style="max-width: 480px;">
+      <div class="progress-bar mb-3">
         <div class="progress-fill" style="width: 100%;"></div>
       </div>
 
@@ -1168,7 +1208,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
       </div>
 
       <hr class="retro" style="width: 100%; margin-top: 28px;">
-      <p class="text-xs text-gray">전 시스템 정상 가동 중임</p>
+      <p class="text-xs text-gray">자료 기준일 2026년 12월 31일 &bull; 내부용</p>
     </div>
   </div>
 </div>
@@ -1183,32 +1223,30 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     <div class="win-body">
       <header class="hd">
         <h2 class="hd-title" data-hd="title">아젠다</h2>
-        <p class="hd-sub" data-hd="sub">회의 안건 10개(주요 5개, 보조 5개, 예상 소요 45분, 2027년 1월 15일 기준)</p>
+        <p class="hd-sub" data-hd="sub">경영회의 안건 8개(예상 소요 45분, 2027년 1월 15일)</p>
       </header>
       <div class="win-content" data-hd="body">
 
       <div class="grid-2 gap-4 flex-1" style="min-height: 0;">
         <div class="group-box flex flex-col">
-          <span class="group-box-title">주요 항목</span>
+          <span class="group-box-title">실적과 고객</span>
           <div class="flex-1 flex flex-col justify-center">
             <ol class="agenda-boxes">
-              <li><span class="agenda-num">01</span>경영 요약과 핵심 하이라이트</li>
-              <li><span class="agenda-num">02</span>재무 성과 지표</li>
-              <li><span class="agenda-num">03</span>제품 개발 로드맵</li>
-              <li><span class="agenda-num">04</span>시장 분석과 경쟁 환경</li>
-              <li><span class="agenda-num">05</span>고객 만족도 개요</li>
+              <li><span class="agenda-num">01</span>경영 요약</li>
+              <li><span class="agenda-num">02</span>분기별 매출</li>
+              <li><span class="agenda-num">03</span>제품 모듈 완료율</li>
+              <li><span class="agenda-num">04</span>고객 세그먼트와 시장 점유율</li>
             </ol>
           </div>
         </div>
         <div class="group-box flex flex-col">
-          <span class="group-box-title">보조 항목</span>
+          <span class="group-box-title">운영과 실행 계획</span>
           <div class="flex-1 flex flex-col justify-center">
             <ol class="agenda-boxes">
-              <li><span class="agenda-num">06</span>팀 구조와 리소스 배분</li>
-              <li><span class="agenda-num">07</span>리스크 평가 매트릭스</li>
-              <li><span class="agenda-num">08</span>차기 분기 전략 이니셔티브</li>
-              <li><span class="agenda-num">09</span>예산 전망과 배분 계획</li>
-              <li><span class="agenda-num">10</span>자유 토론과 Q&amp;A 세션</li>
+              <li><span class="agenda-num">05</span>핵심 성과와 운영 지표</li>
+              <li><span class="agenda-num">06</span>조직 구조와 채용 계획</li>
+              <li><span class="agenda-num">07</span>제품 로드맵과 리스크</li>
+              <li><span class="agenda-num">08</span>질의응답</li>
             </ol>
           </div>
         </div>
@@ -1220,16 +1258,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <span class="text-sm text-green" style="font-weight: bold;">준비 완료</span>
         </div>
         <div class="flex items-center gap-5">
-          <div class="retro-check"><div class="check-box">x</div><span>참석자 알림</span></div>
-          <div class="retro-check"><div class="check-box"></div><span>세션 녹화</span></div>
+          <div class="retro-check"><div class="check-box">x</div><span>사전 자료 배포</span></div>
+          <div class="retro-check"><div class="check-box"></div><span>회의 녹화</span></div>
         </div>
       </div>
 
       <div class="mt-3 panel-sunken shrink-0">
         <div class="flex justify-between text-sm text-gray">
           <span>예상 소요 시간: 45분</span>
-          <span>최종 업데이트: 2027/01/15</span>
-          <span>항목: 총 10개</span>
+          <span>최종 업데이트: 2027년 1월 15일</span>
+          <span>안건: 총 8개</span>
         </div>
       </div>
       </div>
@@ -1247,31 +1285,35 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">4분기 매출 210만 달러, 유지율 94.2%로 연간 목표를 넘김</h2>
-        <p class="hd-sub" data-hd="sub">4분기 경영 요약(2027년 1월 15일 기준)</p>
+        <h2 class="hd-title" data-hd="title">2026년 매출은 670만 달러로 연간 계획을 6% 초과함</h2>
+        <p class="hd-sub" data-hd="sub">2026년 연간 실적과 2027년 목표(2026년 12월 31일 기준)</p>
       </header>
       <div class="win-content" data-hd="body">
 
       <div class="flex-1 flex flex-col gap-4" style="min-height: 0;">
         <p class="text-md" style="line-height: 1.7;">
-          4분기 매출은 210만 달러로 전 분기보다 11% 늘었음. 신규 고객 124곳이 들어왔고 유지율은 94.2%로 2.1%p 올랐음.
+          4분기 매출은 210만 달러로 전 분기보다 11% 증가함. 신규 고객은 124곳이고, 고객 유지율은 94.2%로 2.1%p 상승함.
         </p>
 
         <div class="grid-2 gap-4 flex-1" style="min-height: 0;">
           <div class="group-box flex flex-col">
-            <span class="group-box-title">핵심 목표</span>
+            <span class="group-box-title">2027년 핵심 목표</span>
             <div class="flex-1 flex flex-col justify-center">
-              <p class="text-md" style="line-height: 1.7;">
-                2027년 목표는 세 가지임. 점유율을 8.4%에서 10%로 올리고, AI 어시스턴트를 1분기에 베타로 내고, EU 고객을 20곳으로 늘림.
-              </p>
+              <ul class="retro-list summary-list">
+                <li>시장 점유율을 8.4%에서 10%로 확대함</li>
+                <li>AI 어시스턴트 베타를 1분기에 출시함</li>
+                <li>EU 고객을 20곳으로 확대함</li>
+              </ul>
             </div>
           </div>
           <div class="group-box flex flex-col">
-            <span class="group-box-title">주요 성과</span>
+            <span class="group-box-title">2026년 주요 성과</span>
             <div class="flex-1 flex flex-col justify-center">
-              <p class="text-md" style="line-height: 1.7;">
-                2026년 매출은 670만 달러로 계획을 6% 웃돎. 제품 로드맵의 86%를 일정대로 마쳤고, NPS는 72로 업계 평균 45보다 27점 높음.
-              </p>
+              <ul class="retro-list summary-list">
+                <li>연간 매출이 전년보다 60% 증가함</li>
+                <li>핵심 모듈 4개의 평균 완료율이 86%에 도달함</li>
+                <li>NPS는 72로 업계 평균 45보다 27점 높음</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1281,7 +1323,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
         <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">작성자</p><p class="text-md" style="font-weight: bold;">경영기획팀</p></div>
         <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">일자</p><p class="text-md" style="font-weight: bold;">2027년 1월 15일</p></div>
         <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">분류</p><p class="text-md" style="font-weight: bold;">내부용</p></div>
-        <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">검토 상태</p><p class="text-md text-green" style="font-weight: bold;">승인 완료</p></div>
+        <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">승인 상태</p><p class="text-md text-green" style="font-weight: bold;">승인 완료</p></div>
       </div>
       </div>
     </div>
@@ -1298,31 +1340,31 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">4분기 매출 210만 달러, 1분기보다 75% 늘며 4분기 연속 성장함</h2>
-        <p class="hd-sub" data-hd="sub">분기별 매출과 전분기 대비 성장률(백만 달러, 2026년)</p>
+        <h2 class="hd-title" data-hd="title">4분기 매출은 210만 달러로 1분기보다 75% 증가함</h2>
+        <p class="hd-sub" data-hd="sub">분기별 매출과 전분기 대비 증가율(백만 달러, %, 2026년)</p>
       </header>
       <div class="win-content" data-hd="body">
 
       <div class="grid-2 gap-5 flex-1" style="min-height: 0;">
         <div class="panel-raised" style="min-height: 0;">
-          <div class="chart-container"><canvas id="barChart"></canvas></div>
+          <div class="chart-container" id="barChart"></div>
         </div>
         <div class="flex flex-col gap-4" style="min-height: 0;">
           <div class="group-box">
-            <span class="group-box-title">하이라이트</span>
+            <span class="group-box-title">4분기 매출 세부</span>
             <ul class="retro-list">
-              <li>4분기 매출이 계획을 8% 웃돎</li>
-              <li>엔터프라이즈 부문이 전년 대비 24% 성장함</li>
-              <li>반복 매출 비중이 62%로 올라감</li>
+              <li>4분기 매출이 분기 계획을 8% 초과함</li>
+              <li>엔터프라이즈 연간 매출이 전년보다 52% 증가함</li>
+              <li>반복 매출 비중이 62%로 상승함</li>
             </ul>
           </div>
           <div class="panel-sunken flex-1" style="overflow: auto;">
             <table class="retro-table">
-              <tr><th>분기</th><th>매출</th><th>성장률</th></tr>
-              <tr><td>Q1 2026</td><td>$1.2M</td><td class="text-green" style="font-weight: bold;">+5%</td></tr>
-              <tr><td>Q2 2026</td><td>$1.5M</td><td class="text-green" style="font-weight: bold;">+25%</td></tr>
-              <tr><td>Q3 2026</td><td>$1.9M</td><td class="text-green" style="font-weight: bold;">+27%</td></tr>
-              <tr><td>Q4 2026</td><td>$2.1M</td><td class="text-green" style="font-weight: bold;">+11%</td></tr>
+              <tr><th>분기</th><th>매출(백만 달러)</th><th>전분기 대비</th></tr>
+              <tr><td>1분기</td><td>1.2</td><td class="text-green" style="font-weight: bold;">+5%</td></tr>
+              <tr><td>2분기</td><td>1.5</td><td class="text-green" style="font-weight: bold;">+25%</td></tr>
+              <tr><td>3분기</td><td>1.9</td><td class="text-green" style="font-weight: bold;">+27%</td></tr>
+              <tr><td>4분기</td><td>2.1</td><td class="text-green" style="font-weight: bold;">+11%</td></tr>
             </table>
           </div>
         </div>
@@ -1330,7 +1372,7 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
 
       </div>
     </div>
-    <div class="ft"><span class="ft-cell">출처: 내부 리포팅 시스템 (가상 데이터)</span><span class="ft-cell">업데이트: 2027년 1월</span><span class="ft-cell">통화: USD (백만)</span></div>
+    <div class="ft"><span class="ft-cell">출처: 내부 리포팅 시스템, 2027년 1월 (가상 데이터)</span><span class="ft-cell">통화: 미국 달러</span><span class="ft-cell">DATAVIEW.CSV</span></div>
   </div>
 </div>
 
@@ -1343,8 +1385,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">핵심 모듈 4개 중 3개가 가동 중이고 전체 완료율은 86%임</h2>
-        <p class="hd-sub" data-hd="sub">플랫폼 모듈별 구현 현황(완료율 %, 2027년 1월 기준)</p>
+        <h2 class="hd-title" data-hd="title">핵심 모듈 4개의 평균 완료율이 86%에 도달함</h2>
+        <p class="hd-sub" data-hd="sub">플랫폼 모듈별 구현 완료율(%, 2027년 1월 기준, 체크는 가동 중)</p>
       </header>
       <div class="win-content" data-hd="body">
 
@@ -1354,25 +1396,25 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
             <span class="group-box-title">핵심 모듈</span>
             <div class="flex-1 flex flex-col justify-around">
               <div>
-                <div class="retro-check mb-1"><div class="check-box">x</div><span class="text-sm">사용자 인증 서비스</span></div>
+                <div class="retro-check mb-1"><div class="check-box">x</div><span class="text-sm">사용자 인증 서비스</span><strong style="margin-left: auto;">100%</strong></div>
                 <div class="progress-bar" style="height: 16px;"><div class="progress-fill" style="width: 100%;"></div></div>
               </div>
               <div>
-                <div class="retro-check mb-1"><div class="check-box">x</div><span class="text-sm">데이터 처리 엔진</span></div>
+                <div class="retro-check mb-1"><div class="check-box">x</div><span class="text-sm">데이터 처리 엔진</span><strong style="margin-left: auto;">92%</strong></div>
                 <div class="progress-bar" style="height: 16px;"><div class="progress-fill" style="width: 92%;"></div></div>
               </div>
               <div>
-                <div class="retro-check mb-1"><div class="check-box">x</div><span class="text-sm">리포팅 대시보드</span></div>
+                <div class="retro-check mb-1"><div class="check-box">x</div><span class="text-sm">리포팅 대시보드</span><strong style="margin-left: auto;">88%</strong></div>
                 <div class="progress-bar" style="height: 16px;"><div class="progress-fill" style="width: 88%;"></div></div>
               </div>
               <div>
-                <div class="retro-check mb-1"><div class="check-box"></div><span class="text-sm">고급 애널리틱스 스위트</span></div>
+                <div class="retro-check mb-1"><div class="check-box"></div><span class="text-sm">고급 애널리틱스</span><strong style="margin-left: auto;">65%</strong></div>
                 <div class="progress-bar" style="height: 16px;"><div class="progress-fill" style="width: 65%;"></div></div>
               </div>
             </div>
           </div>
           <div class="panel-raised shrink-0">
-            <p class="text-sm text-gray mb-1">전체 완료율</p>
+            <p class="text-sm text-gray mb-1">모듈 4개 평균 완료율</p>
             <div class="progress-bar"><div class="progress-fill" style="width: 86%;"></div></div>
             <p class="text-lg text-right mt-1" style="font-size: 20px; font-weight: bold;">86%</p>
           </div>
@@ -1382,16 +1424,16 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <div class="group-box flex-1 flex flex-col">
             <span class="group-box-title">모듈 상세</span>
             <div class="flex-1 flex flex-col justify-around">
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>인증 서비스:</strong> SSO, MFA, 역할 기반 접근 제어를 지원함. 전 리전에 배포 완료, 99.99% 가동률을 유지함.</p></div>
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>데이터 엔진:</strong> 일 1,000만 건 이상을 처리하며, 1초 미만 쿼리 응답과 자동 스케일링을 지원함.</p></div>
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>대시보드:</strong> 25종 이상 위젯, 커스텀 레이아웃, 예약 리포트를 갖춘 실시간 시각화 도구임.</p></div>
-              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>애널리틱스:</strong> 예측 모델링과 트렌드 예측 기능을 제공함. 베타는 2027년 1분기에 냄.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>인증 서비스:</strong> SSO, MFA, 역할 기반 접근 제어를 지원함. 전 리전에서 가동률 99.99%를 유지함.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>데이터 엔진:</strong> 하루 1,000만 건 이상을 처리함. 쿼리 응답 시간은 1초 미만임.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>대시보드:</strong> 위젯 25종과 예약 리포트를 제공함. 화면 배치는 사용자가 설정함.</p></div>
+              <div class="panel-sunken"><p class="text-sm" style="line-height: 1.6;"><strong>애널리틱스:</strong> 매출과 수요 예측 기능을 개발 중임. 베타는 2027년 1분기에 출시함.</p></div>
             </div>
           </div>
           <div class="flex gap-3 shrink-0">
-            <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">활성</p><p class="text-lg" style="font-size: 22px; font-weight: bold; color: var(--blue-navy);">12</p></div>
-            <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">개발 중</p><p class="text-lg" style="font-size: 22px; font-weight: bold; color: var(--blue-navy);">3</p></div>
-            <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">계획됨</p><p class="text-lg" style="font-size: 22px; font-weight: bold; color: var(--blue-navy);">2</p></div>
+            <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">제공 중 기능(개)</p><p class="text-lg" style="font-size: 22px; font-weight: bold; color: var(--blue-navy);">12</p></div>
+            <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">개발 중 기능(개)</p><p class="text-lg" style="font-size: 22px; font-weight: bold; color: var(--blue-navy);">3</p></div>
+            <div class="panel-sunken flex-1 text-center"><p class="text-xs text-gray mb-1">계획 기능(개)</p><p class="text-lg" style="font-size: 22px; font-weight: bold; color: var(--blue-navy);">2</p></div>
           </div>
         </div>
       </div>
@@ -1410,41 +1452,41 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">매출의 42%는 엔터프라이즈이고 성장은 미드마켓이 가장 빠름</h2>
-        <p class="hd-sub" data-hd="sub">고객 세그먼트별 매출 비중(%)</p>
+        <h2 class="hd-title" data-hd="title">미드마켓 매출이 전년보다 78% 늘어 증가율이 가장 높음</h2>
+        <p class="hd-sub" data-hd="sub">고객 세그먼트별 매출 비중과 전년 대비 증가율(%, 2026년)</p>
       </header>
       <div class="win-content" data-hd="body">
 
       <div class="grid-2 gap-5 flex-1" style="min-height: 0;">
         <div class="panel-raised flex items-center justify-center" style="min-height: 0;">
-          <div class="chart-container"><canvas id="pieChart"></canvas></div>
+          <div class="chart-container" id="pieChart"></div>
         </div>
         <div class="flex flex-col gap-4" style="min-height: 0;">
           <div class="group-box">
-            <span class="group-box-title">세그먼트 분석</span>
+            <span class="group-box-title">매출 비중 | 전년 대비 증가율</span>
             <div class="flex justify-between items-center p-2 mb-1" style="background: rgba(0,0,128,0.06);">
               <span class="text-md"><span style="color: var(--blue-navy);">&#9632;</span> 엔터프라이즈</span>
-              <span class="text-md" style="font-weight: bold;">42%</span>
+              <span class="text-md" style="font-weight: bold;">42% | <span class="text-green">+52%</span></span>
             </div>
             <div class="flex justify-between items-center p-2 mb-1">
               <span class="text-md"><span style="color: var(--green-retro);">&#9632;</span> 미드마켓</span>
-              <span class="text-md" style="font-weight: bold;">28%</span>
+              <span class="text-md" style="font-weight: bold;">28% | <span class="text-green">+78%</span></span>
             </div>
             <div class="flex justify-between items-center p-2 mb-1" style="background: rgba(0,0,128,0.06);">
               <span class="text-md"><span style="color: var(--cyan-retro);">&#9632;</span> 중소기업</span>
-              <span class="text-md" style="font-weight: bold;">18%</span>
+              <span class="text-md" style="font-weight: bold;">18% | <span class="text-green">+61%</span></span>
             </div>
             <div class="flex justify-between items-center p-2">
               <span class="text-md"><span style="color: var(--yellow-retro);">&#9632;</span> 공공기관</span>
-              <span class="text-md" style="font-weight: bold;">12%</span>
+              <span class="text-md" style="font-weight: bold;">12% | <span class="text-green">+48%</span></span>
             </div>
           </div>
           <div class="panel-raised flex-1 flex flex-col justify-center">
-            <p class="text-md" style="font-weight: bold; margin-bottom: 8px;">핵심 인사이트</p>
-            <p class="text-sm" style="line-height: 1.6;">엔터프라이즈는 매출의 42%를 차지하고 평균 계약 금액이 전년보다 15% 늘어남. 미드마켓은 성장률 32%로 가장 빠름.</p>
+            <p class="text-md" style="font-weight: bold; margin-bottom: 8px;">세그먼트별 시사점</p>
+            <p class="text-sm" style="line-height: 1.6;">엔터프라이즈는 매출의 42%를 차지하며, 평균 계약 금액이 전년보다 15% 증가함. 영업 인력은 증가율이 가장 높은 미드마켓에 우선 배치함.</p>
           </div>
           <div class="panel-sunken shrink-0">
-            <p class="text-sm text-gray">전체 시장 규모: <strong>$100M</strong> &bull; 우리 점유율: <strong>8.4%</strong></p>
+            <p class="text-sm text-gray">2026년 시장 규모: <strong>8,000만 달러</strong> &bull; 자사 점유율: <strong>8.4%</strong></p>
           </div>
         </div>
       </div>
@@ -1463,8 +1505,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">매출, 고객, 유지율, NPS 4개 지표가 모두 전 분기보다 좋아짐</h2>
-        <p class="hd-sub" data-hd="sub">핵심 성과 지표와 운영 KPI(전분기 대비)</p>
+        <h2 class="hd-title" data-hd="title">매출, 고객, 유지율, NPS가 모두 전 분기보다 개선됨</h2>
+        <p class="hd-sub" data-hd="sub">핵심 성과 지표와 운영 지표(2026년 4분기, 전분기 대비)</p>
       </header>
       <div class="win-content" data-hd="body">
 
@@ -1476,44 +1518,44 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <p class="text-xs text-gray mt-1">전분기 대비</p>
         </div>
         <div class="group-box text-center">
-          <span class="group-box-title">고객</span>
+          <span class="group-box-title">고객 수</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">1,482</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +124</p>
-          <p class="text-xs text-gray mt-1">이번 분기 신규</p>
+          <p class="text-xs text-gray mt-1">4분기 신규 고객</p>
         </div>
         <div class="group-box text-center">
           <span class="group-box-title">유지율</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">94.2%</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +2.1%p</p>
-          <p class="text-xs text-gray mt-1">연간 기준</p>
+          <p class="text-xs text-gray mt-1">전분기 대비</p>
         </div>
         <div class="group-box text-center">
-          <span class="group-box-title">NPS 점수</span>
+          <span class="group-box-title">NPS(순추천지수)</span>
           <p class="text-xl" style="font-size: 30px; margin: 10px 0; color: var(--blue-navy);">72</p>
           <p class="text-sm text-green" style="font-weight: bold;">&#9650; +5</p>
-          <p class="text-xs text-gray mt-1">업계 평균: 45</p>
+          <p class="text-xs text-gray mt-1">업계 평균 45</p>
         </div>
       </div>
 
       <div class="grid-2 gap-5 flex-1 mt-4" style="min-height: 0;">
         <div class="panel-raised" style="min-height: 0;">
-          <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">월간 활성 사용자 추이</p>
-          <div class="chart-container-sm"><canvas id="lineChart"></canvas></div>
+          <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">월간 활성 사용자(천 명, 2026년 7~12월)</p>
+          <div class="chart-container-sm" id="lineChart"></div>
         </div>
         <div class="flex flex-col gap-4" style="min-height: 0;">
           <div class="group-box flex-1" style="display: flex; flex-direction: column;">
-            <span class="group-box-title">운영 KPI</span>
+            <span class="group-box-title">운영 지표</span>
             <div class="flex-1 flex flex-col justify-around" style="min-height: 0;">
               <div class="flex justify-between text-sm"><span>평균 응답 시간</span><span style="font-weight: bold;">124ms</span></div>
               <div class="flex justify-between text-sm"><span>시스템 가동률</span><span class="text-green" style="font-weight: bold;">99.97%</span></div>
-              <div class="flex justify-between text-sm"><span>지원 티켓</span><span style="font-weight: bold;">342 (-12%)</span></div>
+              <div class="flex justify-between text-sm"><span>고객 지원 요청</span><span style="font-weight: bold;">342건(전분기 대비 -12%)</span></div>
               <div class="flex justify-between text-sm"><span>기능 도입률</span><span style="font-weight: bold;">68%</span></div>
-              <div class="flex justify-between text-sm"><span>일일 API 호출</span><span style="font-weight: bold;">4.2M</span></div>
+              <div class="flex justify-between text-sm"><span>일일 API 호출</span><span style="font-weight: bold;">420만 건</span></div>
             </div>
           </div>
           <div class="panel-sunken shrink-0 flex items-center justify-between">
-            <span class="text-sm text-gray">전 시스템 정상 가동 중임</span>
-            <span class="text-sm text-green" style="font-weight: bold;">&#9679; LIVE</span>
+            <span class="text-sm text-gray">시스템 상태</span>
+            <span class="text-sm text-green" style="font-weight: bold;">&#9679; 정상 가동 중</span>
           </div>
         </div>
       </div>
@@ -1532,8 +1574,8 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">전체 180명 가운데 엔지니어링이 84명으로 47%를 차지함</h2>
-        <p class="hd-sub" data-hd="sub">부서별 조직 구조와 인원(명, 오픈 포지션 포함)</p>
+        <h2 class="hd-title" data-hd="title">엔지니어링 인력이 28명으로 전체의 47%를 차지함</h2>
+        <p class="hd-sub" data-hd="sub">부서별 조직 구조, 현재 인원, 채용 예정 인원(명, 2027년 1월 기준)</p>
       </header>
       <div class="win-content" data-hd="body">
 
@@ -1543,59 +1585,59 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
           <div class="flex-1 flex flex-col justify-around" style="overflow: auto;">
             <div>
               <div class="tree-item"><span class="tree-icon">-</span>&#128193; <strong>경영진</strong></div>
-              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; CEO 오피스</div>
+              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 대표이사실</div>
               <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 비서실</div>
-              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">-</span>&#128193; 이사회 관계</div>
+              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">-</span>&#128193; 이사회 지원</div>
               <div class="tree-item" style="padding-left: 44px;"><span class="tree-icon">&nbsp;</span>&#128196; 거버넌스</div>
               <div class="tree-item" style="padding-left: 44px;"><span class="tree-icon">&nbsp;</span>&#128196; 위원회</div>
             </div>
             <div>
               <div class="tree-item"><span class="tree-icon">-</span>&#128193; <strong>엔지니어링</strong></div>
-              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 플랫폼 팀</div>
-              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 프로덕트 엔지니어링</div>
+              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 플랫폼</div>
+              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 제품 개발</div>
               <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 인프라</div>
-              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; QA &amp; DevOps</div>
+              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 품질·배포</div>
             </div>
             <div>
-              <div class="tree-item"><span class="tree-icon">-</span>&#128193; <strong>커머셜</strong></div>
-              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 세일즈</div>
+              <div class="tree-item"><span class="tree-icon">-</span>&#128193; <strong>영업·마케팅</strong></div>
+              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 영업</div>
               <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 마케팅</div>
               <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 고객 성공</div>
             </div>
             <div>
               <div class="tree-item"><span class="tree-icon">-</span>&#128193; <strong>운영</strong></div>
               <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 재무</div>
-              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 법무·컴플라이언스</div>
-              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 피플·컬처</div>
+              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 법무·준법</div>
+              <div class="tree-item" style="padding-left: 24px;"><span class="tree-icon">+</span>&#128193; 인사</div>
             </div>
           </div>
         </div>
 
         <div class="flex flex-col gap-4" style="min-height: 0;">
-          <div class="group-box flex-1 flex flex-col" style="min-height: 0;">
+          <div class="group-box shrink-0 flex flex-col">
             <span class="group-box-title">부서별 인원</span>
             <div class="flex-1" style="overflow: auto;">
               <table class="retro-table">
-                <tr><th>부서</th><th>인원</th><th>오픈 포지션</th></tr>
-                <tr><td>엔지니어링</td><td>84</td><td>12</td></tr>
-                <tr><td>커머셜</td><td>56</td><td>8</td></tr>
-                <tr><td>운영</td><td>32</td><td>4</td></tr>
-                <tr><td>경영진</td><td>8</td><td>0</td></tr>
+                <tr><th>부서</th><th>현재 인원</th><th>채용 예정</th></tr>
+                <tr><td>엔지니어링</td><td>28</td><td>7</td></tr>
+                <tr><td>영업·마케팅</td><td>19</td><td>4</td></tr>
+                <tr><td>운영</td><td>10</td><td>2</td></tr>
+                <tr><td>경영진</td><td>3</td><td>0</td></tr>
               </table>
             </div>
           </div>
           <div class="panel-raised flex-1 flex flex-col justify-center">
-            <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">성장 계획</p>
-            <p class="text-sm" style="line-height: 1.6; margin-bottom: 10px;">앞으로 2개 분기에 엔지니어링을 25%(21명), 커머셜을 18%(10명) 늘리고 지원 인력 6명을 뽑음.</p>
+            <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">상반기 채용 계획</p>
+            <p class="text-sm" style="line-height: 1.6; margin-bottom: 10px;">2027년 6월까지 13명을 채용해 전체 인원을 73명으로 확대함. 엔지니어링 인력은 25% 증가함.</p>
             <div class="flex gap-2">
-              <span class="text-xs panel-sunken p-1">엔지니어링: +21</span>
-              <span class="text-xs panel-sunken p-1">커머셜: +10</span>
-              <span class="text-xs panel-sunken p-1">서포트: +6</span>
+              <span class="text-xs panel-sunken p-1">엔지니어링 +7</span>
+              <span class="text-xs panel-sunken p-1">영업·마케팅 +4</span>
+              <span class="text-xs panel-sunken p-1">운영 +2</span>
             </div>
           </div>
           <div class="panel-sunken shrink-0 flex items-center justify-between">
-            <span class="text-sm text-gray">전체 조직</span>
-            <span class="text-lg text-blue" style="font-weight: bold;">180명</span>
+            <span class="text-sm text-gray">현재 전체 인원</span>
+            <span class="text-lg text-blue" style="font-weight: bold;">60명</span>
           </div>
         </div>
       </div>
@@ -1614,126 +1656,123 @@ PPTX 모드일 때는 추가로 다음을 점검한다.
     </div>
     <div class="win-body">
       <header class="hd">
-        <h2 class="hd-title" data-hd="title">하반기 과제 6건을 마쳤고 1분기 마일스톤은 11개 중 6개를 끝냄</h2>
-        <p class="hd-sub" data-hd="sub">분기별 프로젝트 로드맵과 마일스톤 진행률(2026년 3분기~2027년 2분기)</p>
+        <h2 class="hd-title" data-hd="title">로드맵 과제 12개 중 6개를 2026년 안에 완료함</h2>
+        <p class="hd-sub" data-hd="sub">분기별 로드맵 과제와 진행 상태(2026년 3분기~2027년 2분기)</p>
       </header>
       <div class="win-content" data-hd="body">
 
       <div class="flex gap-3 flex-1" style="align-items: stretch; min-height: 0;">
         <div class="win-window flex-1" style="max-width: none;">
-          <div class="win-titlebar inactive"><span style="font-size: 15px;">Q3 2026</span></div>
+          <div class="win-titlebar inactive"><span style="font-size: 18px;">2026년 3분기</span></div>
           <div class="p-2">
             <div class="retro-check mb-1"><div class="check-box">x</div><strong> 완료</strong></div>
             <ul class="retro-list">
               <li>플랫폼 v2.0 출시</li>
-              <li>모바일 앱 런칭</li>
-              <li>파트너 연동</li>
+              <li>모바일 앱 출시</li>
+              <li>파트너 시스템 연동</li>
             </ul>
           </div>
         </div>
         <div class="win-window flex-1" style="max-width: none;">
-          <div class="win-titlebar inactive"><span style="font-size: 15px;">Q4 2026</span></div>
+          <div class="win-titlebar inactive"><span style="font-size: 18px;">2026년 4분기</span></div>
           <div class="p-2">
             <div class="retro-check mb-1"><div class="check-box">x</div><strong> 완료</strong></div>
             <ul class="retro-list">
-              <li>애널리틱스 대시보드</li>
-              <li>API 마켓플레이스</li>
-              <li>EU 지역 확장</li>
+              <li>리포팅 대시보드 출시</li>
+              <li>API 마켓플레이스 개설</li>
+              <li>EU 지역 판매 개시</li>
             </ul>
           </div>
         </div>
         <div class="win-window flex-1" style="max-width: none;">
-          <div class="win-titlebar"><span style="font-size: 15px;">Q1 2027</span></div>
+          <div class="win-titlebar"><span style="font-size: 18px;">2027년 1분기</span></div>
           <div class="p-2">
             <div class="retro-check mb-1"><div class="check-box"></div><strong> 진행 중</strong></div>
             <ul class="retro-list">
               <li>AI 어시스턴트 베타</li>
-              <li>엔터프라이즈 보안</li>
-              <li>팀 확장</li>
+              <li>엔터프라이즈 보안 인증</li>
+              <li>고급 애널리틱스 베타</li>
             </ul>
           </div>
         </div>
         <div class="win-window flex-1" style="max-width: none;">
-          <div class="win-titlebar inactive"><span style="font-size: 15px;">Q2 2027</span></div>
+          <div class="win-titlebar inactive"><span style="font-size: 18px;">2027년 2분기</span></div>
           <div class="p-2">
-            <div class="retro-check mb-1"><div class="check-box"></div><strong> 계획됨</strong></div>
+            <div class="retro-check mb-1"><div class="check-box"></div><strong> 예정</strong></div>
             <ul class="retro-list">
-              <li>글로벌 데이터 센터</li>
-              <li>고급 리포팅</li>
-              <li>시리즈 C 준비</li>
+              <li>EU 데이터 센터 개설</li>
+              <li>고급 애널리틱스 출시</li>
+              <li>시리즈 C 투자 유치 준비</li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="panel-raised mt-4 shrink-0">
-        <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">현재 마일스톤: Q1 2027</p>
+        <p class="text-sm" style="font-weight: bold; margin-bottom: 10px;">전체 과제 완료율</p>
         <div class="flex gap-4 items-center">
-          <div class="flex-1"><div class="progress-bar"><div class="progress-fill" style="width: 55%;"></div></div></div>
-          <div style="text-align: right;"><p class="text-md" style="font-weight: bold;">55%</p><p class="text-xs text-gray">마일스톤 11개 중 6개</p></div>
+          <div class="flex-1"><div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div></div>
+          <div style="text-align: right;"><p class="text-md" style="font-weight: bold;">50%</p><p class="text-xs text-gray">과제 12개 중 6개</p></div>
         </div>
       </div>
 
       <div class="grid-3 gap-4 shrink-0 mt-4">
         <div class="group-box text-center">
-          <span class="group-box-title">리스크 수준</span>
-          <p class="text-lg text-yellow-retro" style="font-weight: bold; margin-top: 6px;">보통</p>
-          <p class="text-xs text-gray">리스크 2건 식별</p>
+          <span class="group-box-title">주요 리스크</span>
+          <p class="text-lg text-yellow-retro" style="font-weight: bold; margin-top: 2px;">중간 2건</p>
+          <p class="text-xs text-gray">채용 지연, EU 규제 심사</p>
         </div>
         <div class="group-box text-center">
           <span class="group-box-title">예산 현황</span>
-          <p class="text-lg text-green" style="font-weight: bold; margin-top: 6px;">정상 궤도</p>
-          <p class="text-xs text-gray">$1.2M 잔여</p>
+          <p class="text-lg text-green" style="font-weight: bold; margin-top: 2px;">계획 내 집행</p>
+          <p class="text-xs text-gray">상반기 잔여 예산 120만 달러</p>
         </div>
         <div class="group-box text-center">
-          <span class="group-box-title">다음 검토</span>
-          <p class="text-lg text-blue" style="font-weight: bold; margin-top: 6px;">3월 16일</p>
-          <p class="text-xs text-gray">Q1 체크포인트</p>
+          <span class="group-box-title">다음 점검</span>
+          <p class="text-lg text-blue" style="font-weight: bold; margin-top: 2px;">2027년 3월 16일</p>
+          <p class="text-xs text-gray">1분기 진행 점검 회의</p>
         </div>
       </div>
       </div>
     </div>
-    <div class="ft"><span class="ft-cell">출처: PMO 마일스톤 관리표, 2027년 1월 (가상 데이터)</span><span class="ft-cell">TIMELINE.PRJ</span></div>
+    <div class="ft"><span class="ft-cell">출처: PMO 과제 관리표, 2027년 1월 (가상 데이터)</span><span class="ft-cell">TIMELINE.PRJ</span></div>
   </div>
 </div>
 
 <!-- ======================== SLIDE 10: CLOSING ======================== -->
-<div class="slide" id="slide-9" data-hd-skip>
-  <div class="win-window" style="max-width: 680px;">
+<div class="slide splash" id="slide-9" data-hd-skip>
+  <div class="win-window">
     <div class="win-titlebar">
       <div class="win-title-left"><div class="win-icon">?</div><span>SHUTDOWN.EXE</span></div>
       <div class="win-buttons"><div class="win-btn">_</div><div class="win-btn">[]</div><div class="win-btn">X</div></div>
     </div>
-    <div class="win-body flex flex-col items-center justify-center" style="padding: 40px;">
-      <div style="font-size: 52px; margin-bottom: 20px;">&#x1F4A4;</div>
-      <h2 class="pixel-font text-blue text-center" style="font-size: 20px; margin-bottom: 20px; line-height: 1.8;">경청해 주셔서 감사합니다</h2>
-      <p class="text-md text-center mb-3" style="line-height: 1.7;">
-        4분기 경영 보고를 마침.<br>
-        질문은 1월 23일까지 경영기획팀이 받음.
-      </p>
+    <div class="win-body">
+      <div class="hourglass">&#x1F4BE;</div>
+      <h2 class="pixel-font text-blue text-center">경청해 주셔서 감사합니다</h2>
+      <p class="splash-lead">보고에 이어 질의응답을 진행함.<br>추가 질문은 1월 22일까지 경영기획팀에서 접수함.</p>
 
-      <div class="panel-sunken mb-3" style="width: 100%; max-width: 520px;">
+      <div class="panel-sunken mb-3">
         <div class="marquee-container">
-          <span class="marquee-text">연락처: ir@dotworks.example &bull; 웹사이트: www.dotworks.example &bull; 팔로우: @dotworks</span>
+          <span class="marquee-text">다음 점검: 2027년 3월 16일 1분기 진행 점검 회의 &bull; 담당: 경영기획팀</span>
         </div>
       </div>
 
       <div class="flex gap-4 mb-3 items-center">
         <div class="text-center"><p class="text-xs text-gray mb-1">이메일</p><p class="text-sm" style="font-weight: bold;">ir@dotworks.example</p></div>
         <div class="separator"></div>
-        <div class="text-center"><p class="text-xs text-gray mb-1">전화</p><p class="text-sm" style="font-weight: bold;">+1 (555) 000-0000</p></div>
+        <div class="text-center"><p class="text-xs text-gray mb-1">전화</p><p class="text-sm" style="font-weight: bold;">02-0000-0000</p></div>
         <div class="separator"></div>
         <div class="text-center"><p class="text-xs text-gray mb-1">웹사이트</p><p class="text-sm" style="font-weight: bold;">dotworks.example</p></div>
       </div>
 
       <div class="flex gap-2 mt-2">
-        <button class="btn-retro">다시 시작</button>
-        <button class="btn-retro">연락하기</button>
-        <button class="btn-retro">세션 종료</button>
+        <button class="btn-retro">처음으로</button>
+        <button class="btn-retro">질문 접수</button>
+        <button class="btn-retro">보고 종료</button>
       </div>
 
       <hr class="retro" style="width: 100%; margin-top: 28px;">
-      <p class="text-xs text-gray">&copy; 2026 DotWorks &bull; All rights reserved &bull; Confidential &amp; Proprietary</p>
+      <p class="text-xs text-gray">&copy; 2027 도트웍스 &bull; 내부용 자료로 외부 배포를 금함</p>
     </div>
   </div>
 </div>
@@ -1751,9 +1790,6 @@ function showSlide(index) {
   slides.forEach((s, i) => {
     s.classList.toggle('active', i === index);
   });
-  if (index === 3) renderBarChart();
-  if (index === 5) renderPieChart();
-  if (index === 6) renderLineChart();
 }
 
 function nextSlide() {
@@ -1788,157 +1824,58 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-let barChartInstance = null;
-let w95Printed = false;
-/* 막대와 점 위에 값을 적는다 */
-const w95ValueLabels = {
-  id: 'w95ValueLabels',
-  afterDatasetsDraw(chart) {
-    const c = chart.ctx; c.save();
-    c.font = "700 15px 'Pretendard Variable', Pretendard, system-ui, sans-serif";
-    c.fillStyle = '#000080'; c.textAlign = 'center'; c.textBaseline = 'bottom';
-    chart.data.datasets.forEach((ds, di) => chart.getDatasetMeta(di).data.forEach((el, i) => {
-      c.fillText(String(ds.data[i]), el.x, el.y - 8);
-    }));
-    c.restore();
-  }
-};
-let pieChartInstance = null;
-let lineChartInstance = null;
-
-function renderBarChart() {
-  const ctx = document.getElementById('barChart');
-  if (!ctx || barChartInstance) return;
-  barChartInstance = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['Q1', 'Q2', 'Q3', 'Q4'],
-      datasets: [{
-        label: '매출 ($M)',
-        data: [1.2, 1.5, 1.9, 2.1],
-        backgroundColor: ['#000080', '#0000a0', '#1084d0', '#000080'],
-        borderColor: '#000000',
-        borderWidth: 1
-      }]
-    },
-    plugins: [w95ValueLabels],
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: w95Printed ? false : {
-        duration: 800,
-        easing: 'easeInOutQuart',
-        delay: (context) => context.type === 'data' && context.mode === 'default' ? context.dataIndex * 100 : 0
-      },
-      plugins: { legend: { display: false } },
-      scales: {
-        x: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
-          grid: { display: false, drawBorder: true },
-          border: { color: '#000000', width: 1 }
-        },
-        y: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
-          title: { display: true, text: '매출(백만 달러)', font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
-          grid: { color: '#c0c0c0', lineWidth: 1, drawBorder: false },
-          border: { display: false },
-          beginAtZero: true, max: 2.5
-        }
-      }
-    }
-  });
+/* 차트는 바깥 도구 없이 인라인 SVG로 그린다. 값을 바꾸려면 맨 아래 drawBars, drawDonut, drawLine의 데이터만 고친다. */
+const w95Text = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 17}" font-weight="${o.bold ? 700 : 400}" fill="${o.fill || '#222222'}" text-anchor="${o.at || 'middle'}"${o.turn ? ` transform="rotate(-90 ${x} ${y})"` : ''}>${s}</text>`;
+function w95Svg(id, w, h, label, body) {
+  document.getElementById(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" role="img" aria-label="${label}" style="display:block;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif">${body}</svg>`;
 }
-
-function renderPieChart() {
-  const ctx = document.getElementById('pieChart');
-  if (!ctx || pieChartInstance) return;
-  pieChartInstance = new Chart(ctx, {
-    type: 'doughnut',
-    data: {
-      labels: ['엔터프라이즈', '미드마켓', '중소기업', '공공기관'],
-      datasets: [{
-        data: [42, 28, 18, 12],
-        backgroundColor: ['#000080', '#008000', '#008080', '#808000'],
-        borderColor: '#d4d0c8',
-        borderWidth: 2
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: w95Printed ? false : {
-        duration: 900,
-        easing: 'easeInOutQuart',
-        animateRotate: true,
-        animateScale: false
-      },
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222', padding: 14 } }
-      }
-    }
-  });
+/* 세로축 눈금과 가로 눈금선. y값을 화면 좌표로 바꾸는 함수를 함께 돌려준다. */
+function w95Axis({ w, h, min, max, step, unit, digits = 0 }) {
+  const box = { l: 72, r: w - 16, t: 12, b: h - 34 };
+  const y = v => box.b - (v - min) / (max - min) * (box.b - box.t);
+  let s = w95Text(16, (box.t + box.b) / 2, unit, { turn: true });
+  for (let v = min; v <= max + 1e-9; v += step) s += `<line x1="${box.l}" x2="${box.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === min ? '#000000' : '#b4b0a8'}"/>` + w95Text(box.l - 8, y(v) + 6, v.toFixed(digits), { at: 'end' });
+  return { box, y, s };
 }
-
-function renderLineChart() {
-  const ctx = document.getElementById('lineChart');
-  if (!ctx || lineChartInstance) return;
-  lineChartInstance = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-      datasets: [{
-        label: '활성 사용자 (K)',
-        data: [42, 48, 55, 62, 71, 78],
-        borderColor: '#000080',
-        backgroundColor: 'rgba(0,0,128,0.1)',
-        fill: true,
-        tension: 0.3,
-        pointBackgroundColor: '#000080',
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2,
-        pointRadius: 5
-      }]
-    },
-    plugins: [w95ValueLabels],
-    options: {
-      layout: { padding: { top: 8, right: 16 } },
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: w95Printed ? false : { duration: 900, easing: 'easeInOutQuart' },
-      plugins: { legend: { display: false } },
-      scales: {
-        x: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
-          grid: { display: false, drawBorder: true },
-          border: { color: '#000000', width: 1 }
-        },
-        y: {
-          ticks: { font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222', stepSize: 10 },
-          title: { display: true, text: '활성 사용자(천 명)', font: { family: "'Pretendard Variable', Pretendard, system-ui, sans-serif", size: 15 }, color: '#222' },
-          grid: { color: '#d4d0c8', drawBorder: false },
-          border: { display: false },
-          min: 30, max: 90
-        }
-      }
-    }
-  });
+function drawBars(id, { w, h, labels, values, colors, ...axis }) {
+  const { box, y, s } = w95Axis({ w, h, ...axis });
+  const slot = (box.r - box.l) / values.length, bw = slot * .72;
+  w95Svg(id, w, h, axis.unit, s + values.map((v, i) => {
+    const x = box.l + slot * i + (slot - bw) / 2;
+    return `<rect x="${x}" y="${y(v)}" width="${bw}" height="${box.b - y(v)}" fill="${colors[i]}" stroke="#000000"><title>${labels[i]} ${v}</title></rect>` + w95Text(x + bw / 2, y(v) - 8, v, { size: 18, bold: true, fill: '#000080' }) + w95Text(x + bw / 2, h - 10, labels[i]);
+  }).join(''));
 }
+function drawLine(id, { w, h, labels, values, ...axis }) {
+  const { box, y, s } = w95Axis({ w, h, ...axis });
+  const x = i => box.l + 16 + (box.r - box.l - 32) * i / (values.length - 1);
+  const path = values.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join('');
+  w95Svg(id, w, h, axis.unit, s + `<path d="${path}L${x(values.length - 1)} ${box.b}L${x(0)} ${box.b}Z" fill="#000080" opacity=".1"/><path d="${path}" fill="none" stroke="#000080" stroke-width="3"/>` + values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5.5" fill="#000080" stroke="#ffffff" stroke-width="2"><title>${labels[i]} ${v}</title></circle>` + w95Text(x(i), y(v) - 12, v, { size: 18, bold: true, fill: '#000080' }) + w95Text(x(i), h - 10, labels[i])).join(''));
+}
+function drawDonut(id, { w, h, labels, values, colors }) {
+  const cx = w / 2, cy = (h - 40) / 2, R = Math.min(w, h - 44) / 2 - 2, r = R / 2, sum = values.reduce((a, v) => a + v, 0);
+  const at = (rad, a) => `${cx + rad * Math.sin(a)} ${cy - rad * Math.cos(a)}`;
+  let a0 = 0, s = '';
+  values.forEach((v, i) => {
+    const a1 = a0 + v / sum * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0;
+    s += `<path d="M${at(R, a0)}A${R} ${R} 0 ${big} 1 ${at(R, a1)}L${at(r, a1)}A${r} ${r} 0 ${big} 0 ${at(r, a0)}Z" fill="${colors[i]}" stroke="#d4d0c8" stroke-width="2"><title>${labels[i]} ${v}%</title></path>`;
+    a0 = a1;
+  });
+  const wide = labels.map(l => 24 + l.length * 15 + 16);
+  let x = (w - wide.reduce((a, v) => a + v, 0) + 16) / 2;
+  labels.forEach((l, i) => { s += `<rect x="${x}" y="${h - 24}" width="16" height="14" fill="${colors[i]}"/>` + w95Text(x + 24, h - 11, l, { size: 16, at: 'start' }); x += wide[i]; });
+  w95Svg(id, w, h, '구성비', s);
+}
+drawBars('barChart', { w: 524, h: 526, unit: '매출(백만 달러)', min: 0, max: 2.5, step: .5, digits: 1,
+  labels: ['1분기', '2분기', '3분기', '4분기'], values: [1.2, 1.5, 1.9, 2.1], colors: ['#000080', '#0000a0', '#1084d0', '#000080'] });
+drawDonut('pieChart', { w: 524, h: 526,
+  labels: ['엔터프라이즈', '미드마켓', '중소기업', '공공기관'], values: [42, 28, 18, 12], colors: ['#000080', '#008000', '#008080', '#808000'] });
+drawLine('lineChart', { w: 524, h: 315, unit: '활성 사용자(천 명)', min: 30, max: 90, step: 10,
+  labels: ['7월', '8월', '9월', '10월', '11월', '12월'], values: [42, 48, 55, 62, 71, 78] });
 
 showSlide(0);
-/* 인쇄할 때는 모든 장의 차트를 애니메이션 없이 미리 그린다 */
-function renderAllForPrint() {
-  if (w95Printed) return;
-  w95Printed = true;
-  Chart.defaults.animation = false;
-  [barChartInstance, pieChartInstance, lineChartInstance].forEach(c => { if (c) c.destroy(); });
-  barChartInstance = pieChartInstance = lineChartInstance = null;
-  renderBarChart(); renderPieChart(); renderLineChart();
-}
-window.addEventListener('beforeprint', renderAllForPrint);
-if (window.matchMedia) window.matchMedia('print').addEventListener('change', e => { if (e.matches) renderAllForPrint(); });
 </script>
 </div>
-<!-- 슬라이드 조작 바 (slide-library 공통). 화면에서는 모든 장을 세로로 쌓아 스크롤로 읽고(스크롤 모드), 전체화면(F 키나 버튼)에서는 한 장씩 넘긴다(발표 모드). ?mode=slide를 붙이면 처음부터 발표 모드다. 이전, 쪽수, 다음, 전체화면 순서다. -->
+<!-- 슬라이드 조작 바. 그대로 둔다. -->
 <div class="sl-fs sl-nav" role="toolbar" aria-label="슬라이드 조작">
   <button class="sl-nav-btn sl-nav-prev" type="button" aria-label="이전 슬라이드" title="이전 (←)">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -1954,314 +1891,304 @@ if (window.matchMedia) window.matchMedia('print').addEventListener('change', e =
   </button>
 </div>
 <style>
-  /* 16:9 무대 바깥은 화면에서 언제나 검정이다. 원래 배경은 스크립트가 무대(.sl-frame)로 옮긴다. */
-  @media screen {
-    html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
-    html.sl-black body::before, html.sl-black body::after { display: none !important; }
-  }
-  .sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
-  .sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
-  .sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
-  .sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-  .sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
-  .sl-nav-btn:focus { outline: none; }
-  .sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
-  .sl-nav-btn svg { width: 14px; height: 14px; display: block; }
-  .sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
-  .sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
-  .sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
-  :fullscreen .sl-fs-btn .sl-fs-off { display: block; }
-  :root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
-  :root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
-  /* 스크롤 모드 (slide-library 공통). 장마다 자기 16:9 칸(.sl-cell)을 갖고, 칸이 크기 컨테이너라서 슬라이드 안의 cqw, cqh가 발표 모드와 똑같이 풀린다.
-     무대(.sl-frame)의 너비를 칸 너비와 같게 둔다. 무대 너비로 차트 배율을 재는 템플릿(frame.clientWidth)이 그대로 맞는다. */
-  @media screen {
-    html.sl-pending .sl-frame { visibility: hidden; }
-    html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
-    html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
-    html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
-    html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
-    html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
-    html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
-    html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
-    html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
-  }
-  @media print { .sl-cell { display: contents !important; } }
+@media screen {
+html.sl-black, html.sl-black body { background: #000 !important; background-image: none !important; }
+html.sl-black body::before, html.sl-black body::after { display: none !important; }
+}
+.sl-nav { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 2px; padding: 4px; background: rgba(20, 20, 20, 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 13px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16); color: #fff; font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Helvetica Neue", Arial, sans-serif; opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.96); transition: opacity 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1); user-select: none; -webkit-user-select: none; }
+.sl-nav[data-visible] { opacity: 1; pointer-events: auto; transform: none; }
+.sl-nav-btn { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.82); width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 140ms ease, color 140ms ease; }
+.sl-nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.sl-nav-btn:disabled { opacity: 0.3; cursor: default; background: transparent; }
+.sl-nav-btn:focus { outline: none; }
+.sl-nav-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+.sl-nav-btn svg { width: 14px; height: 14px; display: block; }
+.sl-nav-count { min-width: 50px; padding: 0 4px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+.sl-nav-div { width: 1px; height: 16px; margin: 0 3px; background: rgba(255, 255, 255, 0.2); }
+.sl-fs-btn .sl-fs-off, :fullscreen .sl-fs-btn .sl-fs-on { display: none; }
+:fullscreen .sl-fs-btn .sl-fs-off { display: block; }
+:root.sl-fake .sl-fs-btn .sl-fs-on { display: none; }
+:root.sl-fake .sl-fs-btn .sl-fs-off { display: block; }
+@media screen {
+html.sl-pending .sl-frame { visibility: hidden; }
+html.sl-scroll { --sl-side: clamp(12px, 4vw, 56px); --sl-pad: clamp(16px, 4vw, 56px); --sl-gap: clamp(16px, 3vw, 44px); overflow: auto !important; overflow-x: hidden !important; height: auto !important; }
+html.sl-scroll, html.sl-scroll body { background: #121212 !important; background-image: none !important; }
+html.sl-scroll body { overflow: visible !important; height: auto !important; min-height: 100% !important; margin: 0 !important; }
+html.sl-scroll .sl-frame { position: static !important; inset: auto !important; margin: 0 auto !important; width: min(100% - 2 * var(--sl-side), 1600px, (100vh - 2 * var(--sl-pad)) * 16 / 9) !important; width: min(100% - 2 * var(--sl-side), 1600px, (100svh - 2 * var(--sl-pad)) * 16 / 9) !important; height: auto !important; box-sizing: content-box !important; max-width: none !important; max-height: none !important; container-type: normal !important; contain: none !important; overflow: visible !important; transform: none !important; background: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: var(--sl-gap) !important; padding: var(--sl-pad) 0 calc(var(--sl-pad) + 48px) !important; border: 0 !important; }
+html.sl-scroll .sl-frame :has(.sl-cell):not(.sl-cell) { display: contents !important; }
+html.sl-scroll .sl-frame :not(.sl-cell):not(:has(.sl-cell)):not(.sl-cell *):not(svg):not(svg *), html.sl-scroll body > :not(.sl-frame):not(.sl-nav):not(script):not(style):not(link):not(svg) { display: none !important; }
+html.sl-scroll .sl-cell { position: relative; display: block; flex: none; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; container-type: size; contain: layout; overflow: hidden; isolation: isolate; scroll-margin-top: var(--sl-pad); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 32px rgba(0, 0, 0, 0.45); }
+html.sl-scroll .sl-cell > .sl-seen { visibility: visible !important; opacity: 1 !important; }
+}
+@media print { .sl-cell { display: contents !important; } }
 </style>
 <script>
 (function () {
-  var d = document, root = d.documentElement, W = window;
-  var bar = d.querySelector('.sl-nav');
-  var frame = d.querySelector('.sl-frame');
-  var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
-  var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
-
-  /* 원래 페이지 배경을 무대로 옮기고, 무대 바깥은 검정으로 칠한다. */
-  if (frame) {
-    var cs = getComputedStyle(d.body);
-    var bg = cs.backgroundColor;
-    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
-    if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
-    if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
-    if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
-      frame.style.backgroundImage = cs.backgroundImage;
-      frame.style.backgroundSize = cs.backgroundSize;
-      frame.style.backgroundRepeat = cs.backgroundRepeat;
-      frame.style.backgroundPosition = cs.backgroundPosition;
-    }
-    root.classList.add('sl-black');
-  }
-
-  /* 템플릿별 설정(없으면 자동). window.SL_SCROLL = { slides, active, reveal(slide, i), go(i), current(), off } */
-  var C = W.SL_SCROLL || {};
-  var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
-  var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
-  var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
-  var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '';
-  if (canScroll) root.classList.add('sl-pending');
-
-  /* 슬라이드 목록과 지금 보이는 슬라이드를 화면 상태에서 읽는다. 템플릿마다 넘김 코드가 달라도 같은 방식으로 동작한다. */
-  function slides() {
-    var scope = frame || d;
-    var all = scope.querySelectorAll(C.slides || '.slide');
-    if (!all.length && !C.slides) all = scope.querySelectorAll('section');
-    return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
-  }
-  function shown(el) {
-    var s = getComputedStyle(el);
-    if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
-    var r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
-  }
-  function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
-  function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
-
-  /* 발표 모드에서 지금 장 번호와 장 이동. 템플릿이 window.showSlide(i)를 내놓으면 그것을 쓴다. */
-  function presIndex() {
-    var l = slides(), i;
-    if (C.current) return clamp(C.current(), l.length);
-    if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
-    for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
-    return 0;
-  }
-  function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
-  function presGo(i) {
-    if (C.go) return C.go(i);
-    if (typeof W.showSlide === 'function') return W.showSlide(i);
-    var n = slides().length, k;
-    for (k = 0; k < n; k++) key('ArrowLeft', 37);
-    for (k = 0; k < i; k++) key('ArrowRight', 39);
-  }
-
-  /* ===== 스크롤 모드 ===== */
-  function mark(s, on) {
-    if (act) s.classList.toggle(act, on);
-    s.classList.toggle('sl-seen', on);
-  }
-  /* 장이 처음 화면에 들어올 때 한 번 부른다. 템플릿의 장 진입 코드(카운트업, 차트 그리기)를 돌리되, 슬라이드의 class와 style과 주소는 되돌린다. */
-  function reveal(k) {
-    if (seen[k]) return;
-    seen[k] = true;
-    var s = list[k];
-    var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
-    if (fn) {
-      /* 슬라이드 자신과, 이미 본 다른 장의 모든 요소에서 class와 style을 적어 두었다가 되돌린다(다른 장의 애니메이션을 초기화하는 템플릿 대비). */
-      var els = [];
-      list.forEach(function (el, j) {
-        els.push(el);
-        if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
-      });
-      var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
-      var y = W.scrollY, url = location.href;
-      /* 장 진입 코드 안의 스크롤 호출(scrollTo, scrollIntoView, focus)은 이 동안만 막는다. 진행 중인 부드러운 스크롤이 끊기지 않게 한다. */
-      var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
-      W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
-      HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
-      try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
-      W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
-      els.forEach(function (el, j) {
-        if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
-        if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
-      });
-      if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
-      if (W.scrollY !== y) W.scrollTo(0, y);
-    }
-    mark(s, true);
-  }
-  function onIO(entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
-    });
-  }
-  function scrollCur() {
-    var n = cells.length;
-    if (!n) return 0;
-    if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
-    var h = cells[0].getBoundingClientRect().height;
-    var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
-    for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
-    return c;
-  }
-  function toCell(i, smooth) {
-    var c = cells[clamp(i, cells.length)];
-    if (!c) return;
-    var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
-    W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  }
-  function enterScroll(i) {
-    if (scrollOn || !canScroll) return;
-    list = slides();
-    if (!list.length) return;
-    scrollOn = true;
-    if (seen.length !== list.length) seen = list.map(function () { return false; });
-    i = clamp(i, list.length);
-    seen[i] = true;
-    cells = list.map(function (s) {
-      var c = d.createElement('div');
-      c.className = 'sl-cell';
-      if (cellBg) c.style.cssText = cellBg;
-      s.parentNode.insertBefore(c, s);
-      c.appendChild(s);
-      return c;
-    });
-    root.classList.add('sl-scroll');
-    list.forEach(function (s, k) { mark(s, seen[k]); });
-    io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
-    cells.forEach(function (c) { io.observe(c); });
-    toCell(i, false);
-    cur = i;
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function leaveScroll() {
-    if (!scrollOn) return;
-    var i = scrollCur();
-    io.disconnect();
-    cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
-    cells = [];
-    scrollOn = false;
-    root.classList.remove('sl-scroll');
-    list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
-    W.scrollTo(0, 0);
-    presGo(i);
-    setTimeout(function () { if (!scrollOn && presIndex() !== i) presGo(i); sync(); }, 700);
-    W.dispatchEvent(new Event('resize'));
-    sync();
-  }
-  function scrollStep(dir) {
-    var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
-    aim = clamp(base + dir, cells.length);
-    aimAt = Date.now();
-    toCell(aim, true);
-  }
-  function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
-
-  /* 스크롤 모드에서는 템플릿의 넘김 입력(방향키, 휠, 스와이프, 화면 클릭, 해시)을 먼저 가로챈다. 창의 캡처 단계라 템플릿 리스너보다 앞선다. */
-  function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
-  guard('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    var k = e.key;
-    if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
-    e.stopImmediatePropagation();
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
-  });
-  guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
-  ['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
-    guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
-  });
-  guard('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
-    var go = t.closest('[data-go]');
-    if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
-    if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
-  });
-
-  function sync() {
-    var l = scrollOn ? list : slides(), c = 0;
-    if (scrollOn) c = cur;
-    else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
-    curEl.textContent = l.length ? c + 1 : 0;
-    totalEl.textContent = l.length;
-    prevBtn.disabled = c <= 0;
-    nextBtn.disabled = c >= l.length - 1;
-  }
-  function step(dir) {
-    if (scrollOn) { scrollStep(dir); return; }
-    if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
-    setTimeout(sync, 60); setTimeout(sync, 400);
-  }
-  /* 전체화면 API가 없는 기기(아이폰 등)에서는 같은 버튼이 페이지 안에서 발표 모드와 스크롤 모드를 오간다. */
-  function toggleFs() {
-    if (!hasFsApi) {
-      if (!canScroll) return;
-      if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
-      root.classList.toggle('sl-fake', fake);
-      return;
-    }
-    if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
-  }
-  function onFs() {
-    if (isFs()) leaveScroll();
-    else if (!fake) enterScroll(presIndex());
-  }
-  d.addEventListener('fullscreenchange', onFs);
-  d.addEventListener('webkitfullscreenchange', onFs);
-  W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
-  W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
-
-  var timer = null;
-  function show() {
-    sync();
-    bar.setAttribute('data-visible', '');
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
-  }
-  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
-  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
-  fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
-  ['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
-    bar.addEventListener(t, function (e) { e.stopPropagation(); });
-  });
-  bar.addEventListener('mouseleave', show);
-  d.addEventListener('mousemove', show, { passive: true });
-  d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
-  d.addEventListener('keydown', function (e) {
-    setTimeout(sync, 60); setTimeout(sync, 400);
-    if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
-    if (e.key === 'f' || e.key === 'F') toggleFs();
-    else if (e.key === 'Escape' && fake) toggleFs();
-  });
-  var ticking = 0;
-  W.addEventListener('scroll', function () {
-    if (!scrollOn || ticking) return;
-    ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
-  }, { passive: true });
-  W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
-  /* 슬라이드의 class나 style이 바뀌면(전환 효과가 끝날 때 포함) 쪽수를 다시 읽는다. */
-  var pending = 0;
-  function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
-  if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
-  d.addEventListener('transitionend', later, true);
-  W.addEventListener('load', sync);
-
-  /* 시작: 템플릿의 나머지 스크립트가 다 돈 뒤(DOMContentLoaded)에 스크롤 모드로 바꾼다. 주소의 #3은 3번째 장에서 시작한다. */
-  function start() {
-    list = slides();
-    act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
-    if (canScroll && !isFs()) {
-      var fc = getComputedStyle(frame);
-      cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
-      var h = (location.hash.match(/^#(\d+)$/) || [])[1];
-      enterScroll(h ? h - 1 : presIndex());
-    }
-    root.classList.remove('sl-pending');
-    sync();
-  }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
+var d = document, root = d.documentElement, W = window;
+var bar = d.querySelector('.sl-nav');
+var frame = d.querySelector('.sl-frame');
+var curEl = bar.querySelector('.sl-nav-cur'), totalEl = bar.querySelector('.sl-nav-total');
+var prevBtn = bar.querySelector('.sl-nav-prev'), nextBtn = bar.querySelector('.sl-nav-next'), fsBtn = bar.querySelector('.sl-fs-btn');
+if (frame) {
+var cs = getComputedStyle(d.body);
+var bg = cs.backgroundColor;
+if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') bg = getComputedStyle(root).backgroundColor;
+if (!frame.style.backgroundColor && (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) bg = '#fff';
+if (!frame.style.backgroundColor) frame.style.backgroundColor = bg;
+if (cs.backgroundImage && cs.backgroundImage !== 'none' && !frame.style.backgroundImage) {
+frame.style.backgroundImage = cs.backgroundImage;
+frame.style.backgroundSize = cs.backgroundSize;
+frame.style.backgroundRepeat = cs.backgroundRepeat;
+frame.style.backgroundPosition = cs.backgroundPosition;
+}
+root.classList.add('sl-black');
+}
+var C = W.SL_SCROLL || {};
+var q = (location.search.match(/[?&]mode=(scroll|slide)\b/) || [])[1];
+var canScroll = !!(frame && W.IntersectionObserver && !C.off && q !== 'slide' && (q === 'scroll' || !navigator.webdriver));
+var hasFsApi = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+var scrollOn = false, fake = false, list = [], cells = [], seen = [], act = null, io = null, cur = 0, aim = -1, aimAt = 0, cellBg = '', moved = false;
+if (canScroll) root.classList.add('sl-pending');
+function slides() {
+var scope = frame || d;
+var all = scope.querySelectorAll(C.slides || '.slide');
+if (!all.length && !C.slides) all = scope.querySelectorAll('section');
+return Array.prototype.filter.call(all, function (el) { return !el.parentElement.closest(C.slides || '.slide'); });
+}
+function shown(el) {
+var s = getComputedStyle(el);
+if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.5) return false;
+var r = el.getBoundingClientRect();
+return r.width > 0 && r.height > 0 && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7 && r.right > innerWidth * 0.3 && r.left < innerWidth * 0.7;
+}
+function isFs() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+function clamp(i, n) { return Math.max(0, Math.min(n - 1, i | 0)); }
+function presIndex() {
+var l = slides(), i;
+if (C.current) return clamp(C.current(), l.length);
+if (act) for (i = 0; i < l.length; i++) if (l[i].classList.contains(act)) return i;
+for (i = 0; i < l.length; i++) if (shown(l[i])) return i;
+return 0;
+}
+function key(k, c) { d.dispatchEvent(new KeyboardEvent('keydown', { key: k, code: k, keyCode: c, which: c, bubbles: true, cancelable: true })); }
+function presGo(i) {
+if (C.go) return C.go(i);
+if (typeof W.showSlide === 'function') return W.showSlide(i);
+var n = slides().length, k;
+for (k = 0; k < n; k++) key('ArrowLeft', 37);
+for (k = 0; k < i; k++) key('ArrowRight', 39);
+}
+function mark(s, on) {
+if (act) s.classList.toggle(act, on);
+s.classList.toggle('sl-seen', on);
+}
+function reveal(k) {
+if (seen[k]) return;
+seen[k] = true;
+var s = list[k];
+var fn = C.reveal ? function () { C.reveal(s, k); } : (C.reveal !== false && typeof W.showSlide === 'function' ? function () { W.showSlide(k); } : null);
+if (fn) {
+var els = [];
+list.forEach(function (el, j) {
+els.push(el);
+if (j !== k && seen[j]) els.push.apply(els, el.querySelectorAll('[class], [style]'));
+});
+var snap = els.map(function (el) { return [el.getAttribute('class'), el.getAttribute('style')]; });
+var y = W.scrollY, url = location.href;
+var EP = Element.prototype, HP = HTMLElement.prototype, sv = [W.scrollTo, W.scroll, W.scrollBy, EP.scrollIntoView, HP.focus];
+W.scrollTo = W.scroll = W.scrollBy = EP.scrollIntoView = function () {};
+HP.focus = function () { try { sv[4].call(this, { preventScroll: true }); } catch (e) {} };
+try { fn(); } catch (e) { if (W.console) console.warn('[sl-scroll]', e); }
+W.scrollTo = sv[0]; W.scroll = sv[1]; W.scrollBy = sv[2]; EP.scrollIntoView = sv[3]; HP.focus = sv[4];
+els.forEach(function (el, j) {
+if (el.getAttribute('class') !== snap[j][0]) { if (snap[j][0] == null) el.removeAttribute('class'); else el.setAttribute('class', snap[j][0]); }
+if (el.getAttribute('style') !== snap[j][1]) { if (snap[j][1] == null) el.removeAttribute('style'); else el.setAttribute('style', snap[j][1]); }
+});
+if (location.href !== url) { try { history.replaceState(history.state, '', url); } catch (e) {} }
+if (W.scrollY !== y) W.scrollTo(0, y);
+}
+mark(s, true);
+}
+function onIO(entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting && en.intersectionRatio >= 0.2) reveal(cells.indexOf(en.target));
+});
+}
+function scrollCur() {
+var n = cells.length;
+if (!n) return 0;
+if (W.scrollY + innerHeight >= root.scrollHeight - 2) return n - 1;
+var h = cells[0].getBoundingClientRect().height;
+var line = Math.min(innerHeight * 0.3, h * 0.5), c = 0;
+for (var i = 0; i < n; i++) { if (cells[i].getBoundingClientRect().top <= line) c = i; else break; }
+return c;
+}
+function toCell(i, smooth) {
+var c = cells[clamp(i, cells.length)];
+if (!c) return;
+var reduce = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var top = c.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(c).scrollMarginTop) || 0);
+W.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+function enterScroll(i) {
+if (scrollOn || !canScroll) return;
+list = slides();
+if (!list.length) return;
+scrollOn = true;
+if (seen.length !== list.length) seen = list.map(function () { return false; });
+i = clamp(i, list.length);
+seen[i] = true;
+cells = list.map(function (s) {
+var c = d.createElement('div');
+c.className = 'sl-cell';
+if (cellBg) c.style.cssText = cellBg;
+s.parentNode.insertBefore(c, s);
+c.appendChild(s);
+return c;
+});
+root.classList.add('sl-scroll');
+list.forEach(function (s, k) { mark(s, seen[k]); });
+io = new IntersectionObserver(onIO, { threshold: [0, 0.2, 0.5] });
+cells.forEach(function (c) { io.observe(c); });
+toCell(i, false);
+cur = i;
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function leaveScroll() {
+if (!scrollOn) return;
+var i = scrollCur();
+io.disconnect();
+cells.forEach(function (c, k) { c.parentNode.replaceChild(list[k], c); });
+cells = [];
+scrollOn = false;
+root.classList.remove('sl-scroll');
+list.forEach(function (s, k) { s.classList.remove('sl-seen'); if (act) s.classList.toggle(act, k === i); });
+W.scrollTo(0, 0);
+presGo(i);
+moved = false;
+setTimeout(function () { if (!scrollOn && !moved && presIndex() !== i) presGo(i); sync(); }, 700);
+W.dispatchEvent(new Event('resize'));
+sync();
+}
+function scrollStep(dir) {
+var base = aim >= 0 && Date.now() - aimAt < 700 ? aim : scrollCur();
+aim = clamp(base + dir, cells.length);
+aimAt = Date.now();
+toCell(aim, true);
+}
+function editable(t) { return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); }
+function guard(type, fn) { W.addEventListener(type, function (e) { if (scrollOn) fn(e); }, true); }
+guard('keydown', function (e) {
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key;
+if (k === 'f' || k === 'F' || k === 'Escape' || k === 'Tab') return;
+e.stopImmediatePropagation();
+if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); scrollStep(1); show(); }
+else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); scrollStep(-1); show(); }
+});
+guard('keyup', function (e) { if (!editable(e.target)) e.stopImmediatePropagation(); });
+W.addEventListener('keydown', function (e) {
+if (scrollOn || !frame || !e.isTrusted || e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+var k = e.key, n = slides().length, t = e.target;
+if (k === ' ' && t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+if (/^(Arrow|Page)|^( |Home|End)$/.test(k)) moved = true;
+if (k === 'PageDown' || k === ' ' && !e.shiftKey) step(1);
+else if (k === 'PageUp' || k === ' ') step(-1);
+else if (k === 'Home') presGo(0);
+else if (k === 'End') presGo(n - 1);
+else return;
+e.preventDefault(); e.stopImmediatePropagation();
+show(); setTimeout(sync, 400);
+}, true);
+['wheel', 'mousewheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'hashchange'].forEach(function (t) {
+guard(t, function (e) { if (!(e.target && e.target.closest && e.target.closest('.sl-nav'))) e.stopImmediatePropagation(); });
+});
+guard('click', function (e) {
+var t = e.target;
+if (!t || !t.closest || t.closest('.sl-nav') || !frame.contains(t)) return;
+var go = t.closest('[data-go]');
+if (go) { e.preventDefault(); e.stopImmediatePropagation(); toCell(+go.getAttribute('data-go'), true); return; }
+if (!t.closest('a, button, input, select, textarea, label, summary, [role="button"]')) e.stopImmediatePropagation();
+});
+function sync() {
+var l = scrollOn ? list : slides(), c = 0;
+if (scrollOn) c = cur;
+else for (var i = 0; i < l.length; i++) { if (shown(l[i])) { c = i; break; } }
+curEl.textContent = l.length ? c + 1 : 0;
+totalEl.textContent = l.length;
+prevBtn.disabled = c <= 0;
+nextBtn.disabled = c >= l.length - 1;
+}
+function step(dir) {
+if (scrollOn) { scrollStep(dir); return; }
+if (dir > 0) key('ArrowRight', 39); else key('ArrowLeft', 37);
+setTimeout(sync, 60); setTimeout(sync, 400);
+}
+function toggleFs() {
+if (!hasFsApi) {
+if (!canScroll) return;
+if (scrollOn) { fake = true; leaveScroll(); } else { fake = false; enterScroll(presIndex()); }
+root.classList.toggle('sl-fake', fake);
+return;
+}
+if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+}
+function onFs() {
+if (isFs()) leaveScroll();
+else if (!fake) enterScroll(presIndex());
+}
+d.addEventListener('fullscreenchange', onFs);
+d.addEventListener('webkitfullscreenchange', onFs);
+W.addEventListener('beforeprint', function () { if (scrollOn) { var i = scrollCur(); leaveScroll(); W.__slPrintAt = i + 1; } });
+W.addEventListener('afterprint', function () { if (W.__slPrintAt && !isFs()) { enterScroll(W.__slPrintAt - 1); W.__slPrintAt = 0; } });
+var timer = null;
+function show() {
+sync();
+bar.setAttribute('data-visible', '');
+clearTimeout(timer);
+timer = setTimeout(function () { if (!bar.matches(':hover')) bar.removeAttribute('data-visible'); }, 1800);
+}
+prevBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); prevBtn.blur(); step(-1); show(); });
+nextBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); nextBtn.blur(); step(1); show(); });
+fsBtn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); fsBtn.blur(); toggleFs(); show(); });
+['mousedown', 'pointerdown', 'touchstart', 'pointerup', 'mouseup', 'click'].forEach(function (t) {
+bar.addEventListener(t, function (e) { e.stopPropagation(); });
+});
+bar.addEventListener('mouseleave', show);
+d.addEventListener('mousemove', show, { passive: true });
+d.addEventListener('click', function () { setTimeout(sync, 60); setTimeout(sync, 400); });
+d.addEventListener('keydown', function (e) {
+setTimeout(sync, 60); setTimeout(sync, 400);
+if (e.metaKey || e.ctrlKey || e.altKey || editable(e.target)) return;
+if (e.key === 'f' || e.key === 'F') toggleFs();
+else if (e.key === 'Escape' && fake) toggleFs();
+});
+var ticking = 0;
+W.addEventListener('scroll', function () {
+if (!scrollOn || ticking) return;
+ticking = requestAnimationFrame(function () { ticking = 0; var c = scrollCur(); if (c !== cur) { cur = c; sync(); } show(); });
+}, { passive: true });
+W.addEventListener('hashchange', function () { setTimeout(sync, 60); });
+var pending = 0;
+function later() { if (!pending) pending = setTimeout(function () { pending = 0; sync(); }, 80); }
+if (W.MutationObserver) new MutationObserver(later).observe(frame || d.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden', 'data-active'] });
+d.addEventListener('transitionend', later, true);
+W.addEventListener('load', sync);
+function start() {
+list = slides();
+act = C.active !== undefined ? C.active : (['active', 'is-active', 'current', 'is-current'].filter(function (c) { return list.some(function (s) { return s.classList.contains(c); }); })[0] || null);
+if (canScroll && !isFs()) {
+var fc = getComputedStyle(frame);
+cellBg = 'background-color:' + fc.backgroundColor + ';' + (fc.backgroundImage !== 'none' ? 'background-image:' + fc.backgroundImage + ';background-size:' + fc.backgroundSize + ';background-repeat:' + fc.backgroundRepeat + ';background-position:' + fc.backgroundPosition + ';' : '');
+var h = (location.hash.match(/^#(\d+)$/) || [])[1];
+enterScroll(h ? h - 1 : presIndex());
+}
+root.classList.remove('sl-pending');
+sync();
+}
+if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>
